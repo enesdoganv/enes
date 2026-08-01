@@ -1,0 +1,21 @@
+{
+  "name": "enesphoto-ref-max",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Enes Dogan Photography — custom WordPress theme",
+  "scripts": {
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "esbuild wp-content/themes/enesdogan/assets/css/main.css --bundle --outfile=wp-content/themes/enesdogan/assets/build/main.css --target=chrome100,firefox100,safari15,edge100",
+    "build:js": "esbuild wp-content/themes/enesdogan/assets/js/main.js --bundle --format=iife --outfile=wp-content/themes/enesdogan/assets/build/main.js --target=chrome100,firefox100,safari15,edge100",
+    "watch": "npm run build -- --watch",
+    "minify": "npm run build:css -- --minify && npm run build:js -- --minify",
+    "lint:php": "wp-env run --env-cwd=/var/www/html/wp-content/themes/enesdogan cli find . -name '*.php' -exec php -l {} ;",
+    "start": "wp-env start",
+    "stop": "wp-env stop",
+    "wp": "wp-env run cli wp"
+  },
+  "devDependencies": {
+    "@wordpress/env": "^10.17.0",
+    "esbuild": "^0.25.0"
+  }
+}

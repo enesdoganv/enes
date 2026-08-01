@@ -1,0 +1,18 @@
+{
+  "core": null,
+  "phpVersion": "8.2",
+  "themes": [ "./wp-content/themes/enesdogan" ],
+  "plugins": [
+    "./plugins/advanced-custom-fields-pro",
+    "https://downloads.wordpress.org/plugin/woocommerce.zip",
+    "https://downloads.wordpress.org/plugin/polylang.zip"
+  ],
+  "config": {
+    "WP_DEBUG": true,
+    "WP_DEBUG_DISPLAY": true,
+    "SCRIPT_DEBUG": true,
+    "WP_ENVIRONMENT_TYPE": "local"
+  },
+  "port": 8899,
+  "testsPort": 8900
+}

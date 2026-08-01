@@ -1,0 +1,537 @@
+{
+  "_note": "Unsplash placeholder imagery. Free under the Unsplash Licence. Every item is imported with a PLACEHOLDER flag in the media library and must be replaced with Enes's own photography before launch.",
+  "_source": "https://unsplash.com",
+  "categories": {
+    "proposal": {
+      "label": "Demande en mariage",
+      "images": [
+        {
+          "id": "photo-1699538266626-800d5769af7e",
+          "alt": "Un couple s’embrasse devant la tour Eiffel au lever du jour"
+        },
+        {
+          "id": "photo-1682261878943-d2c1382ca9a1",
+          "alt": "Un couple enlacé devant la tour Eiffel"
+        },
+        {
+          "id": "photo-1731585542569-6d249934efd8",
+          "alt": "Demande en mariage avec la tour Eiffel en arrière-plan"
+        },
+        {
+          "id": "photo-1558014621-78deee1bc8ff",
+          "alt": "Photographie en noir et blanc d’un couple devant la tour Eiffel"
+        },
+        {
+          "id": "photo-1682261961712-3f3ad80ef11a",
+          "alt": "Un couple se tient la main près de la tour Eiffel"
+        },
+        {
+          "id": "photo-1586538054969-6cbcc2facf8c",
+          "alt": "Un homme porte sa compagne après la demande en mariage"
+        }
+      ]
+    },
+    "couple": {
+      "label": "Couple",
+      "images": [
+        {
+          "id": "photo-1662466819124-0660e855783f",
+          "alt": "Un couple s’embrasse sur un parapet dominant la ville"
+        },
+        {
+          "id": "photo-1662466819118-fc1d1629b78b",
+          "alt": "Un couple assis face aux toits de la ville"
+        },
+        {
+          "id": "photo-1591710629298-2d5c8d77197a",
+          "alt": "Un couple marche sur un trottoir parisien"
+        },
+        {
+          "id": "photo-1557398543-548da3a6376f",
+          "alt": "Un couple complice dans les rues de Paris"
+        },
+        {
+          "id": "photo-1563813433958-b953126a9c43",
+          "alt": "La tour Eiffel vue depuis une rue parisienne"
+        },
+        {
+          "id": "photo-1622660515528-a17b167467ef",
+          "alt": "Façade haussmannienne baignée de lumière"
+        }
+      ]
+    },
+    "engagement": {
+      "label": "Fiançailles",
+      "images": [
+        {
+          "id": "photo-1627964464837-6328f5931576",
+          "alt": "Deux fiancés s’embrassent en pleine lumière"
+        },
+        {
+          "id": "photo-1527628173875-3c7bfd28ad78",
+          "alt": "Un couple de fiancés se tient les mains"
+        },
+        {
+          "id": "photo-1512141633501-8eb74114f568",
+          "alt": "Une femme enlace son fiancé"
+        },
+        {
+          "id": "photo-1543829969-57899edf981b",
+          "alt": "Mains enlacées d’un couple de fiancés"
+        },
+        {
+          "id": "photo-1715285977619-6d9357168f46",
+          "alt": "Un couple de fiancés dans un champ à la lumière dorée"
+        },
+        {
+          "id": "photo-1614929511547-974944a54c92",
+          "alt": "Un homme embrasse sa fiancée sur la tempe"
+        }
+      ]
+    },
+    "wedding": {
+      "label": "Mariage",
+      "images": [
+        {
+          "id": "photo-1583939003579-730e3918a45a",
+          "alt": "Un marié en costume bleu embrasse la mariée"
+        },
+        {
+          "id": "photo-1606216794079-73f85bbd57d5",
+          "alt": "Portrait de mariée en robe blanche"
+        },
+        {
+          "id": "photo-1546032996-6dfacbacbf3f",
+          "alt": "Jeunes mariés souriants dans un champ verdoyant"
+        },
+        {
+          "id": "photo-1596457221755-b96bc3a6df18",
+          "alt": "Un marié en costume gris embrasse la mariée"
+        },
+        {
+          "id": "photo-1606490194859-07c18c9f0968",
+          "alt": "Un couple de mariés s’embrasse au coucher du soleil"
+        },
+        {
+          "id": "photo-1544592732-83bbbfc46783",
+          "alt": "Les mariés se tiennent la main pendant la cérémonie"
+        }
+      ]
+    },
+    "family": {
+      "label": "Famille",
+      "images": [
+        {
+          "id": "photo-1742522450616-a2cf0cba1274",
+          "alt": "Une famille enlacée pose ensemble"
+        },
+        {
+          "id": "photo-1770871821382-60ea99b0a941",
+          "alt": "Une famille court dans un jardin ensoleillé"
+        },
+        {
+          "id": "photo-1601294281485-2b5a214689dc",
+          "alt": "Une famille se promène avec son chien"
+        },
+        {
+          "id": "photo-1603367563698-67012943fd67",
+          "alt": "Un père porte sa fille dans les bras"
+        },
+        {
+          "id": "photo-1780329940878-c9b6d3f32c14",
+          "alt": "Une mère et sa fille regardent l’objectif"
+        },
+        {
+          "id": "photo-1770261431829-919301b84de3",
+          "alt": "Une famille assise en extérieur avec un bébé"
+        }
+      ]
+    },
+    "vacation": {
+      "label": "Vacances",
+      "images": [
+        {
+          "id": "photo-1511739001486-6bfe10ce785f",
+          "alt": "La tour Eiffel en plein jour"
+        },
+        {
+          "id": "photo-1570097703229-b195d6dd291f",
+          "alt": "La tour Eiffel vue depuis la Seine"
+        },
+        {
+          "id": "photo-1549144511-f099e773c147",
+          "alt": "La tour Eiffel sous un ciel bleu"
+        },
+        {
+          "id": "photo-1609971757431-439cf7b4141b",
+          "alt": "La tour Eiffel depuis le Trocadéro"
+        },
+        {
+          "id": "photo-1439393161192-32360eb753f1",
+          "alt": "La tour Eiffel encadrée par les arbres du Champ-de-Mars"
+        },
+        {
+          "id": "photo-1565881606991-789a8dff9dbb",
+          "alt": "Le reflet de la tour Eiffel dans l’eau"
+        }
+      ]
+    },
+    "branding": {
+      "label": "Personal branding",
+      "images": [
+        {
+          "id": "photo-1494790108377-be9c29b29330",
+          "alt": "Portrait souriant d’une entrepreneuse"
+        },
+        {
+          "id": "photo-1533933269825-da140ad3132f",
+          "alt": "Portrait en noir et blanc pour une image de marque"
+        },
+        {
+          "id": "photo-1557053908-94f31a224f8f",
+          "alt": "Une créatrice posée dans son atelier"
+        },
+        {
+          "id": "photo-1581841064838-a470c740e8ee",
+          "alt": "Portrait éditorial d’une professionnelle au chapeau"
+        },
+        {
+          "id": "photo-1594743794748-b6b721775767",
+          "alt": "Portrait naturel d’une fondatrice souriante"
+        },
+        {
+          "id": "photo-1633355130553-2d90ad3507d3",
+          "alt": "Portrait contrasté en noir et blanc"
+        }
+      ]
+    },
+    "corporate": {
+      "label": "Événements corporate",
+      "images": [
+        {
+          "id": "photo-1743119844808-fefd446de533",
+          "alt": "Des visiteurs déambulent dans une galerie lors d’un événement"
+        },
+        {
+          "id": "photo-1574802406791-ef6898f311d3",
+          "alt": "Public rassemblé dans une salle de conférence"
+        },
+        {
+          "id": "photo-1664303901605-c44d0ecefd6c",
+          "alt": "Tables dressées pour une réception d’entreprise"
+        },
+        {
+          "id": "photo-1784217066863-9713160569f4",
+          "alt": "Salle de séminaire préparée avant l’arrivée des participants"
+        },
+        {
+          "id": "photo-1763739527636-d3d8cac52d6b",
+          "alt": "Un intervenant entre dans la salle de conférence"
+        },
+        {
+          "id": "photo-1784217066975-83693c8ad12f",
+          "alt": "Installation d’une salle de réunion d’entreprise"
+        }
+      ]
+    },
+    "gastronomy": {
+      "label": "Gastronomie & hôtellerie",
+      "images": [
+        {
+          "id": "photo-1572715376701-98568319fd0b",
+          "alt": "Un chef dresse une assiette de légumes"
+        },
+        {
+          "id": "photo-1581349485608-9469926a8e5e",
+          "alt": "Un cuisinier tient un bol en inox en cuisine"
+        },
+        {
+          "id": "photo-1577219491135-ce391730fb2c",
+          "alt": "Préparation d’un plat en cuisine professionnelle"
+        },
+        {
+          "id": "photo-1577219492769-b63a779fac28",
+          "alt": "Un chef prépare un service en cuisine"
+        },
+        {
+          "id": "photo-1541614101331-1a5a3a194e92",
+          "alt": "Scène de cuisine pendant le service"
+        },
+        {
+          "id": "photo-1681270543584-8e541a1bb056",
+          "alt": "Un chef en veste blanche dresse une assiette"
+        }
+      ]
+    },
+    "commercial": {
+      "label": "Lifestyle & commercial",
+      "images": [
+        {
+          "id": "photo-1613915617430-8ab0fd7c6baf",
+          "alt": "Portrait mode d’une femme au foulard gris"
+        },
+        {
+          "id": "photo-1652184513381-9755426e7fd2",
+          "alt": "Silhouette en robe pour une série mode"
+        },
+        {
+          "id": "photo-1580478491436-fd6a937acc9e",
+          "alt": "Une femme en blazer rouge assise sur des marches"
+        },
+        {
+          "id": "photo-1540827109409-17f40944f276",
+          "alt": "Portrait lifestyle adossé à un mur"
+        },
+        {
+          "id": "photo-1645561305577-4cb5be67a40a",
+          "alt": "Portrait mode avec lunettes de soleil et manteau"
+        },
+        {
+          "id": "photo-1578432156830-0ca0d7913b7f",
+          "alt": "Portrait éditorial en costume vert"
+        }
+      ]
+    },
+    "about": {
+      "label": "Portrait du photographe",
+      "images": [
+        {
+          "id": "photo-1497316730643-415fac54a2af",
+          "alt": "Silhouette d’un photographe appareil en main"
+        },
+        {
+          "id": "photo-1590486803833-1c5dc8ddd4c8",
+          "alt": "Un photographe tient son appareil reflex"
+        },
+        {
+          "id": "photo-1580707221190-bd94d9087b7f",
+          "alt": "Appareil photo reflex tenu à la main"
+        },
+        {
+          "id": "photo-1516035069371-29a1b244cc32",
+          "alt": "Appareil photo posé sur une surface sombre"
+        },
+        {
+          "id": "photo-1616088886430-ccd86fef0713",
+          "alt": "Appareil photo reflex en noir et blanc"
+        },
+        {
+          "id": "photo-1495745966610-2a67f2297e5e",
+          "alt": "Une photographe cadre à travers des fleurs"
+        }
+      ]
+    },
+    "branding-grid": {
+      "label": "Personal branding — mosaïque",
+      "images": [
+        {
+          "id": "photo-1769636929388-99eff95d3bf1",
+          "alt": "Portrait studio d’une jeune femme en pull noir"
+        },
+        {
+          "id": "photo-1769636929314-7caaded290ff",
+          "alt": "Portrait de marque sur fond neutre"
+        },
+        {
+          "id": "photo-1780733057950-0dc9055ddae9",
+          "alt": "Un entrepreneur souriant en blazer bleu"
+        },
+        {
+          "id": "photo-1780733057909-e40d3f4c8cbe",
+          "alt": "Portrait assis dans un fauteuil en rotin"
+        },
+        {
+          "id": "photo-1769636930016-5d9f0ca653aa",
+          "alt": "Portrait souriant sur fond sombre"
+        },
+        {
+          "id": "photo-1780733057883-1026b37024fd",
+          "alt": "Portrait de dirigeant en veste de costume"
+        },
+        {
+          "id": "photo-1762753674498-73ec49feafc4",
+          "alt": "Portrait sur fond vert en lumière douce"
+        },
+        {
+          "id": "photo-1780733062177-19a10802609f",
+          "alt": "Portrait de marque en situation"
+        },
+        {
+          "id": "photo-1781888691534-0ccaad251fbb",
+          "alt": "Une fondatrice assise sur un canapé clair"
+        },
+        {
+          "id": "photo-1758613654360-45f1ff78c0cf",
+          "alt": "Portrait en chemise en jean"
+        },
+        {
+          "id": "photo-1758613655335-4619180f4bd3",
+          "alt": "Séance de portraits en studio"
+        },
+        {
+          "id": "photo-1758613655976-e8c8f85849a2",
+          "alt": "Prise de vue en studio avec éclairage"
+        }
+      ]
+    },
+    "corporate-grid": {
+      "label": "Événements corporate — mosaïque",
+      "images": [
+        {
+          "id": "photo-1574802406791-ef6898f311d3",
+          "alt": "Public rassemblé dans une salle de conférence"
+        },
+        {
+          "id": "photo-1544531585-b3fadf704c02",
+          "alt": "Un intervenant s’adresse à la salle"
+        },
+        {
+          "id": "photo-1768448808550-3148cce53a19",
+          "alt": "Auditoire attentif pendant une présentation"
+        },
+        {
+          "id": "photo-1764471444363-e6dc0f9773bc",
+          "alt": "Rangées de chaises avant l’ouverture des portes"
+        },
+        {
+          "id": "photo-1776039324982-449086984ceb",
+          "alt": "Table ronde entre deux intervenantes"
+        },
+        {
+          "id": "photo-1763739532819-401f6a041b54",
+          "alt": "Échange informel en marge de l’événement"
+        },
+        {
+          "id": "photo-1540575467063-178a50c2df87",
+          "alt": "Salle comble lors d’un séminaire"
+        },
+        {
+          "id": "photo-1587825140708-dfaf72ae4b04",
+          "alt": "Prise de parole sur scène devant un large public"
+        },
+        {
+          "id": "photo-1594122230689-45899d9e6f69",
+          "alt": "Participants installés dans l’auditorium"
+        },
+        {
+          "id": "photo-1531058020387-3be344556be6",
+          "alt": "Vue d’ensemble d’une conférence"
+        },
+        {
+          "id": "photo-1582192730841-2a682d7375f9",
+          "alt": "Retransmission de l’intervention sur écran"
+        },
+        {
+          "id": "photo-1550305080-4e029753abcf",
+          "alt": "Mains levées pendant une session interactive"
+        }
+      ]
+    },
+    "gastronomy-grid": {
+      "label": "Gastronomie & hôtellerie — mosaïque",
+      "images": [
+        {
+          "id": "photo-1602232037779-30b01ac3c457",
+          "alt": "Table en bois dressée et chaises assorties"
+        },
+        {
+          "id": "photo-1650490632010-e18cbb694dd1",
+          "alt": "Salle de restaurant avec table ronde"
+        },
+        {
+          "id": "photo-1651440204216-548382747b40",
+          "alt": "Salle à manger baignée de lumière naturelle"
+        },
+        {
+          "id": "photo-1712630514718-3830cc6c0d0a",
+          "alt": "Assiette blanche posée sur une table en bois"
+        },
+        {
+          "id": "photo-1727352037068-9091d4789738",
+          "alt": "Un client attablé dans la salle"
+        },
+        {
+          "id": "photo-1658848541818-6cd64f678cba",
+          "alt": "Tables et chaises avant le service"
+        },
+        {
+          "id": "photo-1517248135467-4c7edcad34c4",
+          "alt": "Comptoir de bar en fin de journée"
+        },
+        {
+          "id": "photo-1667388969250-1c7220bf3f37",
+          "alt": "Salle de restaurant vue de la porte"
+        },
+        {
+          "id": "photo-1570560258879-af7f8e1447ac",
+          "alt": "Convives attablés pendant le service"
+        },
+        {
+          "id": "photo-1729394405518-eaf2a0203aa7",
+          "alt": "Grande salle dressée pour le déjeuner"
+        },
+        {
+          "id": "photo-1667388968964-4aa652df0a9b",
+          "alt": "Perspective sur les tables alignées"
+        },
+        {
+          "id": "photo-1552960226-639240203497",
+          "alt": "Suspensions allumées au-dessus des tables"
+        }
+      ]
+    },
+    "commercial-grid": {
+      "label": "Lifestyle & commercial — mosaïque",
+      "images": [
+        {
+          "id": "photo-1556755211-40b3588fe14e",
+          "alt": "Portrait mode en veste grise"
+        },
+        {
+          "id": "photo-1577543584588-da8f359a32aa",
+          "alt": "Modèle assise sur le dossier d’un fauteuil"
+        },
+        {
+          "id": "photo-1539042380473-e548736ea2c4",
+          "alt": "Portrait en veste colorée en intérieur"
+        },
+        {
+          "id": "photo-1662893992324-397132d77dbd",
+          "alt": "Deux modèles debout en studio"
+        },
+        {
+          "id": "photo-1779675787758-ab13c8e3576d",
+          "alt": "Deux femmes en tenues décontractées"
+        },
+        {
+          "id": "photo-1650092058245-659227057eb3",
+          "alt": "Modèle en costume de velours près d’un arbre"
+        },
+        {
+          "id": "photo-1598006839649-5588feb1bae0",
+          "alt": "Portrait en costume sombre sur scène"
+        },
+        {
+          "id": "photo-1586363104862-3a5e2ab60d99",
+          "alt": "Deux tee-shirts présentés côte à côte"
+        },
+        {
+          "id": "photo-1758613654311-a9138846d52f",
+          "alt": "Modèle en studio avec éclairage visible"
+        },
+        {
+          "id": "photo-1760337934036-83d1dd595378",
+          "alt": "Deux modèles en lunettes sur fond rouge"
+        },
+        {
+          "id": "photo-1686319521522-e8891b3d5769",
+          "alt": "Modèle en robe imprimée et talons"
+        },
+        {
+          "id": "photo-1760337741510-1a4661e036fa",
+          "alt": "Quatre modèles posant sur fond rouge"
+        }
+      ]
+    }
+  }
+}

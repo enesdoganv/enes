@@ -1,0 +1,13 @@
+node_modules/
+.wp-env-home/
+*.log
+
+# Reference material fetched from the live site — regenerable, not ours to ship.
+reference/pages/
+reference/assets/
+
+# Downloaded placeholder photography (71 MB). Re-fetch with tools/images.json.
+tools/media/
+
+# Bundled ACF Pro is a licensed plugin; keep the vendor zip out of the repo.
+plugins/advanced-custom-fields-pro/
