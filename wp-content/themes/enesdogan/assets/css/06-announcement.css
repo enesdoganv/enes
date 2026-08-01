@@ -1,0 +1,122 @@
+/*
+ * Promotional announcement bar.
+ *
+ * Not sticky — it sits above the header in the document flow and scrolls away
+ * with the page; only the header pins.
+ */
+
+.announcement {
+	position: relative;
+	z-index: var(--z-announce);
+	background-color: var(--c-announce-bg);
+	color: var(--c-announce-fg);
+}
+
+.announcement[hidden] {
+	display: none;
+}
+
+.announcement__inner {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	min-height: 2.75rem;
+	padding-block: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.announcement__text {
+	margin: 0;
+	font-family: var(--font-ui);
+	font-size: 0.875rem;
+	line-height: 1.4;
+	letter-spacing: 0.02em;
+	text-align: center;
+}
+
+.announcement__code {
+	display: inline-block;
+	margin-left: 0.5rem;
+	padding: 0.125rem 0.5rem;
+	border: 1px solid currentColor;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.announcement__cta {
+	font-family: var(--font-ui);
+	font-size: 0.875rem;
+	letter-spacing: 0.02em;
+	color: inherit;
+	text-underline-offset: 0.25em;
+}
+
+.announcement__dismiss {
+	position: absolute;
+	right: var(--gutter);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;      /* 44px touch target */
+	height: 2.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+	opacity: 0.75;
+	transition: opacity var(--dur-hover) var(--ease-hover);
+}
+
+.announcement__dismiss:hover,
+.announcement__dismiss:focus-visible {
+	opacity: 1;
+}
+
+@media (max-width: 47.9375em) {
+	.announcement__inner {
+		padding-right: 2.75rem;
+	}
+
+	.announcement__dismiss {
+		right: 0.25rem;
+	}
+}
+
+@media (max-width: 61.9375em) {
+	.announcement__cta {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		padding-block: 0.5rem;
+	}
+}
+
+/*
+ * Decorative hearts flanking the campaign copy. Sized and spaced to sit on the
+ * text baseline rather than float above it, and quiet enough not to compete
+ * with the promo code.
+ */
+.announcement__heart {
+	display: inline-flex;
+	align-items: center;
+	vertical-align: baseline;
+	color: var(--c-heart);
+}
+
+.announcement__heart:first-child {
+	margin-right: 0.6rem;
+}
+
+.announcement__heart:last-child {
+	margin-left: 0.6rem;
+}
+
+@media (max-width: 47.9375em) {
+	/* The copy already wraps on a phone; the hearts would only crowd it. */
+	.announcement__heart {
+		display: none;
+	}
+}

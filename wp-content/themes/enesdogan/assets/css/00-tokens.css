@@ -1,0 +1,103 @@
+/*
+ * Design tokens.
+ *
+ * Every value here is a live computed-style measurement taken from
+ * maxwellartphotography.com at a 1280x720 viewport. See
+ * reference/MEASUREMENTS.md for the reference-vs-ours table.
+ */
+
+:root {
+	/* --- Colour ------------------------------------------------------- */
+	--c-ink: #1c1c1a;          /* headings          — ref rgb(28,28,26)  */
+	--c-body: #373737;         /* body copy         — ref rgb(55,55,55)  */
+	--c-bg: #ffffff;           /* page background   — ref #fff           */
+	--c-on-dark: #ffffff;      /* text over imagery — ref #fff           */
+	--c-button-bg: #131211;    /* button fill       — ref rgb(19,18,17)  */
+	--c-button-fg: #ffffff;
+	--c-rule: #e2e0dc;         /* hairline dividers                      */
+	--c-rule-faint: #f6f6f2;   /* statement rules — ref rgb(246,246,242) */
+	/*
+	 * Form field boundary. The reference uses rgb(245,244,239), which measures
+	 * 1.10:1 on white — a control whose edge cannot be seen. WCAG 1.4.11 asks
+	 * for 3:1 on UI boundaries, so this is the lightest warm grey that clears
+	 * it (3.14:1) while staying close to the reference's near-invisible line.
+	 */
+	--c-field-border: #94918b;
+	--c-muted: #6f6c66;        /* meta / eyebrow text                    */
+	--c-hero-tint: rgba(0, 0, 0, 0.2); /* ref .theme-two-header__tint    */
+
+	/* Announcement bar — muted, elegant green (not neon). */
+	--c-announce-bg: #33463a;
+	--c-announce-fg: #f2efe9;
+	/* Warm dusty rose — reads as colour on the deep green without going garish
+	   the way a literal ❤️ emoji's fixed red would. */
+	--c-heart: #dda29b;
+
+	/* --- Typography --------------------------------------------------- */
+	--font-display: "Playfair Display", "Freight Big Pro", Georgia, "Times New Roman", serif;
+	--font-body: "Cardo", Georgia, "Times New Roman", serif;
+	--font-ui: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
+		Arial, "Noto Sans", "Liberation Sans", sans-serif;
+
+	/*
+	 * The reference runs a 1.253 scale multiplier over a 16px base, which is
+	 * where its fractional sizes come from. We reproduce the resulting values
+	 * rather than the multiplier.
+	 */
+	--fs-body: 1.125rem;       /* 18px  — ref 18px      */
+	--lh-body: 1.5;            /* 27px  — ref 27px      */
+
+	--fs-hero-title: clamp(2.5rem, 1.4rem + 4.4vw, 3.997rem);   /* ref 63.952px @1280 */
+	--lh-hero-title: 1.1;                                        /* ref 70.347/63.952  */
+	--fs-hero-sub: 1.253rem;   /* 20.048px — ref 20.048px */
+	--ls-hero-sub: 0.125rem;   /* 2.0048px — ref 2.0048px */
+
+	--fs-section-title: clamp(2rem, 1.3rem + 2.8vw, 2.997rem);  /* ref 47.952px @1280 */
+	--lh-section-title: 1.08;                                    /* ref 51.788/47.952  */
+
+	--fs-nav: 1.253rem;        /* 20.048px — ref 20.048px */
+	--lh-nav: 1.63;            /* 32.678px — ref 32.678px */
+
+	--fs-button: 1.253rem;     /* 20.048px — ref 20.048px */
+	--lh-button: 1.11;         /* 22.253px — ref 22.253px */
+	--ls-button: 0.0627rem;    /* 1.0024px — ref 1.0024px */
+
+	--fs-meta: 0.9375rem;      /* 15px — eyebrow / category meta */
+	--ls-meta: 0.09375rem;
+
+	/* --- Layout ------------------------------------------------------- */
+	/*
+	 * The reference's block is 1160px wide at x=60 but carries 15px of inner
+	 * padding, so its actual content runs 1130px from x=75. These two values
+	 * reproduce that: 1130 + 2×75 = 1280.
+	 */
+	--container: 1130px;       /* ref content width  */
+	--gutter: 4.6875rem;       /* 75px each side @1280 */
+	--gutter-sm: 1.25rem;      /* 20px on small screens */
+	--header-h: 8.75rem;       /* 140px — ref header over hero */
+	--header-h-sticky: 3.75rem;/* 60px  — ref .top-menu-fixed */
+
+	--space-section: clamp(3.5rem, 2rem + 6vw, 6.25rem);
+	--space-block: 1.5625rem;  /* 25px — ref .block-single-text padding */
+
+	/* --- Motion ------------------------------------------------------- */
+	--dur-reveal: 0.5s;        /* ref --animation-duration: 0.5s        */
+	--ease-reveal: cubic-bezier(0.37, 0, 0.63, 1); /* ref exactly       */
+	--dur-slide: 500ms;        /* ref slick fade: opacity 500ms         */
+	--dur-hover: 0.2s;         /* ref transition: all .2s ease-out      */
+	--ease-hover: ease-out;
+
+	/* --- Depth -------------------------------------------------------- */
+	--z-hero-arrows: 1;
+	--z-header: 3;
+	--z-sticky-header: 1030;   /* ref .top-menu-fixed z-index           */
+	--z-announce: 4;
+	--z-overlay-menu: 10000;
+}
+
+@media (max-width: 47.9375em) {
+	:root {
+		--gutter: var(--gutter-sm);
+		--header-h: 5rem;
+	}
+}

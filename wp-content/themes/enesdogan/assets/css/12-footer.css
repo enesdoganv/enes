@@ -1,0 +1,363 @@
+/*
+ * Site footer.
+ *
+ * The reference (AUDIT-ROUND-2.md §7) is one minimal flex row — copyright left,
+ * icons right. Per client direction this footer is fuller: a dark booking band,
+ * then link columns, then that original row as the bottom bar. The reference
+ * row's own metrics are kept intact below for the bottom bar.
+ */
+
+.site-footer {
+	background-color: var(--c-bg);
+}
+
+/* --- Booking band ------------------------------------------------------- */
+
+.footer-cta {
+	/* Same muted green as the announcement bar, so the two bookend the page. */
+	background-color: var(--c-announce-bg);
+	color: var(--c-announce-fg);
+}
+
+.footer-cta__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 3rem;
+	padding-block: 5rem;
+}
+
+.footer-cta__text {
+	max-width: 38rem;
+}
+
+.footer-cta__title {
+	margin: 0;
+	/* Headings default to ink; on the green band they have to follow the band. */
+	color: inherit;
+	font-family: var(--font-display);
+	font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.625rem);
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: 0.01em;
+}
+
+.footer-cta__lede {
+	margin: 1rem 0 0;
+	color: inherit;
+	font-family: var(--font-body);
+	font-size: 1rem;
+	line-height: 1.8;
+	/* 0.82 keeps it secondary to the title and still clears 4.5:1 on the green. */
+	opacity: 0.82;
+}
+
+.footer-cta__button {
+	flex-shrink: 0;
+}
+
+/* --- Link columns ------------------------------------------------------- */
+
+.footer-grid {
+	display: grid;
+	grid-template-columns: 1.4fr repeat(3, 1fr);
+	gap: 3rem 2.5rem;
+	padding-block: 5rem 3.5rem;
+}
+
+.footer-grid__name {
+	margin: 0;
+	font-family: var(--font-wordmark, var(--font-ui));
+	font-size: 1.0625rem;
+	letter-spacing: 0.34em;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.footer-grid__tagline {
+	margin: 1.25rem 0 0;
+	max-width: 24rem;
+	font-family: var(--font-body);
+	font-size: 0.9375rem;
+	line-height: 1.9;
+	color: var(--c-body);
+}
+
+.footer-grid__heading {
+	margin: 0 0 1.25rem;
+	font-family: var(--font-display);
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.footer-grid__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.footer-grid__list li {
+	margin-bottom: 0.25rem;
+}
+
+.footer-grid__list a,
+.footer-grid__plain {
+	display: inline-flex;
+	align-items: center;
+	/* 44px touch target without visually padding the list out. */
+	min-height: 2.75rem;
+	font-family: var(--font-body);
+	font-size: 0.9375rem;
+	line-height: 1.6;
+	color: var(--c-body);
+	text-decoration: none;
+	transition: color var(--dur-hover) var(--ease-hover);
+}
+
+.footer-grid__list a:hover,
+.footer-grid__list a:focus-visible {
+	color: var(--c-ink);
+	text-decoration: underline;
+	text-underline-offset: 0.35em;
+}
+
+.footer-grid__social {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	margin: 1rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.footer-grid__social a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	color: var(--c-ink);
+	opacity: 0.75;
+	transition: opacity var(--dur-hover) var(--ease-hover);
+}
+
+.footer-grid__social a:hover,
+.footer-grid__social a:focus-visible {
+	opacity: 1;
+}
+
+.footer-grid__social svg {
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+/* --- Bottom bar (the reference's original row) -------------------------- */
+
+.site-footer__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	flex-wrap: wrap;
+	border-top: 1px solid var(--c-rule-faint);
+	padding-block: 2rem;
+}
+
+.site-footer__copyright {
+	margin: 0;
+	margin-right: auto;              /* ref .mr-auto */
+	font-family: var(--font-body);
+	font-size: 0.9141rem;            /* ref 14.625px */
+	line-height: 2;                  /* ref 29.25px */
+	letter-spacing: normal;
+	color: var(--c-ink);             /* ref rgb(28,28,26) */
+}
+
+.site-footer__actions {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+.site-footer__social {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	list-style: none;
+	margin: 0;
+}
+
+.site-footer__social a,
+.site-footer__top {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.0625rem;                /* 49px — ref row height, > 44px target */
+	height: 3.0625rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--c-ink);
+	text-decoration: none;
+	cursor: pointer;
+	transition: opacity var(--dur-hover) var(--ease-hover);
+	opacity: 0.75;
+}
+
+.site-footer__social a:hover,
+.site-footer__social a:focus-visible,
+.site-footer__top:hover,
+.site-footer__top:focus-visible {
+	opacity: 1;
+}
+
+.site-footer__social svg {
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+.site-footer__top {
+	margin-left: 2rem;               /* ref: arrow sits apart from the icons */
+}
+
+.site-footer__top svg {
+	width: 0.875rem;
+	height: 1.25rem;
+}
+
+@media (max-width: 47.9375em) {
+	.site-footer__inner {
+		flex-direction: column;
+		text-align: center;
+	}
+
+	.site-footer__copyright {
+		margin-right: 0;
+	}
+
+	.site-footer__top {
+		margin-left: 1rem;
+	}
+}
+
+/* --- Language switcher (header) ---------------------------------------- */
+
+.lang-switch {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-left: 1rem;
+	list-style: none;
+}
+
+.lang-switch a {
+	display: block;
+	padding: 0.5rem 0.375rem;
+	font-family: var(--font-display);
+	font-size: 0.875rem;
+	letter-spacing: 0.1em;
+	text-decoration: none;
+	opacity: 0.6;
+	transition: opacity var(--dur-hover) var(--ease-hover);
+}
+
+.lang-switch a:hover,
+.lang-switch a:focus-visible,
+.lang-switch__item.is-current a {
+	opacity: 1;
+}
+
+.lang-switch__item.is-current a {
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+}
+
+@media (max-width: 61.9375em) {
+	.lang-switch {
+		margin: 1.5rem 0 0;
+		justify-content: center;
+	}
+
+	.lang-switch a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+}
+
+.site-footer__legal {
+	margin-inline: auto;
+}
+
+.site-footer__legal-list {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-footer__legal-list a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	font-family: var(--font-body);
+	font-size: 0.9141rem;
+	color: var(--c-muted);
+	text-decoration: none;
+}
+
+.site-footer__legal-list a:hover,
+.site-footer__legal-list a:focus-visible {
+	color: var(--c-ink);
+	text-decoration: underline;
+	text-underline-offset: 0.35em;
+}
+
+@media (max-width: 61.9375em) {
+	.footer-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.footer-grid__brand {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 47.9375em) {
+	.footer-cta__inner {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 2rem;
+		padding-block: 3.5rem;
+	}
+
+	.footer-grid {
+		grid-template-columns: 1fr;
+		gap: 2.5rem;
+		padding-block: 3.5rem 2rem;
+	}
+
+	/*
+	 * The wordmark's 0.34em tracking is wider than a 375px gutter allows once a
+	 * fallback font is in play; ease it off rather than risk a clipped line.
+	 */
+	.footer-grid__name {
+		font-size: 0.9375rem;
+		letter-spacing: 0.24em;
+	}
+
+	.site-footer__copyright {
+		overflow-wrap: anywhere;
+	}
+
+	.site-footer__legal-list {
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+	}
+}

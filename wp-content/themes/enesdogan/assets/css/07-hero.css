@@ -1,0 +1,261 @@
+/*
+ * Hero slideshow.
+ *
+ * Reference (MEASUREMENTS.md §3):
+ *   height 100vh, object-fit cover, rgba(0,0,0,.2) tint,
+ *   content wrapper absolutely centred, crossfade opacity over 500ms,
+ *   arrow hit zones 20% wide at opacity .5 -> 1 over .2s ease-out,
+ *   arrow icons 24px white, inset 80px.
+ */
+
+.hero {
+	position: relative;
+	height: 100vh;
+	min-height: 34rem;
+	overflow: hidden;
+	background-color: #0f0f0e; /* prevents a white flash before the first paint */
+	/* Ref header block is 745 = a 720px hero plus 25px of white beneath it. */
+	margin-bottom: 25px;
+}
+
+/* Small viewports: 100vh jumps when mobile browser chrome hides. */
+@supports (height: 100svh) {
+	.hero {
+		height: 100svh;
+	}
+}
+
+.hero__slides {
+	position: absolute;
+	inset: 0;
+}
+
+.hero__slide {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity var(--dur-slide) ease; /* ref: opacity 500ms */
+	pointer-events: none;
+}
+
+.hero__slide.is-active {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.hero__media {
+	position: absolute;
+	inset: 0;
+}
+
+.hero__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;          /* ref exactly */
+	object-position: 50% 50%;   /* ref exactly */
+}
+
+.hero__tint {
+	position: absolute;
+	inset: 0;
+	background-color: var(--c-hero-tint); /* ref rgba(0,0,0,.2) */
+}
+
+/*
+ * Contrast scrim.
+ *
+ * The reference's flat rgba(0,0,0,.2) tint is not enough on a bright frame:
+ * white text over a pale sky measures 1.61:1, well under the 3:1 that large
+ * text needs. This adds a wide, heavily feathered radial darkening centred on
+ * the caption only. Over a pure-white image the text area lands at ~#939393,
+ * which measures 3.05:1; at the frame edges the scrim is fully transparent, so
+ * the image still reads as bright as the reference's.
+ */
+.hero__tint::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(
+		ellipse 75% 55% at 50% 50%,
+		rgba(0, 0, 0, 0.3) 0%,
+		rgba(0, 0, 0, 0.28) 50%,
+		rgba(0, 0, 0, 0) 78%
+	);
+}
+
+.hero__content {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	right: 0;
+	z-index: 1;
+	/* Caption sits 1cm (38px) below true centre, per client direction. */
+	transform: translateY(calc(-50% + 38px));
+	text-align: center;
+	color: var(--c-on-dark);
+	padding-inline: var(--gutter);
+}
+
+.hero__inner {
+	max-width: 900px;   /* ref .max-w-900 */
+	margin-inline: auto;
+}
+
+.hero__title {
+	margin: 0;
+	color: var(--c-on-dark);
+	font-family: var(--font-display);
+	font-size: var(--fs-hero-title);
+	font-weight: 400;
+	line-height: var(--lh-hero-title);
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+/* Per-word spans, matching the reference's `.spanify` treatment. */
+.hero__title .spanify {
+	display: inline-block;
+	hyphens: auto;
+	word-break: break-word;
+}
+
+.hero__title .spanify + .spanify {
+	margin-left: 0.25em;
+}
+
+/* Words rise in sequence as each slide becomes active. */
+.hero__slide.is-active .hero__title .spanify {
+	animation: hero-word var(--dur-reveal) var(--ease-reveal) backwards;
+	animation-delay: calc(var(--word-index) * 0.09s + 0.15s);
+}
+
+@keyframes hero-word {
+	from {
+		opacity: 0;
+		transform: translateY(0.4em);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.hero__subtitle {
+	margin: 1.25rem 0 0;     /* ref margin-top: 20px */
+	font-family: var(--font-display);
+	font-size: var(--fs-hero-sub);
+	line-height: 1.17;       /* ref 23.456/20.048 */
+	letter-spacing: var(--ls-hero-sub);
+	text-transform: uppercase;
+	color: var(--c-on-dark);
+}
+
+.hero__cta {
+	margin-top: 2rem;
+}
+
+/* --- Arrows ------------------------------------------------------------ */
+
+.hero__arrow {
+	position: absolute;
+	top: 0;
+	z-index: var(--z-hero-arrows);
+	width: 20%;              /* ref 20% hit zone */
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--c-on-dark);
+	cursor: pointer;
+	opacity: 0.5;            /* ref .5 */
+	transition: opacity var(--dur-hover) var(--ease-hover); /* ref .2s ease-out */
+}
+
+.hero__arrow:hover,
+.hero__arrow:focus-visible {
+	opacity: 1;              /* ref 1 on hover */
+}
+
+.hero__arrow--prev {
+	left: 0;
+}
+
+.hero__arrow--next {
+	right: 0;
+}
+
+.hero__arrow svg {
+	position: absolute;
+	top: 50%;
+	width: 1.5rem;           /* ref 24px */
+	height: 1.5rem;
+	transform: translateY(-50%);
+}
+
+.hero__arrow--prev svg {
+	left: 5rem;              /* ref 80px */
+}
+
+.hero__arrow--next svg {
+	right: 5rem;             /* ref 80px */
+}
+
+/* --- Counter ------------------------------------------------------------ */
+
+/*
+ * Reference: `.theme-two-header__slide-count` is a 23×150 column pinned to
+ * top:50% / right:80px and pulled up by half its height — current index at the
+ * top, total at the bottom, 110px of air between them. Not a horizontal
+ * counter at the bottom centre.
+ */
+.hero__counter {
+	position: absolute;
+	top: 50%;
+	right: 5rem;              /* ref right: 80px — same inset as the arrows */
+	z-index: var(--z-hero-arrows);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: 9.375rem;         /* ref 150px */
+	transform: translateY(-50%);
+	color: var(--c-on-dark);
+	font-family: var(--font-display);
+	font-size: 1.125rem;      /* ref 18px */
+	line-height: 1.11;        /* ref 19.98px */
+	letter-spacing: 0.14em;   /* ref 2.52px */
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	/*
+	 * The counter overlaps the next-arrow's icon exactly, and being later in
+	 * the DOM it was swallowing the arrow's clicks. It is decorative
+	 * (aria-hidden), so it must never take pointer events.
+	 */
+	pointer-events: none;
+}
+
+/* No connecting line between the two numbers — just the gap. */
+.hero__counter-sep {
+	flex: 1;
+	overflow: hidden;
+	text-indent: -999em;
+}
+
+@media (max-width: 47.9375em) {
+	.hero__arrow {
+		width: 28%;
+	}
+
+	.hero__arrow--prev svg {
+		left: 1rem;
+	}
+
+	.hero__arrow--next svg {
+		right: 1rem;
+	}
+
+	.hero__counter {
+		right: 1rem;
+		height: 6rem;
+		font-size: 0.9375rem;
+	}
+}

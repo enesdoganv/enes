@@ -1,0 +1,180 @@
+/*
+ * Scroll-reveal.
+ *
+ * Reproduces the reference's `.animatable` system class-for-class:
+ *   pre-reveal opacity .01, 0.5s duration, cubic-bezier(.37,0,.63,1),
+ *   scaleDown = scale(1.1) + blur(1px), scaleUp = scale(.9) + blur(1px),
+ *   revealDown = clip-path inset(0 0 100% 0).
+ *
+ * `--animated` is added by the IntersectionObserver; `--finished` is added on
+ * transitionend so the element stops carrying transform/filter state.
+ */
+
+[data-reveal] {
+	--reveal-opacity: 1;
+	--reveal-scale: 1;
+	--reveal-duration: var(--dur-reveal);
+	--reveal-delay: 0s;
+}
+
+/* No transition until the observer has armed the element. */
+[data-reveal]:not(.is-animated) {
+	transition: none !important;
+}
+
+/*
+ * The hidden pre-reveal state is scoped to `.js`, which is set by an inline
+ * script in the head. Without JS the content is simply visible — a reveal
+ * effect must never be able to leave the page permanently blank.
+ */
+.js [data-reveal]:not(.is-finished) {
+	opacity: 0.01;
+}
+
+[data-reveal].is-animated:not(.is-finished) {
+	opacity: var(--reveal-opacity);
+	transition: opacity var(--reveal-duration) var(--ease-reveal) var(--reveal-delay);
+}
+
+/* --- scaleDown: settles in from slightly oversized --------------------- */
+[data-reveal="scale-down"]:not(.is-finished) {
+	transform: scale(calc(var(--reveal-scale) * 1.1));
+	filter: blur(1px);
+}
+
+[data-reveal="scale-down"].is-animated:not(.is-finished) {
+	transform: scale(var(--reveal-scale));
+	filter: blur(0);
+	transition:
+		opacity var(--reveal-duration) var(--ease-reveal) var(--reveal-delay),
+		transform var(--reveal-duration) var(--ease-reveal) var(--reveal-delay),
+		filter var(--reveal-duration) var(--ease-reveal) var(--reveal-delay);
+}
+
+/* --- scaleUp: grows into place ---------------------------------------- */
+[data-reveal="scale-up"]:not(.is-finished) {
+	transform: scale(calc(var(--reveal-scale) * 0.9));
+	filter: blur(1px);
+}
+
+[data-reveal="scale-up"].is-animated:not(.is-finished) {
+	transform: scale(var(--reveal-scale));
+	filter: blur(0);
+	transition:
+		opacity var(--reveal-duration) var(--ease-reveal) var(--reveal-delay),
+		transform var(--reveal-duration) var(--ease-reveal) var(--reveal-delay),
+		filter var(--reveal-duration) var(--ease-reveal) var(--reveal-delay);
+}
+
+/* --- revealDown: wipes downward --------------------------------------- */
+[data-reveal="wipe-down"]:not(.is-finished) {
+	clip-path: inset(0 0 100% 0);
+	opacity: 1;
+}
+
+[data-reveal="wipe-down"].is-animated:not(.is-finished) {
+	clip-path: inset(0 0 0 0);
+	transition: clip-path var(--reveal-duration) var(--ease-reveal) var(--reveal-delay);
+}
+
+/* --- fade only -------------------------------------------------------- */
+[data-reveal="fade"]:not(.is-finished) {
+	transform: none;
+	filter: none;
+}
+
+/*
+ * Respect the OS setting. The reference does not do this; we do, because a
+ * blur+scale reveal on every block is exactly what vestibular-sensitive users
+ * turn the setting on for.
+ */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	[data-reveal],
+	[data-reveal]:not(.is-finished),
+	[data-reveal].is-animated:not(.is-finished) {
+		opacity: 1 !important;
+		transform: none !important;
+		filter: none !important;
+		clip-path: none !important;
+		transition: none !important;
+	}
+}
+
+/*
+ * Print / PDF export.
+ *
+ * Scroll-reveal holds elements at opacity .01 until the observer arms them.
+ * When a page is printed, everything below the fold has never intersected the
+ * viewport, so whole sections export blank — this is what produced the nearly
+ * empty page in the PDF export. Force the final state for print.
+ */
+@media print {
+	[data-reveal],
+	[data-reveal]:not(.is-finished),
+	[data-reveal].is-animated:not(.is-finished) {
+		opacity: 1 !important;
+		transform: none !important;
+		filter: none !important;
+		clip-path: none !important;
+		transition: none !important;
+	}
+
+	/* Slideshow: print the active frame only, at a sane height. */
+	.hero {
+		height: 70vh;
+		page-break-inside: avoid;
+	}
+
+	.hero__slide {
+		opacity: 0;
+	}
+
+	.hero__slide.is-active {
+		opacity: 1;
+	}
+
+	.hero__arrow,
+	.announcement,
+	.nav-toggle,
+	.kudos__nav,
+	.site-footer__top {
+		display: none !important;
+	}
+
+	/* Rotating testimonials: print them all rather than only the visible one. */
+	.kudos__slide[hidden] {
+		display: grid !important;
+	}
+
+	.collage,
+	.closing-strip,
+	.kudos,
+	.statement,
+	.tagline {
+		page-break-inside: avoid;
+	}
+}
+
+/*
+ * The pinned header is `position: fixed`, and Chrome repeats fixed elements on
+ * every printed sheet — which overprinted the nav across the middle of pages
+ * 3, 6 and 7 of the PDF export. Pin it back into the flow for print.
+ */
+@media print {
+	.site-header {
+		position: absolute !important;
+	}
+
+	.site-header.is-pinned {
+		position: absolute !important;
+		height: auto;
+	}
+
+	.site-header::before {
+		display: none;
+	}
+}

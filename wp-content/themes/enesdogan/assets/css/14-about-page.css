@@ -1,0 +1,406 @@
+/*
+ * About page (/a-propos/).
+ *
+ * Namespaced `bio-` on purpose: the homepage About section owns `.about__*`,
+ * and sharing those class names is what broke this page previously — the
+ * canvas-scoped widths leaked onto a template that has no canvas.
+ *
+ * Every position is a live measurement of the reference /about/ page at
+ * 1280×720 — see reference/AUDIT-ABOUT-PAGE.md. Each block is an absolute
+ * canvas expressed as percentages of its own box, exactly like the homepage.
+ */
+
+/* --- Shared canvas behaviour ------------------------------------------- */
+
+/* Ref spacer block between banner/intro and video/facts. */
+.bio-spacer {
+	height: 40px;
+}
+
+.bio-canvas {
+	position: relative;
+	width: 100%;
+	max-width: 1280px;
+	margin-inline: auto;
+}
+
+.bio-canvas > * {
+	position: absolute;
+	margin: 0;
+}
+
+.bio-figure {
+	overflow: hidden;
+}
+
+.bio-figure img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.bio-heading {
+	font-family: var(--font-display);
+	font-size: var(--fs-hero-title);      /* ref 63.952px */
+	line-height: var(--lh-hero-title);    /* ref 70.347px */
+	font-weight: 400;
+	color: var(--c-ink);
+}
+
+.bio-prose {
+	font-family: var(--font-body);        /* ref Cardo */
+	font-size: 1.125rem;                  /* ref 18px */
+	line-height: 2;                       /* ref 36px */
+	color: var(--c-body);
+}
+
+.bio-prose p {
+	margin-bottom: 2.25rem;
+}
+
+.bio-prose p:last-child {
+	margin-bottom: 0;
+}
+
+.bio-rule {
+	height: 1px;
+	border: 0;
+	background-color: var(--c-rule);
+}
+
+.bio-eyebrow {
+	font-family: var(--font-display);
+	font-size: 1.253rem;      /* ref 20.048px */
+	line-height: 1.17;        /* ref 23.456px */
+	letter-spacing: 0.1em;    /* ref 2.0048px */
+	text-transform: uppercase;
+	text-align: center;
+	color: var(--c-ink);
+}
+
+/*
+ * Descriptor word rows. Ref columns: 178 / 226 / 178 / 226 at
+ * x = 75 / 361 / 693 / 979 → four tracks with ~107px gaps inside 1130.
+ */
+.bio-traits {
+	display: grid;
+	grid-template-columns: minmax(0, 178fr) minmax(0, 226fr) minmax(0, 178fr) minmax(0, 226fr);
+	gap: 107px;
+	list-style: none;
+}
+
+.bio-trait {
+	font-family: var(--font-display);
+	font-size: var(--fs-section-title);   /* ref 47.952px */
+	line-height: 1.08;                    /* ref 51.788px */
+	text-align: center;
+	text-transform: none;                 /* ref: sentence case */
+	color: var(--c-ink);
+}
+
+/* --- Banner (ref block 625, photo 600) --------------------------------- */
+
+.bio-banner {
+	position: relative;
+	height: 600px;            /* ref banner--size_md */
+	overflow: hidden;
+	background-color: #0f0f0e;
+	margin-bottom: 25px;
+}
+
+.bio-banner__media,
+.bio-banner__media img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.bio-banner__tint {
+	position: absolute;
+	inset: 0;
+	background-color: var(--c-hero-tint);
+}
+
+/* Same contrast scrim rationale as the hero — see 07-hero.css. */
+.bio-banner__tint::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(
+		ellipse 75% 55% at 50% 50%,
+		rgba(0, 0, 0, 0.3) 0%,
+		rgba(0, 0, 0, 0.28) 50%,
+		rgba(0, 0, 0, 0) 78%
+	);
+}
+
+.bio-banner__content {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	right: 0;
+	z-index: 1;
+	transform: translateY(-50%);
+	padding-inline: var(--gutter);
+	text-align: center;
+	color: var(--c-on-dark);
+}
+
+.bio-banner__title {
+	max-width: 900px;
+	margin-inline: auto;
+	font-family: var(--font-display);
+	font-size: var(--fs-hero-title);
+	line-height: var(--lh-hero-title);
+	font-weight: 400;
+	color: var(--c-on-dark);
+}
+
+.bio-banner__subtitle {
+	margin-top: 1.25rem;
+	font-family: var(--font-display);
+	font-size: var(--fs-hero-sub);      /* ref 20.048px */
+	line-height: 1.17;
+	letter-spacing: var(--ls-hero-sub); /* ref 2.0048px */
+	text-transform: uppercase;
+	color: var(--c-on-dark);
+}
+
+/* --- Block A: "THIS IS ME" (canvas 1280 × 1311) ------------------------ */
+
+.bio-intro {
+	aspect-ratio: 1280 / 1311;
+}
+
+.bio-intro__title    { left: 5.859%;  top: 1.907%;  width: 36.25%;  z-index: 0; text-transform: uppercase; }
+.bio-intro__img--far { left: 72.734%; top: 1.907%;  width: 27.266%; z-index: 1; aspect-ratio: 349 / 789; }
+.bio-intro__img--near{ left: 50.469%; top: 10.069%; width: 28.828%; z-index: 2; aspect-ratio: 369 / 568; }
+.bio-intro__text     { left: 9.609%;  top: 18.230%; width: 36.25%;  z-index: 3; }
+.bio-intro__cta      { left: 9.609%;  top: 60.336%; z-index: 19; }
+.bio-intro__rule     { left: 0;       top: 73.913%; width: 100%;    z-index: 4; }
+.bio-intro__eyebrow  { left: 28.203%; top: 79.328%; width: 43.672%; z-index: 5; }
+.bio-intro__traits   { left: 5.859%;  top: 84.744%; width: 88.281%; z-index: 6; }
+.bio-intro__rule--end{ left: 35.625%; top: 96.263%; width: 28.828%; z-index: 11; }
+
+/* --- Video / feature banner (ref 1280 × 613, flushed) ------------------ */
+
+.bio-video {
+	position: relative;
+	height: 613px;
+	overflow: hidden;
+	background-color: #0f0f0e;
+}
+
+.bio-video__media,
+.bio-video__media img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.bio-video__tint {
+	position: absolute;
+	inset: 0;
+	background-color: rgba(0, 0, 0, 0.3);
+}
+
+.bio-video__content {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1.25rem;
+	padding-inline: var(--gutter);
+	text-align: center;
+	color: var(--c-on-dark);
+}
+
+.bio-video__title {
+	font-family: var(--font-display);
+	font-size: var(--fs-hero-title);
+	line-height: var(--lh-hero-title);
+	font-weight: 400;
+	color: var(--c-on-dark);
+}
+
+.bio-video__subtitle {
+	font-family: var(--font-display);
+	font-size: var(--fs-hero-sub);
+	letter-spacing: var(--ls-hero-sub);
+	text-transform: uppercase;
+}
+
+.bio-video__play {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 4.5rem;
+	height: 4.5rem;
+	margin-top: 1rem;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	background: none;
+	color: var(--c-on-dark);
+	cursor: pointer;
+	transition: background-color var(--dur-hover) var(--ease-hover),
+		color var(--dur-hover) var(--ease-hover);
+}
+
+.bio-video__play:hover,
+.bio-video__play:focus-visible {
+	background-color: var(--c-on-dark);
+	color: var(--c-ink);
+}
+
+.bio-video__play svg {
+	width: 1.125rem;
+	height: 1.25rem;
+	margin-left: 0.25rem;
+}
+
+/* --- Block B: facts + obsession (canvas 1280 × 1709) ------------------- */
+
+.bio-facts {
+	aspect-ratio: 1280 / 1709;
+}
+
+.bio-facts__rule      { left: 9.609%;  top: 7.724%;  width: 54.844%; z-index: 5; }
+.bio-facts__img       { left: 0;       top: 3.569%;  width: 19.844%; z-index: 2; aspect-ratio: 254 / 624; }
+.bio-facts__title     { left: 61.641%; top: 5.617%;  width: 32.5%;   z-index: 3; text-align: right; }
+.bio-facts__text      { left: 24.453%; top: 13.985%; width: 62.266%; z-index: 0; }
+.bio-facts__title--2  { left: 5.859%;  top: 56.700%; width: 39.922%; z-index: 4; text-align: left; }
+.bio-facts__rule--2   { left: 43.047%; top: 58.807%; width: 39.922%; z-index: 7; }
+.bio-facts__img--2    { left: 69.063%; top: 50.497%; width: 30.938%; z-index: 6; aspect-ratio: 396 / 679; }
+.bio-facts__text--2   { left: 9.609%;  top: 69.221%; width: 54.844%; z-index: 1; }
+.bio-facts__cta       { left: 35.625%; top: 92.978%; z-index: 8; }
+
+/* --- Second descriptor row (canvas 1280 × 332) ------------------------- */
+
+.bio-traits-band {
+	aspect-ratio: 1280 / 332;
+}
+
+.bio-traits-band__rule    { left: 35.625%; top: 7.530%;  width: 28.828%; z-index: 10; }
+.bio-traits-band__eyebrow { left: 28.203%; top: 28.916%; width: 43.672%; z-index: 12; }
+.bio-traits-band__traits  { left: 5.859%;  top: 50.602%; width: 88.281%; z-index: 13; }
+
+/* --- Kind words (canvas 1280 × 1124) ----------------------------------- */
+
+.bio-kudos {
+	aspect-ratio: 1280 / 1124;
+}
+
+.bio-kudos__title    { left: 5.859%;  top: 5.427%;  width: 36.25%;  z-index: 1; text-transform: uppercase; }
+.bio-kudos__img      { left: 9.609%;  top: 18.061%; width: 28.828%; z-index: 0; aspect-ratio: 369 / 682; }
+.bio-kudos__author   { left: 50.469%; top: 18.061%; width: 28.828%; z-index: 2; }
+.bio-kudos__context  { left: 50.469%; top: 24.377%; width: 28.828%; z-index: 3; }
+.bio-kudos__quote    { left: 43.047%; top: 30.783%; width: 43.672%; z-index: 4; }
+.bio-kudos__cta      { left: 39.297%; top: 86.121%; z-index: 5; }
+
+.bio-kudos__author {
+	font-family: var(--font-display);
+	font-size: 2.253rem;      /* ref 36.048px */
+	line-height: 1.2;         /* ref 43.258px */
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.bio-kudos__context {
+	font-family: var(--font-display);
+	font-size: 0.9844rem;     /* ref 15.75px */
+	line-height: 1.43;
+	letter-spacing: 0.14em;
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+/* --- More links (canvas 1280 × 229) ------------------------------------ */
+
+.bio-links {
+	aspect-ratio: 1280 / 229;
+}
+
+.bio-links__eyebrow { left: 5.859%; top: 24.017%; width: 88.281%; z-index: 1; }
+
+.bio-links__nav {
+	left: 5.859%;
+	top: 60.262%;
+	width: 88.281%;
+	z-index: 2;
+}
+
+.bio-links__list {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 3.75rem;
+	list-style: none;
+}
+
+.bio-links__list a {
+	font-family: var(--font-body);
+	font-size: 1.125rem;      /* ref 18px */
+	text-decoration: none;
+}
+
+.bio-links__list a:hover,
+.bio-links__list a:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
+/* --- Responsive fallback ------------------------------------------------ */
+
+@media (max-width: 61.9375em) {
+	.bio-canvas {
+		aspect-ratio: auto !important;
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		padding: var(--space-section) var(--gutter);
+	}
+
+	.bio-canvas > * {
+		position: static;
+		left: auto;
+		top: auto;
+		width: auto !important;
+	}
+
+	.bio-canvas .bio-heading {
+		font-size: var(--fs-section-title);
+		line-height: var(--lh-section-title);
+		text-align: left;
+	}
+
+	.bio-traits {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	.bio-banner,
+	.bio-video {
+		height: 60vh;
+		min-height: 22rem;
+	}
+
+	.bio-intro__img--far  { aspect-ratio: 349 / 789; }
+	.bio-intro__img--near { aspect-ratio: 369 / 568; }
+	.bio-facts__img       { aspect-ratio: 254 / 624; }
+	.bio-facts__img--2    { aspect-ratio: 396 / 679; }
+	.bio-kudos__img       { aspect-ratio: 369 / 682; }
+}
+
+/* Call to action under the banner caption on service and sector pages. */
+.bio-banner__cta {
+	margin-top: 2rem;
+}

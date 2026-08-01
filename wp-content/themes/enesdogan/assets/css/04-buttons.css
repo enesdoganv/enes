@@ -1,0 +1,78 @@
+/*
+ * Buttons.
+ *
+ * Reference: Freight Big Pro 20.048px/22.253px, letter-spacing 1.0024px,
+ * background rgb(19,18,17), radius 0, padding 14px/30px, transition all .2s ease-out.
+ */
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3.125rem;           /* 50px — ref measured box height */
+	/*
+	 * Reference is padding 14px/30px with no border, for a 50px box. We keep a
+	 * 1px border so the fill can invert on hover, so the block padding drops by
+	 * that 1px each side to land on the same 50px total.
+	 */
+	padding: 0.8125rem 1.875rem;    /* 13px / 30px */
+	border: 1px solid var(--c-button-bg);
+	border-radius: 0;               /* ref 0px                        */
+	background-color: var(--c-button-bg);
+	color: var(--c-button-fg);
+	font-family: var(--font-display);
+	font-size: var(--fs-button);
+	line-height: var(--lh-button);
+	letter-spacing: var(--ls-button);
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition:
+		background-color var(--dur-hover) var(--ease-hover),
+		color var(--dur-hover) var(--ease-hover),
+		border-color var(--dur-hover) var(--ease-hover);
+}
+
+.btn:hover,
+.btn:focus-visible {
+	background-color: transparent;
+	color: var(--c-button-bg);
+}
+
+/*
+ * Over imagery: solid white at rest, emptying to outline on hover — the
+ * reverse of the usual ghost button, per client direction.
+ */
+.btn--ghost {
+	border-color: var(--c-on-dark);
+	background-color: var(--c-on-dark);
+	color: var(--c-ink);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+	background-color: transparent;
+	color: var(--c-on-dark);
+}
+
+/* Quiet inline link with an animated rule — used for "read the story" links. */
+.link-underline {
+	display: inline-block;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	text-decoration: none;
+	padding-bottom: 0.25rem;
+	background-image: linear-gradient(currentColor, currentColor);
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 100% 1px;
+	transition: background-size var(--dur-hover) var(--ease-hover);
+}
+
+.link-underline:hover,
+.link-underline:focus-visible {
+	background-size: 0 1px;
+}

@@ -1,0 +1,207 @@
+/* Gift card product page and WooCommerce surfaces. */
+
+.giftcard-fields {
+	margin: 2rem 0;
+	padding: 0;
+	border: 0;
+}
+
+.giftcard-fields__legend {
+	padding: 0;
+	margin-bottom: 1rem;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.giftcard-amounts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-bottom: 1.5rem;
+}
+
+.giftcard-amount {
+	position: relative;
+}
+
+.giftcard-amount input {
+	position: absolute;
+	opacity: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	cursor: pointer;
+}
+
+.giftcard-amount span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	padding: 0.625rem 1.25rem;
+	border: 1px solid var(--c-rule);
+	font-family: var(--font-display);
+	font-size: 1.0625rem;
+	letter-spacing: 0.04em;
+	transition:
+		border-color var(--dur-hover) var(--ease-hover),
+		background-color var(--dur-hover) var(--ease-hover),
+		color var(--dur-hover) var(--ease-hover);
+}
+
+.giftcard-amount input:checked + span {
+	border-color: var(--c-button-bg);
+	background-color: var(--c-button-bg);
+	color: var(--c-button-fg);
+}
+
+.giftcard-amount input:focus-visible + span {
+	outline: 2px solid var(--c-ink);
+	outline-offset: 2px;
+}
+
+.giftcard-field {
+	margin-bottom: 1.25rem;
+}
+
+.giftcard-field label {
+	display: block;
+	margin-bottom: 0.5rem;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+/* The custom-amount input only matters once "Autre montant" is chosen. */
+.giftcard-field--custom {
+	display: none;
+}
+
+.giftcard-fields:has(input[value="custom"]:checked) .giftcard-field--custom {
+	display: block;
+}
+
+/* --- Gift card marketing page ------------------------------------------ */
+
+.giftcard-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: clamp(2rem, 1rem + 4vw, 5rem);
+	align-items: center;
+	padding-block: var(--space-section);
+}
+
+.giftcard-hero__media img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.giftcard-steps {
+	--grid-cols: 3;
+	list-style: none;
+	padding-bottom: var(--space-section);
+	counter-reset: step;
+}
+
+.giftcard-step {
+	counter-increment: step;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--c-rule);
+}
+
+.giftcard-step::before {
+	content: counter(step, decimal-leading-zero);
+	display: block;
+	margin-bottom: 0.75rem;
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	color: var(--c-muted);
+}
+
+@media (max-width: 47.9375em) {
+	.giftcard-hero {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* --- WooCommerce defaults we do want to restyle ------------------------- */
+
+.woocommerce-notices-wrapper .woocommerce-message,
+.woocommerce-notices-wrapper .woocommerce-error,
+.woocommerce-notices-wrapper .woocommerce-info {
+	margin-bottom: 2rem;
+	padding: 1rem 1.25rem;
+	border-left: 2px solid var(--c-ink);
+	background-color: #faf8f5;
+	list-style: none;
+	font-size: 1rem;
+}
+
+.woocommerce-notices-wrapper .woocommerce-error {
+	border-left-color: #a12b21;
+}
+
+.woocommerce button.button,
+.woocommerce a.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit {
+	min-height: 3.125rem;
+	padding: 0.875rem 1.875rem;
+	border: 1px solid var(--c-button-bg);
+	border-radius: 0;
+	background-color: var(--c-button-bg);
+	color: var(--c-button-fg);
+	font-family: var(--font-display);
+	font-size: var(--fs-button);
+	letter-spacing: var(--ls-button);
+	text-transform: uppercase;
+	transition:
+		background-color var(--dur-hover) var(--ease-hover),
+		color var(--dur-hover) var(--ease-hover);
+}
+
+.woocommerce button.button:hover,
+.woocommerce a.button:hover,
+.woocommerce input.button:hover,
+.woocommerce #respond input#submit:hover {
+	background-color: transparent;
+	color: var(--c-button-bg);
+}
+
+/* WooCommerce page wrapper — no sidebar in this design. */
+.shop-layout {
+	padding-block: var(--space-section);
+}
+
+.shop-layout .product {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: clamp(2rem, 1rem + 4vw, 4rem);
+	align-items: start;
+}
+
+.shop-layout .product .entry-title,
+.shop-layout .product .product_title {
+	font-size: var(--fs-section-title);
+	line-height: var(--lh-section-title);
+	text-transform: uppercase;
+}
+
+.shop-layout .product .price {
+	margin-block: 1rem;
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	color: var(--c-muted);
+}
+
+@media (max-width: 47.9375em) {
+	.shop-layout .product {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

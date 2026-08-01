@@ -1,0 +1,230 @@
+<?php
+/**
+ * Shared rendering helpers.
+ *
+ * @package EnesDogan
+ */
+
+declare( strict_types = 1 );
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Build the class list for a scroll-reveal element.
+ *
+ * Mirrors the reference's `.animatable` variants: scale-down, scale-up,
+ * wipe-down, fade.
+ *
+ * @param string $variant One of: scale-down, scale-up, wipe-down, fade.
+ * @param float  $delay   Stagger delay in seconds.
+ */
+function enesdogan_reveal_attrs( string $variant = 'scale-down', float $delay = 0.0 ): string {
+	$allowed = array( 'scale-down', 'scale-up', 'wipe-down', 'fade' );
+
+	if ( ! in_array( $variant, $allowed, true ) ) {
+		$variant = 'scale-down';
+	}
+
+	/*
+	 * A data attribute, not a class: these attributes are printed inside tags
+	 * that already carry a class attribute, and a second class attribute is
+	 * silently discarded by the parser.
+	 */
+	$attrs = sprintf( 'data-reveal="%s"', esc_attr( $variant ) );
+
+	if ( $delay > 0 ) {
+		$attrs .= sprintf( ' style="--reveal-delay:%ss"', esc_attr( (string) round( $delay, 3 ) ) );
+	}
+
+	return $attrs;
+}
+
+/**
+ * Echo the reveal attributes.
+ */
+function enesdogan_reveal( string $variant = 'scale-down', float $delay = 0.0 ): void {
+	// Already escaped inside enesdogan_reveal_attrs().
+	echo enesdogan_reveal_attrs( $variant, $delay ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+
+/**
+ * Wrap each word of a heading in a span, matching the reference's `.spanify`
+ * treatment so words can be staggered individually.
+ *
+ * @param string $text Plain-text heading.
+ */
+function enesdogan_spanify( string $text ): string {
+	$words = preg_split( '/\s+/u', trim( $text ), -1, PREG_SPLIT_NO_EMPTY );
+
+	if ( empty( $words ) ) {
+		return '';
+	}
+
+	$out = '';
+	foreach ( $words as $i => $word ) {
+		$out .= sprintf(
+			'<span class="spanify" style="--word-index:%d">%s</span>',
+			(int) $i,
+			esc_html( $word )
+		);
+	}
+
+	return $out;
+}
+
+/**
+ * Render a responsive image from an attachment ID with a required alt fallback.
+ *
+ * @param int    $attachment_id Attachment ID.
+ * @param string $size          Registered image size.
+ * @param array  $args          class, sizes, loading, fetchpriority, fallback_alt.
+ */
+function enesdogan_image( int $attachment_id, string $size = 'large', array $args = array() ): string {
+	if ( ! $attachment_id ) {
+		return '';
+	}
+
+	$defaults = array(
+		'class'         => '',
+		'sizes'         => '',
+		'loading'       => 'lazy',
+		'fetchpriority' => '',
+		'fallback_alt'  => '',
+	);
+
+	$args = wp_parse_args( $args, $defaults );
+
+	$alt = (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true );
+
+	if ( '' === trim( $alt ) ) {
+		$alt = $args['fallback_alt'];
+	}
+
+	$attr = array(
+		'alt'     => $alt,
+		'class'   => $args['class'],
+		'loading' => $args['loading'],
+	);
+
+	if ( $args['sizes'] ) {
+		$attr['sizes'] = $args['sizes'];
+	}
+
+	if ( $args['fetchpriority'] ) {
+		$attr['fetchpriority'] = $args['fetchpriority'];
+		// An eager, high-priority image must not also be lazy.
+		$attr['loading']       = 'eager';
+	}
+
+	return wp_get_attachment_image( $attachment_id, $size, false, $attr );
+}
+
+/**
+ * Resolve a service's call to action.
+ *
+ * Driven by the per-service `has_price` toggle rather than a hardcoded list,
+ * so editors can flip a category between fixed-price and quote-based.
+ *
+ * @param int $post_id Service page ID.
+ * @return array{label:string,url:string,price:string,is_quote:bool}
+ */
+function enesdogan_service_cta( int $post_id ): array {
+	$has_price = (bool) get_field( 'has_price', $post_id );
+	$contact   = enesdogan_page_url_by_template( 'templates/page-contact.php' );
+
+	if ( ! $has_price ) {
+		return array(
+			'label'    => __( 'Demander un devis', 'enesdogan' ),
+			'url'      => $contact,
+			'price'    => __( 'Sur devis', 'enesdogan' ),
+			'is_quote' => true,
+		);
+	}
+
+	$amount = (float) get_field( 'starting_price', $post_id );
+
+	return array(
+		'label'    => __( 'Réserver une séance', 'enesdogan' ),
+		'url'      => (string) ( get_field( 'booking_url', $post_id ) ?: $contact ),
+		/* translators: %s: formatted starting price, e.g. "450 €". */
+		'price'    => sprintf( __( 'À partir de %s', 'enesdogan' ), enesdogan_format_price( $amount ) ),
+		'is_quote' => false,
+	);
+}
+
+/**
+ * Format a price in French convention: "450 €" with a non-breaking space.
+ */
+function enesdogan_format_price( float $amount ): string {
+	return number_format_i18n( $amount, 0 ) . "\u{00A0}€";
+}
+
+/**
+ * Find the permalink of the page using a given template, language-aware.
+ */
+function enesdogan_page_url_by_template( string $template ): string {
+	$cache_key = 'enesdogan_tpl_' . md5( $template . '|' . enesdogan_current_language() );
+	$cached    = wp_cache_get( $cache_key, 'enesdogan' );
+
+	if ( false !== $cached ) {
+		return (string) $cached;
+	}
+
+	$pages = get_posts(
+		array(
+			'post_type'      => 'page',
+			'posts_per_page' => 1,
+			'post_status'    => 'publish',
+			'meta_key'       => '_wp_page_template',
+			'meta_value'     => $template,
+			'fields'         => 'ids',
+		) + enesdogan_lang_query_args()
+	);
+
+	$url = $pages ? (string) get_permalink( $pages[0] ) : home_url( '/' );
+
+	wp_cache_set( $cache_key, $url, 'enesdogan', HOUR_IN_SECONDS );
+
+	return $url;
+}
+
+/**
+ * Render a section eyebrow / kicker.
+ */
+function enesdogan_eyebrow( string $text ): void {
+	if ( '' === trim( $text ) ) {
+		return;
+	}
+
+	printf( '<p class="eyebrow">%s</p>', esc_html( $text ) );
+}
+
+/**
+ * Render a social icon by network name.
+ *
+ * Inline SVG rather than an icon font: three icons do not justify a webfont
+ * request, and the reference's FontAwesome Pro set is licensed.
+ */
+function enesdogan_social_icon( string $label ): void {
+	$key = strtolower( trim( $label ) );
+
+	$paths = array(
+		'instagram' => 'M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1 0 18.6 12 6.6 6.6 0 0 0 12 5.4zm0 10.9A4.3 4.3 0 1 1 16.3 12 4.3 4.3 0 0 1 12 16.3zm6.9-11.1a1.55 1.55 0 1 1-1.55-1.55A1.55 1.55 0 0 1 18.9 5.2z',
+		'pinterest' => 'M12 2a10 10 0 0 0-3.6 19.3 9.6 9.6 0 0 1 .04-2.86c.18-.78 1.16-4.95 1.16-4.95a3.6 3.6 0 0 1-.3-1.47c0-1.38.8-2.4 1.8-2.4a1.25 1.25 0 0 1 1.26 1.4c0 .85-.55 2.13-.83 3.31a1.44 1.44 0 0 0 1.47 1.8c1.77 0 3.13-1.86 3.13-4.55a3.92 3.92 0 0 0-4.15-4.04 4.3 4.3 0 0 0-4.48 4.31 3.87 3.87 0 0 0 .74 2.27.3.3 0 0 1 .07.28c-.08.32-.25.98-.28 1.12-.05.18-.15.22-.34.13-1.25-.58-2.03-2.4-2.03-3.87 0-3.15 2.29-6.04 6.6-6.04a5.86 5.86 0 0 1 6.16 5.77c0 3.45-2.17 6.22-5.19 6.22a2.68 2.68 0 0 1-2.29-1.15l-.62 2.38a11.15 11.15 0 0 1-1.25 2.63A10 10 0 1 0 12 2z',
+		'linkedin'  => 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05a4.17 4.17 0 0 1 3.75-2.06c4 0 4.75 2.64 4.75 6.07V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.85V21h-4z',
+		'facebook'  => 'M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.55.45-1 1-1z',
+	);
+
+	$path = $paths[ $key ] ?? null;
+
+	if ( null === $path ) {
+		// Unknown network: fall back to the label so the link is never blank.
+		printf( '<span aria-hidden="true">%s</span>', esc_html( strtoupper( substr( $label, 0, 2 ) ) ) );
+		return;
+	}
+
+	printf(
+		'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="%s"/></svg>',
+		esc_attr( $path )
+	);
+}

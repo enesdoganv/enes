@@ -1,0 +1,388 @@
+<?php
+/**
+ * WooCommerce: the gift card product and its checkout data.
+ *
+ * Behaviour:
+ *   - Preset amounts and the custom-amount floor/ceiling come from theme
+ *     settings, not from constants, so they stay editable.
+ *   - The chosen amount overrides the cart item price.
+ *   - Recipient name, recipient e-mail and an optional message are captured on
+ *     the product page, carried through the cart, and stored on the order.
+ *
+ * No payment gateway is configured here. Real credentials belong in wp-admin.
+ *
+ * @package EnesDogan
+ */
+
+declare( strict_types = 1 );
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Replace WooCommerce's default page wrappers with our own container, and drop
+ * its sidebar — this design has no sidebar, and leaving the hook in place makes
+ * WordPress emit a "Theme without sidebar.php is deprecated" notice on every
+ * shop page.
+ */
+function enesdogan_woocommerce_wrappers(): void {
+	remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+
+	remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
+	remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
+
+	add_action(
+		'woocommerce_before_main_content',
+		static function (): void {
+			echo '<div class="container shop-layout">';
+		},
+		10
+	);
+
+	add_action(
+		'woocommerce_after_main_content',
+		static function (): void {
+			echo '</div>';
+		},
+		10
+	);
+}
+add_action( 'init', 'enesdogan_woocommerce_wrappers' );
+
+/**
+ * Gift card configuration from theme settings, with safe defaults.
+ *
+ * @return array{presets:array<int,float>,min:float,max:float,product_id:int}
+ */
+function enesdogan_giftcard_config(): array {
+	$presets = array();
+	$min     = 50.0;
+	$max     = 2000.0;
+	$product = 0;
+
+	if ( function_exists( 'get_field' ) ) {
+		$rows = get_field( 'giftcard_presets', 'option' );
+
+		if ( is_array( $rows ) ) {
+			foreach ( $rows as $row ) {
+				$amount = (float) ( $row['giftcard_preset_amount'] ?? 0 );
+
+				if ( $amount > 0 ) {
+					$presets[] = $amount;
+				}
+			}
+		}
+
+		$min     = (float) ( get_field( 'giftcard_min', 'option' ) ?: $min );
+		$max     = (float) ( get_field( 'giftcard_max', 'option' ) ?: $max );
+		$product = (int) get_field( 'giftcard_product', 'option' );
+	}
+
+	if ( empty( $presets ) ) {
+		$presets = array( 100.0, 250.0, 500.0 );
+	}
+
+	sort( $presets );
+
+	return array(
+		'presets'    => $presets,
+		'min'        => $min,
+		'max'        => $max,
+		'product_id' => $product,
+	);
+}
+
+/**
+ * Whether a product is the gift card product.
+ */
+function enesdogan_is_giftcard( int $product_id ): bool {
+	$config = enesdogan_giftcard_config();
+
+	if ( $config['product_id'] && $config['product_id'] === $product_id ) {
+		return true;
+	}
+
+	return has_term( 'carte-cadeau', 'product_cat', $product_id );
+}
+
+/**
+ * The gift card fields shown on the product page.
+ */
+function enesdogan_giftcard_fields(): void {
+	global $product;
+
+	if ( ! $product instanceof WC_Product || ! enesdogan_is_giftcard( $product->get_id() ) ) {
+		return;
+	}
+
+	$config = enesdogan_giftcard_config();
+
+	?>
+	<fieldset class="giftcard-fields">
+		<legend class="giftcard-fields__legend"><?php esc_html_e( 'Montant de la carte', 'enesdogan' ); ?></legend>
+
+		<div class="giftcard-amounts">
+			<?php foreach ( $config['presets'] as $i => $amount ) : ?>
+				<label class="giftcard-amount">
+					<input
+						type="radio"
+						name="enesdogan_amount_choice"
+						value="<?php echo esc_attr( (string) $amount ); ?>"
+						<?php checked( 0, $i ); ?>
+					>
+					<span><?php echo esc_html( enesdogan_format_price( $amount ) ); ?></span>
+				</label>
+			<?php endforeach; ?>
+
+			<label class="giftcard-amount">
+				<input type="radio" name="enesdogan_amount_choice" value="custom">
+				<span><?php esc_html_e( 'Autre montant', 'enesdogan' ); ?></span>
+			</label>
+		</div>
+
+		<p class="giftcard-field giftcard-field--custom">
+			<label for="enesdogan_amount_custom">
+				<?php
+				printf(
+					/* translators: 1: minimum amount, 2: maximum amount. */
+					esc_html__( 'Montant libre (entre %1$s et %2$s)', 'enesdogan' ),
+					esc_html( enesdogan_format_price( $config['min'] ) ),
+					esc_html( enesdogan_format_price( $config['max'] ) )
+				);
+				?>
+			</label>
+			<input
+				type="number"
+				id="enesdogan_amount_custom"
+				name="enesdogan_amount_custom"
+				min="<?php echo esc_attr( (string) $config['min'] ); ?>"
+				max="<?php echo esc_attr( (string) $config['max'] ); ?>"
+				step="10"
+				inputmode="numeric"
+			>
+		</p>
+
+		<p class="giftcard-field">
+			<label for="enesdogan_recipient_name"><?php esc_html_e( 'Nom du destinataire', 'enesdogan' ); ?> <span aria-hidden="true">*</span></label>
+			<input type="text" id="enesdogan_recipient_name" name="enesdogan_recipient_name" required autocomplete="off">
+		</p>
+
+		<p class="giftcard-field">
+			<label for="enesdogan_recipient_email"><?php esc_html_e( 'E-mail du destinataire', 'enesdogan' ); ?> <span aria-hidden="true">*</span></label>
+			<input type="email" id="enesdogan_recipient_email" name="enesdogan_recipient_email" required autocomplete="off">
+		</p>
+
+		<p class="giftcard-field">
+			<label for="enesdogan_message"><?php esc_html_e( 'Message personnel (facultatif)', 'enesdogan' ); ?></label>
+			<textarea id="enesdogan_message" name="enesdogan_message" rows="4" maxlength="500"></textarea>
+		</p>
+	</fieldset>
+	<?php
+}
+add_action( 'woocommerce_before_add_to_cart_button', 'enesdogan_giftcard_fields' );
+
+/**
+ * Resolve the submitted amount, clamped to the configured range.
+ *
+ * @return float|WP_Error
+ */
+function enesdogan_resolve_giftcard_amount( array $source ) {
+	$config = enesdogan_giftcard_config();
+	$choice = isset( $source['enesdogan_amount_choice'] ) ? sanitize_text_field( wp_unslash( $source['enesdogan_amount_choice'] ) ) : '';
+
+	if ( 'custom' === $choice ) {
+		$amount = isset( $source['enesdogan_amount_custom'] ) ? (float) wp_unslash( $source['enesdogan_amount_custom'] ) : 0.0;
+
+		if ( $amount < $config['min'] || $amount > $config['max'] ) {
+			return new WP_Error(
+				'enesdogan_amount_range',
+				sprintf(
+					/* translators: 1: minimum amount, 2: maximum amount. */
+					__( 'Le montant doit être compris entre %1$s et %2$s.', 'enesdogan' ),
+					enesdogan_format_price( $config['min'] ),
+					enesdogan_format_price( $config['max'] )
+				)
+			);
+		}
+
+		return $amount;
+	}
+
+	$amount = (float) $choice;
+
+	if ( ! in_array( $amount, $config['presets'], true ) ) {
+		return new WP_Error( 'enesdogan_amount_invalid', __( 'Veuillez choisir un montant.', 'enesdogan' ) );
+	}
+
+	return $amount;
+}
+
+/**
+ * Validate the gift card fields before the item reaches the cart.
+ *
+ * @param bool $passed     Whether validation passed so far.
+ * @param int  $product_id Product being added.
+ * @return bool
+ */
+function enesdogan_validate_giftcard( $passed, $product_id ) {
+	if ( ! enesdogan_is_giftcard( (int) $product_id ) ) {
+		return $passed;
+	}
+
+	$amount = enesdogan_resolve_giftcard_amount( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Woo handles the add-to-cart nonce.
+
+	if ( is_wp_error( $amount ) ) {
+		wc_add_notice( $amount->get_error_message(), 'error' );
+		return false;
+	}
+
+	$name  = isset( $_POST['enesdogan_recipient_name'] ) ? sanitize_text_field( wp_unslash( $_POST['enesdogan_recipient_name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$email = isset( $_POST['enesdogan_recipient_email'] ) ? sanitize_email( wp_unslash( $_POST['enesdogan_recipient_email'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+	if ( '' === $name ) {
+		wc_add_notice( __( 'Le nom du destinataire est obligatoire.', 'enesdogan' ), 'error' );
+		return false;
+	}
+
+	if ( ! is_email( $email ) ) {
+		wc_add_notice( __( 'L’e-mail du destinataire n’est pas valide.', 'enesdogan' ), 'error' );
+		return false;
+	}
+
+	return $passed;
+}
+add_filter( 'woocommerce_add_to_cart_validation', 'enesdogan_validate_giftcard', 10, 2 );
+
+/**
+ * Attach the gift card data to the cart item.
+ *
+ * @param array $cart_item_data Cart item data.
+ * @param int   $product_id     Product ID.
+ * @return array
+ */
+function enesdogan_add_giftcard_cart_data( $cart_item_data, $product_id ) {
+	if ( ! enesdogan_is_giftcard( (int) $product_id ) ) {
+		return $cart_item_data;
+	}
+
+	$amount = enesdogan_resolve_giftcard_amount( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+	if ( is_wp_error( $amount ) ) {
+		return $cart_item_data;
+	}
+
+	$cart_item_data['enesdogan_giftcard'] = array(
+		'amount'          => $amount,
+		'recipient_name'  => isset( $_POST['enesdogan_recipient_name'] ) ? sanitize_text_field( wp_unslash( $_POST['enesdogan_recipient_name'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		'recipient_email' => isset( $_POST['enesdogan_recipient_email'] ) ? sanitize_email( wp_unslash( $_POST['enesdogan_recipient_email'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		'message'         => isset( $_POST['enesdogan_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['enesdogan_message'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	);
+
+	// Force a distinct cart line per gift card rather than merging quantities.
+	$cart_item_data['unique_key'] = md5( (string) wp_json_encode( $cart_item_data['enesdogan_giftcard'] ) . microtime() );
+
+	return $cart_item_data;
+}
+add_filter( 'woocommerce_add_cart_item_data', 'enesdogan_add_giftcard_cart_data', 10, 2 );
+
+/**
+ * Apply the chosen amount as the line price.
+ *
+ * @param WC_Cart $cart Cart instance.
+ */
+function enesdogan_apply_giftcard_price( $cart ): void {
+	if ( is_admin() && ! wp_doing_ajax() ) {
+		return;
+	}
+
+	foreach ( $cart->get_cart() as $item ) {
+		if ( empty( $item['enesdogan_giftcard']['amount'] ) ) {
+			continue;
+		}
+
+		$item['data']->set_price( (float) $item['enesdogan_giftcard']['amount'] );
+	}
+}
+add_action( 'woocommerce_before_calculate_totals', 'enesdogan_apply_giftcard_price', 20 );
+
+/**
+ * Show the gift card details in the cart and checkout line items.
+ *
+ * @param array $item_data Displayed item data.
+ * @param array $cart_item Cart item.
+ * @return array
+ */
+function enesdogan_display_giftcard_cart_data( $item_data, $cart_item ) {
+	if ( empty( $cart_item['enesdogan_giftcard'] ) ) {
+		return $item_data;
+	}
+
+	$data = $cart_item['enesdogan_giftcard'];
+
+	$item_data[] = array(
+		'key'   => __( 'Montant', 'enesdogan' ),
+		'value' => enesdogan_format_price( (float) $data['amount'] ),
+	);
+	$item_data[] = array(
+		'key'   => __( 'Destinataire', 'enesdogan' ),
+		'value' => $data['recipient_name'],
+	);
+
+	if ( '' !== $data['message'] ) {
+		$item_data[] = array(
+			'key'   => __( 'Message', 'enesdogan' ),
+			'value' => $data['message'],
+		);
+	}
+
+	return $item_data;
+}
+add_filter( 'woocommerce_get_item_data', 'enesdogan_display_giftcard_cart_data', 10, 2 );
+
+/**
+ * Persist the gift card data on the order line item.
+ *
+ * @param WC_Order_Item_Product $item          Order line item.
+ * @param string                $cart_item_key Cart key.
+ * @param array                 $values        Cart item values.
+ */
+function enesdogan_store_giftcard_on_order( $item, $cart_item_key, $values ): void {
+	if ( empty( $values['enesdogan_giftcard'] ) ) {
+		return;
+	}
+
+	$data = $values['enesdogan_giftcard'];
+
+	$item->add_meta_data( __( 'Montant', 'enesdogan' ), enesdogan_format_price( (float) $data['amount'] ), true );
+	$item->add_meta_data( __( 'Destinataire', 'enesdogan' ), $data['recipient_name'], true );
+	$item->add_meta_data( __( 'E-mail du destinataire', 'enesdogan' ), $data['recipient_email'], true );
+
+	if ( '' !== $data['message'] ) {
+		$item->add_meta_data( __( 'Message', 'enesdogan' ), $data['message'], true );
+	}
+
+	// Machine-readable copy for any later fulfilment automation.
+	$item->add_meta_data( '_enesdogan_giftcard', $data, true );
+}
+add_action( 'woocommerce_checkout_create_order_line_item', 'enesdogan_store_giftcard_on_order', 10, 3 );
+
+/**
+ * A gift card is delivered by e-mail — never ask for a shipping address.
+ */
+function enesdogan_giftcard_is_virtual(): void {
+	// Handled by marking the product virtual in the admin; this guard keeps
+	// the cart from requesting shipping if that flag is ever cleared.
+	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+		return;
+	}
+
+	add_filter( 'woocommerce_cart_needs_shipping', function ( $needs ) {
+		foreach ( WC()->cart->get_cart() as $item ) {
+			if ( empty( $item['enesdogan_giftcard'] ) ) {
+				return $needs;
+			}
+		}
+
+		return false;
+	} );
+}
+add_action( 'wp', 'enesdogan_giftcard_is_virtual' );

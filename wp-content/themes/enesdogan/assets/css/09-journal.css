@@ -1,0 +1,491 @@
+/* Journal: preview cards, archive grid, single article. */
+
+.journal-preview {
+	padding-block: var(--space-section);
+}
+
+.journal-preview__head {
+	margin-bottom: 3rem;
+	text-align: center;
+}
+
+.journal-list {
+	--grid-cols: 3;
+	list-style: none;
+}
+
+.journal-card {
+	display: flex;
+	flex-direction: column;
+}
+
+.journal-card__media {
+	overflow: hidden;
+}
+
+.journal-card__media img {
+	width: 100%;
+	aspect-ratio: 3 / 4;
+	object-fit: cover;
+	transition: transform 0.6s var(--ease-reveal);
+}
+
+.journal-card:hover .journal-card__media img,
+.journal-card:focus-within .journal-card__media img {
+	transform: scale(1.04);
+}
+
+.journal-card__body {
+	padding-top: 1.5rem;
+}
+
+.journal-card__meta {
+	margin: 0 0 0.75rem;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
+.journal-card__title {
+	font-size: 1.5rem;
+	line-height: 1.25;
+	text-transform: uppercase;
+}
+
+.journal-card__title a {
+	text-decoration: none;
+}
+
+.journal-card__title a::after {
+	/* Whole-card hit area without nesting interactive elements. */
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.journal-card {
+	position: relative;
+}
+
+.journal-card__standfirst {
+	margin-top: 0.75rem;
+	font-size: 1rem;
+	line-height: 1.6;
+	color: var(--c-body);
+}
+
+.journal-preview__actions {
+	margin-top: 3.5rem;
+	text-align: center;
+}
+
+/* --- Single article ----------------------------------------------------- */
+
+.article-header {
+	padding-block: var(--space-section) 2rem;
+	text-align: center;
+}
+
+.article-header__title {
+	max-width: 22ch;
+	margin-inline: auto;
+	font-size: var(--fs-section-title);
+	line-height: var(--lh-section-title);
+	text-transform: uppercase;
+}
+
+.article-header__standfirst {
+	max-width: 44rem;
+	margin: 1.5rem auto 0;
+	font-size: 1.25rem;
+	font-style: italic;
+	line-height: 1.6;
+	color: var(--c-muted);
+}
+
+.article-header__meta {
+	margin-top: 1.5rem;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
+.article-hero img {
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+.article-body {
+	max-width: 42rem;
+	margin-inline: auto;
+	padding-block: var(--space-section);
+}
+
+.article-body h2 {
+	margin-top: 3rem;
+	margin-bottom: 1rem;
+	font-size: 1.875rem;
+	text-transform: uppercase;
+}
+
+.article-body h3 {
+	margin-top: 2.5rem;
+	margin-bottom: 0.75rem;
+	font-size: 1.375rem;
+}
+
+.article-body blockquote {
+	margin: 2.5rem 0;
+	padding-left: 1.5rem;
+	border-left: 1px solid var(--c-rule);
+	font-family: var(--font-display);
+	font-size: 1.375rem;
+	font-style: italic;
+	line-height: 1.55;
+	color: var(--c-ink);
+}
+
+.article-body figure {
+	margin: 3rem 0;
+}
+
+.article-body figcaption {
+	margin-top: 0.75rem;
+	font-size: 0.9375rem;
+	color: var(--c-muted);
+}
+
+.article-gallery {
+	--grid-cols: 2;
+	--grid-gap: 1rem;
+	padding-bottom: var(--space-section);
+}
+
+.article-gallery img {
+	width: 100%;
+	aspect-ratio: 3 / 4;
+	object-fit: cover;
+}
+
+/* =========================================================================
+   Story-card variant — the homepage "Latest stories" section only.
+   Reference (AUDIT-ROUND-2.md §3): image 357×464 (ratio 0.769) with nothing
+   overlaid; below it a CENTRED title 30.032/39.042, CENTRED category tags
+   15.75/22.523 ls 2.205 uppercase, and a centred arrow link. No button,
+   no overlay. This is deliberately NOT our standard card pattern.
+   ========================================================================= */
+
+/*
+ * The reference lays these cards on its full 1160px block (x=60) rather than
+ * the 1130px content width, then insets each card by 15px — which puts the
+ * image back at x=75 with a 357px width. Reclaim those 15px per side.
+ */
+.story-list {
+	--grid-cols: 3;
+	--grid-gap: 0;
+	margin-inline: -0.9375rem;
+	padding-block: 36px;       /* ref cards block = 771 */
+	list-style: none;
+}
+
+.story-card {
+	position: relative;
+	padding-inline: 0.9375rem;   /* ref 15px inner padding in a 387px column */
+	text-align: center;
+}
+
+.story-card__media {
+	overflow: hidden;
+}
+
+.story-card__media img {
+	width: 100%;
+	aspect-ratio: 357 / 464;     /* ref ratio 0.769 */
+	object-fit: cover;
+	transition: transform 0.6s var(--ease-reveal);
+}
+
+.story-card:hover .story-card__media img,
+.story-card:focus-within .story-card__media img {
+	transform: scale(1.04);
+}
+
+.story-card__title {
+	margin-top: 1.75rem;
+	font-family: var(--font-display);
+	font-size: 1.877rem;         /* ref 30.032px */
+	line-height: 1.3;            /* ref 39.042px */
+	font-weight: 400;
+	text-transform: none;        /* ref: sentence case, not uppercase */
+	color: var(--c-ink);
+}
+
+.story-card__title a {
+	text-decoration: none;
+}
+
+/* Whole-card hit area without nesting interactive elements. */
+.story-card__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.story-card__tags {
+	margin: 1rem 0 0;
+	font-family: var(--font-display);
+	font-size: 0.9844rem;        /* ref 15.75px */
+	line-height: 1.43;           /* ref 22.523px */
+	letter-spacing: 0.14em;      /* ref 2.205px */
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
+.story-card__arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	margin-top: 0.5rem;
+	color: var(--c-ink);
+	transition: transform var(--dur-hover) var(--ease-hover);
+}
+
+.story-card:hover .story-card__arrow {
+	transform: translateX(4px);
+}
+
+.story-card__arrow svg {
+	width: 1.625rem;
+	height: 0.75rem;
+}
+
+/* Ref blocks stack with no gaps: head 141, cards 771, button band 100.
+   The wrapper adds nothing; each child block carries its own padding. */
+.story-preview {
+	padding-block: 0;
+}
+
+.story-preview__head {
+	padding-block: 21px;       /* ref head block = 141 */
+	margin-bottom: 0;
+	text-align: center;
+}
+
+.story-preview__head .eyebrow {
+	font-size: 1.253rem;         /* ref "LATEST" 20.048px */
+	letter-spacing: 0.19em;
+	color: var(--c-ink);
+}
+
+.story-preview__title {
+	/* Ref .block-single-text h1 = 47.952 / 51.788 — smaller than the hero. */
+	font-size: var(--fs-section-title);
+	line-height: var(--lh-section-title);
+	text-transform: uppercase;
+}
+
+.story-preview__actions {
+	padding-block: 25px;       /* ref button block = 25 + 50 + 25 = 100 */
+	margin-top: 0;
+	text-align: center;
+}
+
+@media (max-width: 61.9375em) {
+	.story-preview__title {
+		font-size: var(--fs-section-title);
+		line-height: var(--lh-section-title);
+	}
+
+	.story-card {
+		padding-inline: 0;
+	}
+
+	.story-list {
+		margin-inline: 0;
+	}
+
+	.story-list {
+		--grid-gap: 2.5rem;
+	}
+}
+
+/* =========================================================================
+   Editorial feed — shared by the journal archive and the brand page.
+
+   Both use the same card in the reference (/love-life-stories/ and
+   /brand-in-focus-overview/): two 515px columns inside the 1130 content width
+   with a 100px gutter, a 515×343 landscape photo (ratio 1.502), a centred
+   title 30.032/39.042 and centred uppercase tags 15.75 ls 2.205.
+   Measured: title block 102, intro block 230, feed 1241 with 4 cards,
+   card photo 515×343 (ratio 1.502, i.e. 3:2 landscape) at x=75 →
+   two 515px columns inside the 1130 content width, 100px gutter.
+   Card title 30.032 / 39.042, centred.
+   ========================================================================= */
+
+.feed-intro {
+	padding-block: 25px;
+	text-align: center;
+}
+
+.feed-intro__title {
+	font-size: var(--fs-section-title);   /* ref 47.952px */
+	line-height: var(--lh-section-title);
+	text-transform: none;                 /* ref: sentence case */
+}
+
+.feed-intro__body {
+	max-width: 46rem;
+	margin: 1.5rem auto 0;
+	font-family: var(--font-body);
+	font-size: 1.125rem;
+	line-height: 2;
+}
+
+.feed-list {
+	--grid-cols: 2;
+	--grid-gap: 100px;         /* ref gutter between the two 515px columns */
+	list-style: none;
+	padding-block: 25px;
+}
+
+.feed-card {
+	position: relative;
+	text-align: center;
+}
+
+.feed-card__media {
+	overflow: hidden;
+}
+
+.feed-card__media img {
+	width: 100%;
+	aspect-ratio: 515 / 343;   /* ref ratio 1.502 */
+	object-fit: cover;
+	transition: transform 0.6s var(--ease-reveal);
+}
+
+.feed-card:hover .feed-card__media img,
+.feed-card:focus-within .feed-card__media img {
+	transform: scale(1.04);
+}
+
+.feed-card__title {
+	margin-top: 1.5rem;
+	font-family: var(--font-display);
+	font-size: 1.877rem;       /* ref 30.032px */
+	line-height: 1.3;          /* ref 39.042px */
+	font-weight: 400;
+	text-transform: none;
+	color: var(--c-ink);
+}
+
+.feed-card__title a {
+	text-decoration: none;
+}
+
+.feed-card__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.feed-card__tags {
+	margin-top: 0.75rem;
+	font-family: var(--font-display);
+	font-size: 0.9844rem;      /* ref 15.75px */
+	line-height: 1.43;
+	letter-spacing: 0.14em;    /* ref 2.205px */
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
+.feed-card__excerpt {
+	margin-top: 0.75rem;
+	font-size: 1rem;
+	line-height: 1.7;
+	color: var(--c-body);
+}
+
+@media (max-width: 61.9375em) {
+	.feed-list {
+		--grid-cols: 1;
+		--grid-gap: 2.5rem;
+	}
+}
+
+/* =========================================================================
+   Journal archive extras — reference /love-life-stories/.
+   Block rhythm: title 102 · intro 266 · feed 4673 · spacer 40
+   · CTA banner 544 (flushed) · kind words · closing strip 395.
+   ========================================================================= */
+
+.feed-cta {
+	position: relative;
+	min-height: 544px;         /* ref call-to-action banner */
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	text-align: center;
+	color: var(--c-on-dark);
+	background-color: #0f0f0e;
+}
+
+.feed-cta__media,
+.feed-cta__media img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.feed-cta__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	/* Body-size text sits on this band, so it needs 4.5:1, not 3:1. */
+	background-color: rgba(0, 0, 0, 0.45);
+}
+
+.feed-cta__inner {
+	position: relative;
+	z-index: 1;
+	max-width: 44rem;
+	padding-inline: var(--gutter);
+}
+
+.feed-cta__title {
+	color: var(--c-on-dark);
+	font-size: var(--fs-hero-title);
+	line-height: var(--lh-hero-title);
+	text-transform: uppercase;
+}
+
+.feed-cta__text {
+	margin-top: 1.25rem;
+	font-family: var(--font-body);
+	font-size: 1.125rem;
+	line-height: 2;
+}
+
+.feed-cta__actions {
+	margin-top: 2rem;
+}
+
+@media (max-width: 61.9375em) {
+	.feed-cta {
+		min-height: 24rem;
+	}
+
+	.feed-cta__title {
+		font-size: var(--fs-section-title);
+		line-height: var(--lh-section-title);
+	}
+}

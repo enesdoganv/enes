@@ -1,0 +1,357 @@
+/*
+ * Service detail page.
+ *
+ * Reference: /wedding-services/ — see reference/AUDIT-SERVICE-DETAIL.md.
+ * All six service pages share this one template; only the content differs.
+ *
+ * Block rhythm (top / height) from the reference:
+ *   banner 625 · intro 1107 · welcome 1632 · locations 181 · photographer 1027
+ *   · spacer 40 · divider 51 · slider 700 · packages 1461 · slider 700
+ *   · experience 2142 · travel 348 · add-ons 731 · divider 51 · label 93
+ *   · related posts 1889 · divider 51 · kind words 1232 · divider 51
+ *   · faq 867 · closing strip 395
+ */
+
+/* --- Locations band (ref block 181) ------------------------------------ */
+
+.svc-locations {
+	position: relative;
+	/* Ref block 181: rule @25, text 60 @61, rule @132, 48px tail. */
+	padding: 25px 0 48px;
+	text-align: center;
+}
+
+.svc-locations__rule {
+	width: 100%;
+	max-width: 919px;          /* ref rule width */
+	height: 1px;
+	margin: 0 auto;
+	border: 0;
+	background-color: var(--c-rule);
+}
+
+.svc-locations__text {
+	max-width: var(--container);
+	margin: 35px auto 11px;    /* ref: 35px below the first rule, 11px above the second */
+	padding-block: 4px;        /* ref text box 60 tall for one 52px line */
+	font-family: var(--font-display);
+	font-size: var(--fs-section-title);   /* ref 47.952px */
+	line-height: var(--lh-section-title);
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+/* --- Full-bleed photo slider (ref block 700, flushed) ------------------ */
+
+.svc-slider {
+	position: relative;
+	height: 700px;
+	overflow: hidden;
+	background-color: #0f0f0e;
+}
+
+.svc-slider__track {
+	display: flex;
+	height: 100%;
+	gap: 0;
+	list-style: none;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.svc-slider__track::-webkit-scrollbar {
+	display: none;
+}
+
+.svc-slider__track li {
+	flex: 0 0 auto;
+	width: 25%;                /* four frames visible, as the reference shows */
+	height: 100%;
+	scroll-snap-align: start;
+}
+
+.svc-slider__track img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+@media (max-width: 61.9375em) {
+	.svc-slider {
+		height: 60vh;
+		min-height: 20rem;
+	}
+
+	.svc-slider__track li {
+		width: 70%;
+	}
+}
+
+/* --- Packages (ref "SERVICES" block 1461) ------------------------------ */
+
+.svc-packages {
+	padding-block: 60px;
+}
+
+.svc-packages__title {
+	margin-bottom: 3rem;
+	font-size: var(--fs-hero-title);
+	line-height: var(--lh-hero-title);
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.svc-packages__list {
+	--grid-cols: 3;
+	--grid-gap: 2.5rem;
+	list-style: none;
+}
+
+.svc-package {
+	display: flex;
+	flex-direction: column;
+	padding-top: 1.75rem;
+	border-top: 1px solid var(--c-rule);
+	text-align: left;
+}
+
+.svc-package__name {
+	font-family: var(--font-display);
+	font-size: 2.253rem;       /* 36.048px, matching the card title scale */
+	line-height: 1.2;
+	color: var(--c-ink);
+}
+
+.svc-package__price {
+	margin-top: 0.5rem;
+	font-family: var(--font-display);
+	font-size: 1.253rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
+.svc-package__list {
+	margin-top: 1.5rem;
+	list-style: none;
+	font-size: 1rem;
+	line-height: 1.9;
+}
+
+.svc-package__list li {
+	position: relative;
+	padding-left: 1.25rem;
+}
+
+.svc-package__list li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.85em;
+	width: 7px;
+	height: 1px;
+	background-color: var(--c-muted);
+}
+
+/* --- Experience / process (ref block 2142) ----------------------------- */
+
+.svc-experience {
+	padding-block: 60px;
+	background-color: #faf8f5;
+}
+
+.svc-experience__title {
+	margin-bottom: 3rem;
+	font-size: var(--fs-hero-title);
+	line-height: var(--lh-hero-title);
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.svc-experience__list {
+	max-width: 46rem;
+	margin-inline: auto;
+	list-style: none;
+	counter-reset: step;
+}
+
+.svc-step {
+	counter-increment: step;
+	padding: 2rem 0 2rem 5rem;
+	border-bottom: 1px solid var(--c-rule);
+	position: relative;
+}
+
+.svc-step:last-child {
+	border-bottom: 0;
+}
+
+.svc-step::before {
+	content: counter(step, decimal-leading-zero);
+	position: absolute;
+	left: 0;
+	top: 2rem;
+	font-family: var(--font-display);
+	font-size: 1.877rem;
+	color: var(--c-muted);
+}
+
+.svc-step__title {
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	line-height: 1.3;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.svc-step__text {
+	margin-top: 0.75rem;
+	font-size: 1rem;
+	line-height: 1.8;
+}
+
+/* --- Travel note (ref block 348) --------------------------------------- */
+
+.svc-travel {
+	padding-block: 60px;
+	text-align: center;
+}
+
+.svc-travel__text {
+	max-width: 44rem;
+	margin-inline: auto;
+	font-family: var(--font-display);
+	font-size: 1.877rem;       /* ref 30.032px */
+	line-height: 1.3;
+	color: var(--c-ink);
+}
+
+/* --- Add-ons (ref block 731) ------------------------------------------- */
+
+.svc-addons {
+	padding-block: 60px;
+}
+
+.svc-addons__title {
+	margin-bottom: 2.5rem;
+	font-size: var(--fs-section-title);
+	line-height: var(--lh-section-title);
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.svc-addons__list {
+	--grid-cols: 4;
+	--grid-gap: 1.75rem;
+	list-style: none;
+}
+
+.svc-addon {
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--c-rule);
+}
+
+.svc-addon__name {
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	line-height: 1.3;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.svc-addon__price {
+	margin-top: 0.375rem;
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
+/* --- Section label block (ref block 93) -------------------------------- */
+
+.svc-label {
+	padding-block: 25px;
+	text-align: center;
+}
+
+.svc-label__text {
+	font-family: var(--font-display);
+	font-size: 1.253rem;       /* ref 20.048px */
+	line-height: 1.66;
+	letter-spacing: 0.19em;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+@media (max-width: 61.9375em) {
+	.svc-packages__list {
+		--grid-cols: 1;
+	}
+
+	.svc-addons__list {
+		--grid-cols: 2;
+	}
+
+	.svc-packages__title,
+	.svc-experience__title {
+		font-size: var(--fs-section-title);
+		line-height: var(--lh-section-title);
+	}
+
+	.svc-locations__text {
+		font-size: 1.75rem;
+	}
+
+	.svc-step {
+		padding-left: 3.5rem;
+	}
+}
+
+/* =========================================================================
+   Masonry photo grid — reference sector pages (`block-photo-grid`).
+
+   Measured on /gastronomy-hospitality-photography/: three 363px columns at
+   x = 75 / 458 / 842 inside the 1130 content width, so a 20px gutter, with
+   images alternating between 2:3 portrait (0.667) and 3:2 landscape (1.502).
+   The reference dumps 100 images into it; we render whatever the gallery
+   holds, since our imagery is placeholder until Enes's own work lands.
+   ========================================================================= */
+
+.svc-photogrid {
+	padding-block: 25px;
+}
+
+.svc-photogrid__list {
+	column-count: 3;
+	column-gap: 20px;          /* ref gutter */
+	list-style: none;
+}
+
+.svc-photogrid__list li {
+	break-inside: avoid;
+	margin-bottom: 20px;
+}
+
+.svc-photogrid__list img {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+@media (max-width: 61.9375em) {
+	.svc-photogrid__list {
+		column-count: 2;
+		column-gap: 12px;
+	}
+
+	.svc-photogrid__list li {
+		margin-bottom: 12px;
+	}
+}
+
+@media (max-width: 39.9375em) {
+	.svc-photogrid__list {
+		column-count: 1;
+	}
+}

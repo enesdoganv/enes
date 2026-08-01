@@ -1,0 +1,656 @@
+/*
+ * Homepage sections.
+ *
+ * Every measurement below is a live read from the reference at 1280×720 —
+ * see reference/AUDIT-ROUND-2.md for the reference-vs-ours table.
+ * Container inner width is 1130px (x = 75 → 1205).
+ */
+
+.eyebrow {
+	margin: 0 0 1rem;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
+.section-title {
+	font-size: var(--fs-section-title);
+	line-height: var(--lh-section-title);
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+}
+
+/* =========================================================================
+   1. Collage — "THE BEST IS / YET TO COME"
+   Reference canvas: 1280 × 1307. Elements are absolutely placed; we express
+   every position as a percentage of that canvas so it scales intact.
+   ========================================================================= */
+
+/*
+ * Ref block: 745 → 2102 (h=1357) = 25px + a 1307px canvas + 25px. The canvas
+ * also carries the REAL/INTENTIONAL/LUXURY row and its two full-bleed rules.
+ */
+.collage {
+	padding-block: 25px;
+}
+
+.collage__canvas {
+	position: relative;
+	width: 100%;
+	max-width: 1280px;
+	margin-inline: auto;
+	aspect-ratio: 1280 / 1307;   /* ref canvas */
+}
+
+.collage__heading {
+	position: absolute;
+	left: 13.281%;               /* ref x=170 */
+	top: 1.913%;                 /* ref y=25  */
+	width: 36.25%;               /* ref 464px */
+	z-index: 3;                  /* ref: heading sits above the images */
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--fs-hero-title);   /* ref 63.952px */
+	line-height: var(--lh-hero-title); /* ref 70.347px */
+	font-weight: 400;
+	text-align: left;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.collage__item {
+	position: absolute;
+	overflow: hidden;
+}
+
+.collage__item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Ref image A — large left, 416×594 @ (75, 239) */
+.collage__item--a {
+	left: 5.859%;
+	top: 18.286%;
+	width: 32.5%;
+	aspect-ratio: 416 / 594;
+	z-index: 2;
+}
+
+/* Ref image B — upper middle, 274×416 @ (693, 25) */
+.collage__item--b {
+	left: 54.141%;
+	top: 1.913%;
+	width: 21.406%;
+	aspect-ratio: 274 / 416;
+	z-index: 1;
+}
+
+/* Ref image C — tall right, 396×843 @ (884, 310) */
+.collage__item--c {
+	left: 69.063%;
+	top: 23.719%;
+	width: 30.938%;
+	aspect-ratio: 396 / 843;
+	z-index: 2;
+}
+
+/* Ref image D — lower middle, 274×416 @ (456, 631) */
+.collage__item--d {
+	left: 35.625%;
+	top: 48.278%;
+	width: 21.406%;
+	aspect-ratio: 274 / 416;
+	z-index: 3;
+}
+
+/*
+ * Below the reference's own breakpoint the absolute canvas stops working —
+ * it would either overflow or shrink the images to thumbnails. Fall back to a
+ * simple two-column mosaic that keeps the overlap feeling without the maths.
+ */
+@media (max-width: 61.9375em) {
+	.collage__canvas {
+		aspect-ratio: auto;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+		padding-inline: var(--gutter);
+	}
+
+	.collage__heading {
+		position: static;
+		width: auto;
+		grid-column: 1 / -1;
+		margin-bottom: 1.5rem;
+		font-size: var(--fs-section-title);
+		line-height: var(--lh-section-title);
+	}
+
+	.collage__item {
+		position: static;
+	}
+
+	.collage__item--a { aspect-ratio: 416 / 594; }
+	.collage__item--b { aspect-ratio: 274 / 416; }
+	.collage__item--c { aspect-ratio: 396 / 843; }
+	.collage__item--d { aspect-ratio: 274 / 416; }
+}
+
+/* =========================================================================
+   2. Statement row — inside the collage canvas.
+   Ref canvas-relative: rule 1187, words 1212 (h=70), rule 1306, canvas 1307.
+   Columns 274 / 559 / 274 at x = 75 / 361 / 931.
+   ========================================================================= */
+
+.collage__statement {
+	position: absolute;
+	left: 0;
+	top: 92.732%;              /* 1212 / 1307 */
+	width: 100%;
+	z-index: 4;
+	display: grid;
+	grid-template-columns: minmax(0, 274fr) minmax(0, 559fr) minmax(0, 274fr);
+	align-items: baseline;
+	gap: 0 0.75rem;
+	margin: 0;
+	padding-inline: 5.859%;    /* 75 / 1280 */
+	list-style: none;
+}
+
+.statement__word {
+	font-family: var(--font-display);
+	font-size: var(--fs-hero-title);      /* ref 63.952px */
+	line-height: var(--lh-hero-title);    /* ref 70.347px */
+	font-weight: 400;
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.collage__rule {
+	position: absolute;
+	left: 0;
+	width: 100%;
+	height: 1px;
+	z-index: 5;
+	margin: 0;
+	border: 0;
+	background-color: var(--c-rule-faint);  /* ref rgb(246,246,242) */
+}
+
+.collage__rule--top    { top: 90.819%; }   /* 1187 / 1307 */
+.collage__rule--bottom { top: 99.923%; }   /* 1306 / 1307 */
+
+@media (max-width: 61.9375em) {
+	.collage__statement {
+		position: static;
+		grid-column: 1 / -1;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.5rem;
+		padding: 2.5rem 0;
+		text-align: center;
+	}
+
+	.collage__rule {
+		position: static;
+		grid-column: 1 / -1;
+		width: 100%;
+		margin-block: 1rem;
+	}
+
+	.statement__word {
+		font-size: var(--fs-section-title);
+		line-height: var(--lh-section-title);
+	}
+}
+
+/* =========================================================================
+   About + service tagline — the reference's "HEY LOVERS, IT'S MAX" block.
+
+   In the reference this is ONE absolute canvas of 1280×1373 that also carries
+   the short rule, the "MOSTLY FOUND PHOTOGRAPHING" eyebrow, the services line
+   and the closing full-bleed rule. Reproduced here as percentages of that
+   canvas. Live positions (block-relative):
+
+     heading    369×141 @ (75, 168)    z3
+     text       369×504 @ (123, 356)   z4
+     button     241×50  @ (123, 894)   z5
+     image sm   178×248 @ (598, 96)    z1
+     image lg   464×763 @ (741, 132)   z0
+     image md   274×416 @ (598, 515)   z2
+     short rule 178     @ (551, 1014)  z11
+     eyebrow    464×67  @ (408, 1085)  z10
+     tagline    844×78  @ (218, 1199)  z9
+     full rule  1280    @ (0, 1325)    z11
+   ========================================================================= */
+
+.about {
+	padding-block: 0;
+}
+
+.about__canvas {
+	position: relative;
+	width: 100%;
+	max-width: 1280px;
+	margin-inline: auto;
+	aspect-ratio: 1280 / 1373;
+}
+
+.about__canvas > * {
+	position: absolute;
+}
+
+.about__title {
+	left: 5.859%;              /* 75  */
+	top: 12.236%;              /* 168 */
+	width: 28.828%;            /* 369 */
+	z-index: 3;
+	margin: 0;
+	font-size: var(--fs-hero-title);    /* ref 63.952px */
+	line-height: var(--lh-hero-title);  /* ref 70.347px */
+	text-align: left;
+	text-transform: uppercase;
+}
+
+.about__text {
+	left: 9.609%;              /* 123 */
+	top: 25.928%;              /* 356 */
+	width: 28.828%;            /* 369 */
+	z-index: 4;
+	font-family: var(--font-body);      /* ref Cardo */
+	font-size: 1.125rem;                /* ref 18px */
+	line-height: 2;                     /* ref 36px */
+	text-align: left;
+}
+
+.about__text p {
+	margin-bottom: 2.25rem;    /* ref paragraph rhythm on a 36px leading */
+}
+
+.about__cta {
+	left: 9.609%;              /* 123 */
+	top: 65.113%;              /* 894 */
+	z-index: 5;
+	margin: 0;
+}
+
+/* Ref button box is 241px wide; pin ours to the same measure regardless of
+   how long the French label happens to be. */
+.about__cta .btn {
+	width: 241px;
+}
+
+.about__item {
+	overflow: hidden;
+}
+
+.about__item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Ref image sm — 178×248 @ (598, 96) */
+.about__item--sm {
+	left: 46.719%;
+	top: 6.992%;
+	width: 13.906%;
+	aspect-ratio: 178 / 248;
+	z-index: 1;
+}
+
+/* Ref image lg — 464×763 @ (741, 132) */
+.about__item--lg {
+	left: 57.891%;
+	top: 9.614%;
+	width: 36.25%;
+	aspect-ratio: 464 / 763;
+	z-index: 0;
+}
+
+/* Ref image md — 274×416 @ (598, 515) */
+.about__item--md {
+	left: 46.719%;
+	top: 37.509%;
+	width: 21.406%;
+	aspect-ratio: 274 / 416;
+	z-index: 2;
+}
+
+.about__rule {
+	left: 43.047%;             /* 551 */
+	top: 73.853%;              /* 1014 */
+	width: 13.906%;            /* 178 */
+	height: 1px;
+	z-index: 11;
+	margin: 0;
+	border: 0;
+	background-color: var(--c-rule);
+}
+
+.about__eyebrow {
+	left: 31.875%;             /* 408 */
+	top: 79.024%;              /* 1085 */
+	width: 36.25%;             /* 464 */
+	z-index: 10;
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 1.253rem;       /* ref 20.048px */
+	line-height: 1.66;         /* ref 33.280px */
+	letter-spacing: 0.19em;    /* ref 3.809px */
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.about__tagline {
+	left: 17.031%;             /* 218 */
+	top: 87.327%;              /* 1199 */
+	width: 65.938%;            /* 844 */
+	z-index: 9;
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 1.877rem;       /* ref 30.032px */
+	line-height: 1.3;          /* ref 39.042px */
+	text-align: center;
+	color: var(--c-ink);
+}
+
+.about__rule--full {
+	left: 0;
+	top: 96.504%;              /* 1325 */
+	width: 100%;
+	background-color: var(--c-rule-faint);
+}
+
+/* Below the reference's breakpoint the canvas stops working — flow instead. */
+@media (max-width: 61.9375em) {
+	.about__canvas {
+		aspect-ratio: auto;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+		padding: var(--space-section) var(--gutter);
+	}
+
+	.about__canvas > * {
+		position: static;
+		width: auto;
+	}
+
+	.about__title,
+	.about__text,
+	.about__cta,
+	.about__eyebrow,
+	.about__tagline,
+	.about__rule {
+		grid-column: 1 / -1;
+	}
+
+	.about__title {
+		font-size: var(--fs-section-title);
+		line-height: var(--lh-section-title);
+	}
+
+	.about__rule {
+		width: 11rem;
+		margin-inline: auto;
+	}
+
+	.about__item--sm { aspect-ratio: 178 / 248; }
+	.about__item--lg { aspect-ratio: 464 / 763; }
+	.about__item--md { aspect-ratio: 274 / 416; }
+}
+
+/* =========================================================================
+   4. Testimonial spotlight — "KIND WORDS"
+   Ref: heading left-aligned; photo 416×755 (0.551) left; name 36.048/43.258
+   centred; location 15.75/22.523 ls 2.205 uppercase centred; quote 18/36 left.
+   ========================================================================= */
+
+.kudos {
+	padding-block: 47px;       /* ref block 1126 */
+}
+
+.kudos__title {
+	margin-bottom: 2.5rem;
+	font-size: var(--fs-hero-title);     /* ref 63.952px */
+	line-height: var(--lh-hero-title);
+	text-align: left;                    /* ref: left, not centred */
+	text-transform: uppercase;
+}
+
+.kudos__spotlight {
+	display: grid;
+	/* ref: photo 416 @75, text column starts at 551 → 60px gap, 654 wide */
+	grid-template-columns: minmax(0, 416fr) minmax(0, 654fr);
+	gap: clamp(2rem, 1rem + 4vw, 3.75rem);
+	align-items: start;
+}
+
+.kudos__media img {
+	width: 100%;
+	aspect-ratio: 416 / 755;   /* ref ratio 0.551 */
+	object-fit: cover;
+}
+
+.kudos__body {
+	padding-top: 1rem;
+}
+
+.kudos__author {
+	/* Ref centres over the 559px quote measure, not the full column. */
+	max-width: 559px;
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 2.253rem;       /* ref 36.048px */
+	line-height: 1.2;          /* ref 43.258px */
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.kudos__context {
+	max-width: 559px;
+	margin: 1.25rem 0 0;
+	font-family: var(--font-display);
+	font-size: 0.9844rem;      /* ref 15.75px */
+	line-height: 1.43;         /* ref 22.523px */
+	letter-spacing: 0.14em;    /* ref 2.205px */
+	text-align: center;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.kudos__quote {
+	max-width: 559px;          /* ref quote measure */
+	margin: 2.5rem 0 0;
+	font-family: var(--font-body);
+	font-size: 1.125rem;       /* ref 18px */
+	line-height: 2;            /* ref 36px */
+	font-style: normal;
+	text-align: left;
+	color: var(--c-body);
+}
+
+.kudos__quote p {
+	margin-bottom: 1.5rem;
+}
+
+.kudos__actions {
+	margin-top: 2.5rem;
+	text-align: center;
+}
+
+/* Rotating between our real testimonials — one prominent at a time. */
+.kudos__slide[hidden] {
+	display: none;
+}
+
+.kudos__nav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	margin-top: 2rem;
+}
+
+.kudos__dot {
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+	position: relative;
+}
+
+.kudos__dot::after {
+	content: "";
+	position: absolute;
+	inset: 50% auto auto 50%;
+	width: 7px;
+	height: 7px;
+	border: 1px solid var(--c-ink);
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	transition: background-color var(--dur-hover) var(--ease-hover);
+}
+
+.kudos__dot[aria-selected="true"]::after {
+	background-color: var(--c-ink);
+}
+
+@media (max-width: 47.9375em) {
+	.kudos__spotlight {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.kudos__title {
+		font-size: var(--fs-section-title);
+		line-height: var(--lh-section-title);
+	}
+}
+
+/* =========================================================================
+   6. Closing image strip — "START LIVING YOUR DREAM"
+   Ref: heading 63.952 centred; 6 images 178×202 (0.883) with a 12px gap.
+   ========================================================================= */
+
+/* Ref block 395: 59px to the title, 37px gap, 202px images, 27px tail. */
+.closing-strip {
+	padding-block: 59px 27px;
+	text-align: center;
+}
+
+.closing-strip__title {
+	margin-bottom: 37px;       /* ref 5930 − 5823 − 70 = 37 */
+	font-size: var(--fs-hero-title);
+	line-height: var(--lh-hero-title);
+	text-transform: uppercase;
+}
+
+.closing-strip__list {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));  /* ref 6 images */
+	gap: 0.75rem;                                       /* ref 12px */
+	list-style: none;
+}
+
+.closing-strip__list img {
+	width: 100%;
+	aspect-ratio: 178 / 202;   /* ref ratio 0.883 */
+	object-fit: cover;
+}
+
+@media (max-width: 61.9375em) {
+	.closing-strip__list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.closing-strip__title {
+		font-size: var(--fs-section-title);
+		line-height: var(--lh-section-title);
+	}
+}
+
+/* =========================================================================
+   Divider + centred button band (ref blocks ozKxGO / W5dRwa)
+   ========================================================================= */
+
+/* Ref: divider block 51 = 25 + 1px rule + 25; button block 100 = 25 + 50 + 25. */
+.band {
+	padding-block: 25px;
+	text-align: center;
+}
+
+.band__rule {
+	width: 100%;
+	max-width: 15.5rem;   /* ref divider ≈ 248px */
+	height: 1px;
+	margin: 0 auto;
+	border: 0;
+	background-color: var(--c-rule);
+}
+
+.band__actions {
+	padding-block: 25px;
+	text-align: center;
+}
+
+/* =========================================================================
+   Closing CTA band (kept for interior pages)
+   ========================================================================= */
+
+.cta-band {
+	position: relative;
+	display: grid;
+	place-items: center;
+	min-height: 32rem;
+	padding-block: var(--space-section);
+	overflow: hidden;
+	text-align: center;
+	color: var(--c-on-dark);
+}
+
+.cta-band__media {
+	position: absolute;
+	inset: 0;
+}
+
+.cta-band__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.cta-band__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	/* Deeper than the hero tint: this band carries body-size text over it and
+	   needs to clear 4.5:1, not just 3:1. */
+	background-color: rgba(0, 0, 0, 0.45);
+}
+
+.cta-band__inner {
+	position: relative;
+	z-index: 1;
+	max-width: 44rem;
+	padding-inline: var(--gutter);
+}
+
+.cta-band__title {
+	color: var(--c-on-dark);
+	font-size: var(--fs-section-title);
+	line-height: var(--lh-section-title);
+	text-transform: uppercase;
+}
+
+.cta-band__actions {
+	margin-top: 2.5rem;
+}

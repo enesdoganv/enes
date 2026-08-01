@@ -1,0 +1,390 @@
+/*
+ * Site header.
+ *
+ * Reference behaviour:
+ *   - Over the hero: position:absolute, top:0, z-index:3, height 140px,
+ *     all text forced to #fff (.header-menu__overlay).
+ *   - Once scrolled past the hero: .top-menu-fixed — position:fixed, top:0,
+ *     height 60px, z-index:1030, solid background.
+ * The directive requires the solid state to crossfade in rather than snap,
+ * so the two states are stacked and opacity-crossfaded.
+ */
+
+.site-header {
+	position: absolute;
+	inset-inline: 0;
+	top: 0;
+	z-index: var(--z-header);
+	height: var(--header-h);
+	color: var(--c-on-dark);
+	transition:
+		height var(--dur-hover) var(--ease-hover),
+		color var(--dur-hover) var(--ease-hover);
+}
+
+/* The solid plate that fades in — kept as a pseudo-element so the header's
+   own contents never re-render or reflow during the crossfade. */
+.site-header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: var(--c-bg);
+	box-shadow: 0 1px 0 var(--c-rule);
+	opacity: 0;
+	transition: opacity var(--dur-reveal) var(--ease-reveal);
+	pointer-events: none;
+}
+
+/* Pinned: fixed to the viewport, still transparent (hero still behind it). */
+.site-header.is-pinned {
+	position: fixed;
+	height: var(--header-h-sticky);
+	z-index: var(--z-sticky-header);
+}
+
+/* Solid: hero fully scrolled past — plate crossfades in, text goes dark. */
+.site-header.is-solid {
+	color: var(--c-ink);
+}
+
+.site-header.is-solid::before {
+	opacity: 1;
+}
+
+/* Pages with no hero start solid and never crossfade. */
+.site-header--static {
+	position: relative;
+	/* Ref uses the same 140px bar on pages without a banner. */
+	height: var(--header-h);
+	color: var(--c-ink);
+	background-color: var(--c-bg);
+	border-bottom: 1px solid var(--c-rule);
+}
+
+.site-header--static::before {
+	display: none;
+}
+
+/*
+ * The header runs wider than the 1130 content column: the menu sits ~55px
+ * further right than the body gutter, and the wordmark roughly half that
+ * further left, per client direction. This is a deliberate departure from the
+ * reference, which aligns both to the content edge.
+ */
+.site-header__inner {
+	padding-inline: 47.5px 20px;
+	max-width: none;
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2rem;
+	height: 100%;
+}
+
+/* --- Two-tier centred wordmark ---------------------------------------- */
+
+/*
+ * The wordmark is black by default rather than following the header's
+ * light-on-image colour, per client direction. Over the hero that would vanish
+ * against the darker photographs, so logo-contrast.js samples the pixels behind
+ * it and adds .is-on-dark when they are dark.
+ */
+.wordmark {
+	color: var(--c-ink);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	/* Touch target: the two-tier lockup is only ~40px of text on its own. */
+	min-height: 2.75rem;
+	flex: 0 0 auto;
+	text-align: center;
+	text-decoration: none;
+	line-height: 1;
+}
+
+.wordmark__name {
+	display: block;
+	font-family: var(--font-wordmark, "Jost", var(--font-ui));
+	font-size: 1.1875rem;   /* 19px */
+	font-weight: 300;
+	letter-spacing: 0.42em;
+	text-transform: uppercase;
+	text-indent: 0.42em;    /* optically re-centre the trailing tracking */
+}
+
+.wordmark__suffix {
+	display: block;
+	margin-top: 0.5em;
+	font-family: var(--font-wordmark, "Jost", var(--font-ui));
+	font-size: 0.625rem;    /* 10px */
+	font-weight: 300;
+	letter-spacing: 0.62em;
+	text-transform: uppercase;
+	text-indent: 0.62em;
+}
+
+.site-header.is-pinned .wordmark__suffix {
+	display: none;          /* the 60px pinned bar only fits one tier */
+}
+
+/* --- Primary navigation ------------------------------------------------ */
+
+.nav-primary > ul {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	list-style: none;
+}
+
+.nav-primary li {
+	position: relative;
+}
+
+.nav-primary a {
+	display: block;
+	padding: 0.5rem 0.64rem;  /* 10.24px inline — ref exactly */
+	color: inherit;
+	font-family: var(--font-display);
+	font-size: var(--fs-nav);
+	line-height: var(--lh-nav);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.nav-primary > ul > li > a {
+	position: relative;
+}
+
+/* Hairline marking the current page only — no hover underline. */
+.nav-primary > ul > li > a::after {
+	content: "";
+	position: absolute;
+	left: 0.64rem;
+	right: 0.64rem;
+	bottom: 0.25rem;
+	height: 1px;
+	background-color: currentColor;
+	transform: scaleX(0);
+	transition: transform var(--dur-hover) var(--ease-hover);
+}
+
+.nav-primary > ul > li.current-menu-item > a::after,
+.nav-primary > ul > li.current-menu-ancestor > a::after {
+	transform: scaleX(1);
+}
+
+/* --- Dropdowns (Services, Business) ------------------------------------ */
+
+.nav-primary .menu-item-has-children > a {
+	padding-right: 1.4rem;
+}
+
+.nav-primary .menu-item-has-children > a::before {
+	content: "";
+	position: absolute;
+	right: 0.5rem;
+	top: 50%;
+	width: 0.375rem;
+	height: 0.375rem;
+	border-right: 1px solid currentColor;
+	border-bottom: 1px solid currentColor;
+	transform: translateY(-70%) rotate(45deg);
+	transition: transform var(--dur-hover) var(--ease-hover);
+}
+
+/*
+ * The submenu toggle exists for keyboard and touch users; pointer users get
+ * the hover behaviour. It sits transparently over the chevron on the parent
+ * link rather than adding a second visible control.
+ */
+.nav-primary__submenu-toggle {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 1.75rem;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.nav-primary__submenu-toggle:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+
+.nav-primary li.is-open > a::before,
+.nav-primary li:hover > a::before {
+	transform: translateY(-20%) rotate(-135deg);
+}
+
+.nav-primary .sub-menu {
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	min-width: 15rem;
+	padding: 0.75rem 0;
+	list-style: none;
+	background-color: var(--c-bg);
+	border: 1px solid var(--c-rule);
+	color: var(--c-ink);
+	opacity: 0;
+	visibility: hidden;
+	transform: translate(-50%, -0.5rem);
+	transition:
+		opacity var(--dur-hover) var(--ease-hover),
+		transform var(--dur-hover) var(--ease-hover),
+		visibility var(--dur-hover) var(--ease-hover);
+}
+
+.nav-primary li:hover > .sub-menu,
+.nav-primary li:focus-within > .sub-menu,
+.nav-primary li.is-open > .sub-menu {
+	opacity: 1;
+	visibility: visible;
+	transform: translate(-50%, 0);
+}
+
+/*
+ * The last item's submenu is centred on a link that sits at the right edge, so
+ * half of it fell off screen. Anchor it to the item's right edge instead.
+ */
+.nav-primary > ul > li:last-child > .sub-menu {
+	left: auto;
+	right: 0;
+	transform: translate(0, -0.5rem);
+}
+
+.nav-primary > ul > li:last-child:hover > .sub-menu,
+.nav-primary > ul > li:last-child:focus-within > .sub-menu,
+.nav-primary > ul > li:last-child.is-open > .sub-menu {
+	transform: translate(0, 0);
+}
+
+.nav-primary .sub-menu a {
+	padding: 0.5rem 1.5rem;
+	font-size: 1.0625rem;
+	line-height: 1.5;
+	white-space: normal;
+	transition: background-color var(--dur-hover) var(--ease-hover);
+}
+
+.nav-primary .sub-menu a:hover,
+.nav-primary .sub-menu a:focus-visible {
+	background-color: #f6f4f0;
+}
+
+/* --- Mobile toggle and overlay menu ------------------------------------ */
+
+.nav-toggle {
+	display: none;
+	flex-direction: column;
+	justify-content: center;
+	gap: 5px;
+	width: 2.75rem;   /* 44px touch target */
+	height: 2.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.nav-toggle__bar {
+	display: block;
+	width: 24px;
+	height: 1px;
+	margin-inline: auto;
+	background-color: currentColor;
+	transition: transform var(--dur-hover) var(--ease-hover),
+		opacity var(--dur-hover) var(--ease-hover);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+	transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+	opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+	transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 61.9375em) {
+	.nav-toggle {
+		display: flex;
+	}
+
+	.nav-primary {
+		position: fixed;
+		inset: 0;
+		z-index: var(--z-overlay-menu);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 5rem var(--gutter);
+		background-color: var(--c-bg);
+		color: var(--c-ink);
+		overflow-y: auto;
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity var(--dur-reveal) var(--ease-reveal),
+			visibility var(--dur-reveal) var(--ease-reveal);
+	}
+
+	.nav-primary.is-open {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	.nav-primary > ul {
+		flex-direction: column;
+		gap: 0.25rem;
+		width: 100%;
+		text-align: center;
+	}
+
+	.nav-primary a {
+		padding: 0.75rem 1rem;   /* keeps a 44px+ touch target */
+	}
+
+	.nav-primary .sub-menu {
+		position: static;
+		min-width: 0;
+		padding: 0 0 0.75rem;
+		border: 0;
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		display: none;
+	}
+
+	.nav-primary li.is-open > .sub-menu {
+		display: block;
+		transform: none;
+	}
+
+	.nav-primary .sub-menu a {
+		font-size: 1rem;
+		color: var(--c-muted);
+	}
+}
+
+.site-header.is-on-dark .wordmark {
+	color: var(--c-on-dark);
+}
+
+/* Once the solid plate is in, the backdrop is the page background, not a photo. */
+.site-header.is-solid .wordmark,
+.site-header--static .wordmark {
+	color: var(--c-ink);
+}
