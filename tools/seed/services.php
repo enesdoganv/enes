@@ -155,12 +155,45 @@ $definitions = array(
 
 	array(
 		'group'    => 'service',
+		'slug'     => 'elopement',
+		'subtitle' => 'se marier à Paris, à deux',
+		'title'    => 'Elopement',
+		'label'    => 'Elopement',
+		'parent'   => $services,
+		'order'    => 5,
+		'media'    => 'couple',
+		'eyebrow'  => 'Rien que vous deux',
+		/*
+		 * Quote-based, like a full wedding: the day is scoped per couple —
+		 * ceremony or not, how many locations, half day or whole — so a headline
+		 * package price would be wrong for almost everyone who asks.
+		 */
+		'price'    => null,
+		'intro'    => '<p>Un elopement, c’est un mariage réduit à ce qui compte : vous deux, deux témoins s’il en faut, et une ville qui se réveille autour de vous. Pas de plan de table, pas de trois cents personnes à saluer, pas de journée passée à courir.</p><p>La plupart des couples que j’accompagne pour un elopement viennent de l’étranger. Je connais le déroulé : où l’on peut échanger ses vœux sans être interrompu, à quelle heure les quais sont encore calmes, combien de temps il faut réellement entre deux lieux à pied.</p>',
+		'includes' => array(
+			array( 'include_title' => 'Un repérage préparé avec vous', 'include_detail' => 'On choisit ensemble les lieux et l’heure, en fonction de la lumière et de l’affluence réelle ce jour-là.' ),
+			array( 'include_title' => 'La cérémonie et le reste de la journée', 'include_detail' => 'Des vœux au dîner : je suis là pour la durée dont vous avez besoin, sans forfait horaire artificiel.' ),
+			array( 'include_title' => 'Deux à trois lieux dans Paris', 'include_detail' => 'Les trajets sont calculés à pied ou en taxi selon la tenue et la météo.' ),
+			array( 'include_title' => 'Galerie complète retouchée', 'include_detail' => 'Livrée sous trois semaines, en haute définition et en version web.' ),
+			array( 'include_title' => 'Accompagnement en trois langues', 'include_detail' => 'Français, anglais et turc — utile quand on organise sa journée depuis l’étranger.' ),
+			array( 'include_title' => 'Aide au repérage administratif', 'include_detail' => 'Je vous oriente vers les officiants et prestataires habitués aux cérémonies symboliques à Paris.' ),
+		),
+		'faq'      => array(
+			array( 'faq_question' => 'Quelle est la différence avec un mariage classique ?', 'faq_answer' => 'Le nombre d’invités, et donc le rythme. Un elopement se déroule sans contraintes de groupe : on avance à votre allure, on peut s’arrêter, recommencer, marcher jusqu’au lieu suivant. Photographiquement, cela change tout — il y a beaucoup plus de vrais moments et beaucoup moins de poses.' ),
+			array( 'faq_question' => 'Peut-on vraiment se marier légalement à Paris en venant de l’étranger ?', 'faq_answer' => 'Le mariage civil français demande une résidence préalable dans la commune, ce qui est rarement compatible avec un voyage. La plupart des couples venus de l’étranger font donc leur formalité civile dans leur pays et vivent à Paris une cérémonie symbolique — la journée est identique, seule la signature a déjà eu lieu ailleurs.' ),
+			array( 'faq_question' => 'Quels lieux conseillez-vous ?', 'faq_answer' => 'Cela dépend de l’heure. Le Trocadéro très tôt, avant les cars de touristes. Le Pont Alexandre III pour la fin de journée. Montmartre si vous voulez marcher et croiser la ville qui vit. On en parle avant, et je vous dis franchement ce qui sera bondé.' ),
+			array( 'faq_question' => 'Combien de temps faut-il prévoir ?', 'faq_answer' => 'Une demi-journée suffit pour une cérémonie et deux lieux. Une journée complète permet d’ajouter le début de matinée, le déjeuner et la lumière du soir, qui est souvent la plus belle.' ),
+		),
+	),
+
+	array(
+		'group'    => 'service',
 		'slug'     => 'famille',
 		'subtitle' => 'tous ensemble',
 		'title'    => 'Famille',
 		'label'    => 'Famille',
 		'parent'   => $services,
-		'order'    => 5,
+		'order'    => 6,
 		'media'    => 'family',
 		'eyebrow'  => 'Tous ensemble',
 		'intro'    => '<p>Les meilleures photos de famille ne sont presque jamais celles où tout le monde regarde l’objectif en même temps. Je laisse les enfants faire ce qu’ils ont à faire et je photographie autour.</p><p>Il y aura aussi deux ou trois images bien alignées, pour les grands-parents. Mais ce ne sont pas celles que vous encadrerez.</p>',
@@ -186,7 +219,7 @@ $definitions = array(
 		'title'    => 'Vacances à Paris',
 		'label'    => 'Vacances',
 		'parent'   => $services,
-		'order'    => 6,
+		'order'    => 7,
 		'media'    => 'vacation',
 		'eyebrow'  => 'De passage',
 		'intro'    => '<p>Vous êtes à Paris pour quatre jours et vous rentrerez avec deux cents photos prises au téléphone, dont aucune où vous êtes tous les deux.</p><p>Une heure suffit à régler ce problème. Nous marchons dans un quartier, je photographie, et vous repartez avec des images qui ressemblent à votre voyage plutôt qu’à une carte postale.</p>',
