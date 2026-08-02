@@ -9,6 +9,28 @@
 html {
 	-webkit-text-size-adjust: 100%;
 	scroll-behavior: smooth;
+
+	/*
+	 * Kill the rubber-band overscroll.
+	 *
+	 * Pulling down at the top of any page exposed a white band above the hero —
+	 * the browser stretches past the document and paints the root background
+	 * there. On a site that opens on a full-bleed photograph that flash of white
+	 * reads as a rendering fault.
+	 *
+	 * `none` stops the bounce rather than trying to colour it, which is the only
+	 * fix that works at both ends: the top of a page is a dark photograph and
+	 * the bottom is a white footer, so no single background colour could match
+	 * both.
+	 */
+	overscroll-behavior-y: none;
+
+	/*
+	 * Safari only honoured overscroll-behavior from 16. Older versions still
+	 * bounce, so the root background is set to the hero's own backdrop — the
+	 * band is then the same near-black the photograph sits on instead of white.
+	 */
+	background-color: #0f0f0e;
 }
 
 body {

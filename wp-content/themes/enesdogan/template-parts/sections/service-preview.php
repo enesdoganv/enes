@@ -38,7 +38,12 @@ $enesdogan_services = get_posts(
 	array(
 		'post_type'      => 'page',
 		'post_parent'    => $enesdogan_hub,
-		'posts_per_page' => 6,
+		/*
+		 * No artificial cap: a prestation that exists but is missing from the
+		 * homepage is worse than an uneven last row. The cap is only high enough
+		 * to stop a runaway query.
+		 */
+		'posts_per_page' => 12,
 		'orderby'        => 'menu_order title',
 		'order'          => 'ASC',
 		'post_status'    => 'publish',
