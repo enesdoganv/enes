@@ -535,9 +535,13 @@ update_field( 'contact_city', 'Paris, France', 'option' );
 update_field(
 	'social_links',
 	array(
-		array( 'social_label' => 'Instagram', 'social_url' => 'https://instagram.com/' ),
-		array( 'social_label' => 'Pinterest', 'social_url' => 'https://pinterest.com/' ),
-		array( 'social_label' => 'LinkedIn', 'social_url' => 'https://linkedin.com/' ),
+		/*
+		 * Real profiles only. sameAs asserts which accounts belong to this
+		 * business, so a bare network domain there is a claim we cannot support —
+		 * and the schema builder drops any URL without a profile path anyway.
+		 * Add Pinterest and LinkedIn here when the accounts exist.
+		 */
+		array( 'social_label' => 'Instagram', 'social_url' => 'https://www.instagram.com/enesdoganv/' ),
 	),
 	'option'
 );
