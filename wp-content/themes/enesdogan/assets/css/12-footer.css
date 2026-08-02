@@ -275,6 +275,22 @@
 	text-underline-offset: 0.3em;
 }
 
+/*
+ * Desktop only: hide the switcher once the header pins (any scroll away from
+ * the very top), per client direction. `.is-pinned` is the same class the
+ * header's own scroll listener already toggles, so no new JS is needed.
+ *
+ * Scoped to the row layout, not to `.lang-switch` on its own — `.nav-primary`
+ * is also the full-screen mobile menu, and `.is-pinned` gets added the moment
+ * a visitor scrolls at all, open menu or not. Hiding by scroll position on
+ * mobile would make the switcher vanish while someone has the menu open.
+ */
+@media (min-width: 62em) {
+	.site-header.is-pinned .lang-switch {
+		display: none;
+	}
+}
+
 @media (max-width: 61.9375em) {
 	.lang-switch {
 		margin: 1.5rem 0 0;

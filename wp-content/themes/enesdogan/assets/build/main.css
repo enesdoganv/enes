@@ -2691,6 +2691,11 @@ textarea {
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
+@media (min-width: 62em) {
+  .site-header.is-pinned .lang-switch {
+    display: none;
+  }
+}
 @media (max-width: 61.9375em) {
   .lang-switch {
     margin: 1.5rem 0 0;
