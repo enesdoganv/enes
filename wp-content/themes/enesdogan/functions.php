@@ -47,6 +47,7 @@ $enesdogan_includes = array(
 	'multilingual.php',    // Polylang integration.
 	'admin-tools.php',     // Editor tooling: placeholder tracking, dashboard.
 	'legacy-redirects.php', // 301s for the pre-launch English hub slugs.
+	'security.php',        // Hardening: author enumeration, REST users, XML-RPC.
 	'contact-form.php',    // Contact form handling and enquiry storage.
 	'woocommerce.php',     // Gift card product and checkout fields.
 );

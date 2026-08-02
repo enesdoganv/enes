@@ -26,10 +26,23 @@
     }
     bar.hidden = false;
     document.body.classList.add("has-announcement");
+    const publishHeight = () => {
+      document.documentElement.style.setProperty(
+        "--announce-h",
+        `${Math.round(bar.getBoundingClientRect().height)}px`
+      );
+    };
+    publishHeight();
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(publishHeight).observe(bar);
+    } else {
+      window.addEventListener("resize", publishHeight);
+    }
     bar.querySelector(".announcement__dismiss")?.addEventListener("click", () => {
       writeDismissed(campaign);
       bar.hidden = true;
       document.body.classList.remove("has-announcement");
+      document.documentElement.style.removeProperty("--announce-h");
       bar.remove();
     });
   }
