@@ -448,6 +448,82 @@ function enesdogan_schema_reviews(): array {
 }
 
 /**
+ * A location page's landmark, and the service delivered there.
+ *
+ * The Place node is what makes a landmark page more than prose: it names the
+ * spot, sits it inside Paris, and attaches it to the studio's service. Without
+ * it Google reads five near-identical pages; with it, five places one
+ * photographer works.
+ *
+ * @param array<int,array<string,mixed>> $nodes Graph nodes.
+ * @param string                         $url   Canonical URL of the view.
+ * @return array<int,array<string,mixed>>
+ */
+function enesdogan_location_schema( array $nodes, string $url ): array {
+	if ( ! is_page_template( 'templates/page-location.php' ) || ! function_exists( 'get_field' ) ) {
+		return $nodes;
+	}
+
+	$id   = (int) get_the_ID();
+	$name = trim( (string) get_field( 'location_name', $id ) );
+
+	if ( '' === $name ) {
+		$name = get_the_title();
+	}
+
+	$place = array(
+		'@type'             => 'Place',
+		'@id'               => enesdogan_schema_id( 'place', $url ),
+		'name'              => $name,
+		'url'               => $url,
+		'containedInPlace'  => array(
+			'@type'   => 'City',
+			'name'    => 'Paris',
+			'address' => array(
+				'@type'          => 'PostalAddress',
+				'addressCountry' => 'FR',
+			),
+		),
+	);
+
+	$intro = trim( wp_strip_all_tags( (string) get_field( 'location_intro', $id ) ) );
+
+	if ( '' !== $intro ) {
+		$place['description'] = trim( wp_html_excerpt( $intro, 300, '…' ) );
+	}
+
+	$nodes[] = $place;
+
+	/*
+	 * The service as delivered at this place. A separate node from the hub's
+	 * Service so the landmark is what `areaServed` points at, but the provider
+	 * is still the one studio declared in the graph.
+	 */
+	$service = (int) get_field( 'location_service', $id );
+
+	if ( $service ) {
+		$nodes[] = array(
+			'@type'            => 'Service',
+			'@id'              => enesdogan_schema_id( 'service', $url ),
+			'name'             => sprintf(
+				/* translators: 1: service name, 2: place name. */
+				__( '%1$s — %2$s', 'enesdogan' ),
+				get_the_title( $service ),
+				$name
+			),
+			'serviceType'      => get_the_title( $service ),
+			'url'              => $url,
+			'provider'         => array( '@id' => enesdogan_schema_id( 'organization' ) ),
+			'areaServed'       => array( '@id' => enesdogan_schema_id( 'place', $url ) ),
+			'mainEntityOfPage' => array( '@id' => enesdogan_schema_id( 'webpage', $url ) ),
+		);
+	}
+
+	return $nodes;
+}
+add_filter( 'enesdogan_schema_nodes', 'enesdogan_location_schema', 10, 2 );
+
+/**
  * Assemble and print the graph.
  */
 function enesdogan_schema_graph(): void {

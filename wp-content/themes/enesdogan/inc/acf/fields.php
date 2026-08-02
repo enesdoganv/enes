@@ -818,6 +818,77 @@ function enesdogan_register_field_groups(): void {
 		)
 	);
 
+	/*
+	 * --- Location pages --------------------------------------------------
+	 *
+	 * One page per Paris landmark, hung under the prestation it serves. The
+	 * fields are deliberately specific — permit rules, best light, how busy it
+	 * gets — because a location page that only restates the service copy with
+	 * the landmark swapped in is a doorway page, and Google treats it as one.
+	 * Asking for the practical detail up front is what keeps these pages worth
+	 * publishing.
+	 */
+	acf_add_local_field_group(
+		array(
+			'key'      => 'group_enesdogan_location',
+			'title'    => __( 'Lieu de séance', 'enesdogan' ),
+			'location' => array(
+				array(
+					array( 'param' => 'page_template', 'operator' => '==', 'value' => 'templates/page-location.php' ),
+				),
+			),
+			'fields'   => array(
+				enesdogan_field_slides( 'page_slides', 3 ),
+				enesdogan_field_text(
+					'location_name',
+					__( 'Nom du lieu', 'enesdogan' ),
+					array( 'instructions' => __( 'Tel qu’on le nomme sur place. Ex. : Trocadéro, Pont Alexandre III.', 'enesdogan' ) )
+				),
+				enesdogan_field_text( 'location_district', __( 'Arrondissement', 'enesdogan' ) ),
+				enesdogan_field_wysiwyg(
+					'location_intro',
+					__( 'Pourquoi ce lieu', 'enesdogan' ),
+					array( 'instructions' => __( 'Ce que ce lieu apporte à vos images — pas une description touristique.', 'enesdogan' ) )
+				),
+				enesdogan_field_textarea(
+					'location_best_time',
+					__( 'Meilleur moment', 'enesdogan' ),
+					array( 'instructions' => __( 'Heure, lumière, saison. Soyez concret.', 'enesdogan' ) )
+				),
+				enesdogan_field_textarea(
+					'location_crowds',
+					__( 'Affluence', 'enesdogan' ),
+					array( 'instructions' => __( 'À quoi s’attendre, et comment on compose avec.', 'enesdogan' ) )
+				),
+				enesdogan_field_textarea(
+					'location_permit',
+					__( 'Autorisations', 'enesdogan' ),
+					array( 'instructions' => __( 'Règles de tournage / photographie sur place, s’il y en a.', 'enesdogan' ) )
+				),
+				enesdogan_field_textarea( 'location_access', __( 'Accès', 'enesdogan' ) ),
+				array(
+					'key'           => enesdogan_key( 'location_service' ),
+					'name'          => 'location_service',
+					'label'         => __( 'Prestation associée', 'enesdogan' ),
+					'instructions'  => __( 'Relie ce lieu à la prestation qu’il illustre.', 'enesdogan' ),
+					'type'          => 'post_object',
+					'post_type'     => array( 'page' ),
+					'return_format' => 'id',
+					'allow_null'    => 1,
+				),
+				array(
+					'key'           => enesdogan_key( 'location_gallery' ),
+					'name'          => 'location_gallery',
+					'label'         => __( 'Galerie du lieu', 'enesdogan' ),
+					'type'          => 'gallery',
+					'return_format' => 'id',
+					'insert'        => 'append',
+					'instructions'  => __( 'Uniquement des images réellement faites sur place.', 'enesdogan' ),
+				),
+			),
+		)
+	);
+
 	// --- Options: site structure -----------------------------------------
 	/*
 	 * Templates used to find the hub pages by slug, which broke the moment a
