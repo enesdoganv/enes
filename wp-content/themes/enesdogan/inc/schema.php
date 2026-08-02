@@ -573,7 +573,7 @@ function enesdogan_schema_graph(): void {
 				$item = array(
 					'@type'    => 'ListItem',
 					'position' => $position + 1,
-					'name'     => $crumb['label'],
+					'name'     => $crumb['name'],
 				);
 
 				if ( ! empty( $crumb['url'] ) ) {

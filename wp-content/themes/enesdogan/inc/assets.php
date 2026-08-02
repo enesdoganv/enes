@@ -78,13 +78,37 @@ function enesdogan_enqueue_assets(): void {
 add_action( 'wp_enqueue_scripts', 'enesdogan_enqueue_assets' );
 
 /**
- * Preload the display font so the hero headline does not flash in late.
+ * Adobe Fonts (Typekit) — the reference site's actual typefaces.
+ *
+ * Freight Big Pro for headings and Cardo for body copy are what the reference
+ * is set in; both were previously substituted with open-license look-alikes
+ * (Playfair Display, self-hosted Cardo) because no Adobe Fonts subscription
+ * existed yet. The kit is licensed per the client's own Adobe account, so it
+ * is loaded from Adobe's CDN rather than self-hosted — self-hosting a
+ * commercial Adobe Fonts kit is against Adobe's terms of use.
+ *
+ * A preconnect goes first because the stylesheet itself is on a different
+ * host (use.typekit.net) which then points at a third (p.typekit.net) for the
+ * actual font files — two DNS/TLS round trips the browser can start early.
+ */
+function enesdogan_typekit_fonts(): void {
+	echo '<link rel="preconnect" href="https://use.typekit.net" crossorigin>' . "\n";
+	echo '<link rel="preconnect" href="https://p.typekit.net" crossorigin>' . "\n";
+	echo '<link rel="stylesheet" href="https://use.typekit.net/qps2nnj.css">' . "\n";
+}
+add_action( 'wp_head', 'enesdogan_typekit_fonts', 1 );
+
+/**
+ * Preload the wordmark font so the header does not flash in late.
+ *
+ * Freight Big Pro and Cardo come from Adobe's own kit above and are not
+ * preloaded here — Adobe serves them from a domain this theme does not
+ * control, and preloading a cross-origin stylesheet's fonts before the
+ * browser has even requested that stylesheet gains nothing.
  */
 function enesdogan_preload_fonts(): void {
 	$fonts = array(
-		'assets/fonts/playfair-latin-normal-3.woff2', // Hero + section headings.
-		'assets/fonts/jost-latin-normal-1.woff2',     // Wordmark.
-		'assets/fonts/cardo-latin-normal-3.woff2',    // Body copy.
+		'assets/fonts/jost-latin-normal-1.woff2', // Wordmark.
 	);
 
 	foreach ( $fonts as $font ) {
@@ -98,7 +122,7 @@ function enesdogan_preload_fonts(): void {
 		);
 	}
 }
-add_action( 'wp_head', 'enesdogan_preload_fonts', 1 );
+add_action( 'wp_head', 'enesdogan_preload_fonts', 2 );
 
 /**
  * Site icons.

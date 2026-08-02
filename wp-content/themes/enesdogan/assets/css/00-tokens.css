@@ -36,9 +36,15 @@
 	   the way a literal ❤️ emoji's fixed red would. */
 	--c-heart: #dda29b;
 
-	/* --- Typography --------------------------------------------------- */
-	--font-display: "Playfair Display", "Freight Big Pro", Georgia, "Times New Roman", serif;
-	--font-body: "Cardo", Georgia, "Times New Roman", serif;
+	/*
+	 * --- Typography ------------------------------------------------------
+	 * Freight Big Pro and Cardo are the reference site's actual typefaces,
+	 * loaded from the client's Adobe Fonts kit (inc/assets.php). Georgia is
+	 * the fallback stack, not a substitute typeface — it only paints if the
+	 * Adobe stylesheet fails to load.
+	 */
+	--font-display: "freight-big-pro", Georgia, "Times New Roman", serif;
+	--font-body: "cardo", Georgia, "Times New Roman", serif;
 	--font-ui: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
 		Arial, "Noto Sans", "Liberation Sans", sans-serif;
 
