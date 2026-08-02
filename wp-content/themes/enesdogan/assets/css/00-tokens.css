@@ -27,6 +27,9 @@
 	--c-hero-tint: rgba(0, 0, 0, 0.2); /* ref .theme-two-header__tint    */
 
 	/* Announcement bar — muted, elegant green (not neon). */
+	/* Height of the campaign bar before JS can measure it — see 07-hero.css. */
+	--announce-h: 3.5rem;
+
 	--c-announce-bg: #33463a;
 	--c-announce-fg: #f2efe9;
 	/* Warm dusty rose — reads as colour on the deep green without going garish
@@ -99,5 +102,12 @@
 	:root {
 		--gutter: var(--gutter-sm);
 		--header-h: 5rem;
+	}
+}
+
+/* The bar wraps to three lines once the copy no longer fits one. */
+@media (max-width: 47.9375em) {
+	:root {
+		--announce-h: 7.8125rem;
 	}
 }

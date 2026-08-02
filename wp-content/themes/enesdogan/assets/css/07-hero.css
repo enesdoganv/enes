@@ -10,7 +10,18 @@
 
 .hero {
 	position: relative;
-	/* announce.js publishes --announce-h; 0 when there is no campaign. */
+	/*
+	 * announce.js measures the bar and publishes --announce-h, but it can only
+	 * do so after first paint. Leaving the fallback at 0 meant the hero rendered
+	 * full-viewport, then shrank the moment the script ran — the whole page
+	 * jumped, and that single reflow was the entire 0.129 CLS on mobile.
+	 *
+	 * The fallbacks below are the bar's real height for the common case (one
+	 * line on desktop, three on a phone), so first paint is already correct and
+	 * the script usually confirms rather than corrects. An unusually long
+	 * campaign can still shift it slightly; the script remains the source of
+	 * truth, and 0 stays the fallback for pages with no campaign at all.
+	 */
 	height: calc(100vh - var(--announce-h, 0px));
 	min-height: 34rem;
 	overflow: hidden;

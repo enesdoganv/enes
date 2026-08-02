@@ -12,8 +12,16 @@
 	color: var(--c-announce-fg);
 }
 
-.announcement[hidden] {
+/*
+ * Set by the head script when this campaign was already dismissed. Applied
+ * before the first paint, so the bar is never drawn and then taken away.
+ */
+.announcement-dismissed .announcement {
 	display: none;
+}
+
+.announcement-dismissed {
+	--announce-h: 0px;
 }
 
 .announcement__inner {

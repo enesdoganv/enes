@@ -64,6 +64,30 @@ function enesdogan_announcement(): ?array {
 }
 
 /**
+ * Hide a dismissed campaign before the first paint.
+ *
+ * Deliberately inline and render-blocking: it has to run before the browser
+ * paints, or the bar is drawn and then removed, which is the same layout shift
+ * in reverse. It is a few lines and reads one localStorage key, so the cost is
+ * far below the reflow it prevents.
+ */
+function enesdogan_announcement_head_script(): void {
+	$bar = enesdogan_announcement();
+
+	if ( null === $bar ) {
+		return;
+	}
+
+	printf(
+		'<script>(function(){try{if(localStorage.getItem(%1$s)===%2$s){' .
+		'document.documentElement.className+=" announcement-dismissed";}}catch(e){}})();</script>' . "\n",
+		wp_json_encode( 'enesdogan:announcement:dismissed' ),
+		wp_json_encode( $bar['campaign_id'] )
+	);
+}
+add_action( 'wp_head', 'enesdogan_announcement_head_script', 1 );
+
+/**
  * A small filled heart used to flank the announcement copy.
  *
  * Purely decorative — hidden from assistive tech so the announcement still
@@ -85,8 +109,12 @@ function enesdogan_announcement_heart(): void {
 /**
  * Render the announcement bar.
  *
- * Rendered hidden and revealed by JS only when the campaign has not been
- * dismissed, so a dismissed bar never flashes on first paint.
+ * Rendered *visible*. It used to ship `hidden` and be revealed by JS, which
+ * meant the bar appeared after first paint and pushed the entire page down —
+ * a 125px jump on a phone, and the whole of the page's layout shift.
+ *
+ * A dismissed campaign is hidden instead by enesdogan_announcement_head_script(),
+ * which runs before the browser paints, so neither state shifts anything.
  */
 function enesdogan_render_announcement(): void {
 	$bar = enesdogan_announcement();
@@ -100,7 +128,6 @@ function enesdogan_render_announcement(): void {
 		class="announcement"
 		id="announcement"
 		data-campaign="<?php echo esc_attr( $bar['campaign_id'] ); ?>"
-		hidden
 		aria-label="<?php esc_attr_e( 'Annonce', 'enesdogan' ); ?>"
 	>
 		<div class="container announcement__inner">
