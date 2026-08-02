@@ -130,8 +130,16 @@
 		line-height: var(--lh-section-title);
 	}
 
+	/*
+	 * The desktop rules size each item as a percentage of the 1280 canvas.
+	 * Inside a grid cell those percentages resolve against the cell, not the
+	 * canvas, which rendered every image as a ~50px thumbnail. The width has to
+	 * be handed back to the grid.
+	 */
 	.collage__item {
 		position: static;
+		width: auto;
+		inset: auto;
 	}
 
 	.collage__item--a { aspect-ratio: 416 / 594; }

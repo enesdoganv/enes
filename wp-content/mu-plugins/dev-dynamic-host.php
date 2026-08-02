@@ -163,9 +163,23 @@ add_action(
 
 		ob_start(
 			static function ( string $html ) use ( $origin ): string {
+				$escaped = str_replace( '/', '\\/', $origin );
+
+				/*
+				 * Both schemes have to be covered: once the tunnel's forwarded
+				 * proto marks the request as secure, WordPress starts building
+				 * asset URLs as https://localhost:8899, which an http-only
+				 * replacement would miss — leaving the CSS, JS and fonts
+				 * pointing at a host the visitor cannot reach.
+				 */
 				return str_replace(
-					array( 'http://localhost:8899', 'http:\\/\\/localhost:8899' ),
-					array( $origin, str_replace( '/', '\\/', $origin ) ),
+					array(
+						'http://localhost:8899',
+						'https://localhost:8899',
+						'http:\\/\\/localhost:8899',
+						'https:\\/\\/localhost:8899',
+					),
+					array( $origin, $origin, $escaped, $escaped ),
 					$html
 				);
 			}

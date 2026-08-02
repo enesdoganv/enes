@@ -60,3 +60,16 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+
+/*
+ * The announcement bar sits outside this wrapper, in normal flow; the header
+ * sits inside it and is absolutely positioned. Without a positioned ancestor
+ * the header resolved `top: 0` against the page, so it rendered *behind* the
+ * bar — invisible on mobile, where the bar wraps to ~140px and swallows the
+ * whole 80px header. Making the shell the containing block means `top: 0`
+ * lands directly under the bar, and the header follows it up automatically
+ * when the campaign is dismissed.
+ */
+.site-shell {
+	position: relative;
+}

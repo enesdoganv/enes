@@ -42,10 +42,33 @@ export default function initAnnouncement() {
 	bar.hidden = false;
 	document.body.classList.add('has-announcement');
 
+	/*
+	 * The hero is a full-viewport block sitting below this bar, so without
+	 * knowing the bar's height it overflowed the fold by exactly that much —
+	 * pushing the slide counter and arrows off screen on a phone, where the
+	 * copy wraps and the bar is tallest. Publish the measured height so the
+	 * hero can subtract it.
+	 */
+	const publishHeight = () => {
+		document.documentElement.style.setProperty(
+			'--announce-h',
+			`${Math.round(bar.getBoundingClientRect().height)}px`
+		);
+	};
+
+	publishHeight();
+
+	if ('ResizeObserver' in window) {
+		new ResizeObserver(publishHeight).observe(bar);
+	} else {
+		window.addEventListener('resize', publishHeight);
+	}
+
 	bar.querySelector('.announcement__dismiss')?.addEventListener('click', () => {
 		writeDismissed(campaign);
 		bar.hidden = true;
 		document.body.classList.remove('has-announcement');
+		document.documentElement.style.removeProperty('--announce-h');
 		bar.remove();
 	});
 }

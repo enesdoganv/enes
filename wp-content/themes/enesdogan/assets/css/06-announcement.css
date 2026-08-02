@@ -76,8 +76,32 @@
 }
 
 @media (max-width: 47.9375em) {
+	/*
+	 * At full size the copy wrapped to three lines and the bar ate 141px —
+	 * 17% of a phone screen, before the header even starts. Tightening the
+	 * type and the gaps brings it back to a single promotional strip.
+	 */
 	.announcement__inner {
+		gap: 0.5rem;
 		padding-right: 2.75rem;
+		padding-block: 0.375rem;
+		font-size: 0.8125rem;
+		line-height: 1.45;
+	}
+
+	.announcement__text {
+		font-size: 0.8125rem;
+		line-height: 1.45;
+	}
+
+	.announcement__code {
+		font-size: 0.75rem;
+		padding-inline: 0.5rem;
+	}
+
+	.announcement__cta {
+		min-height: 2.25rem;
+		font-size: 0.8125rem;
 	}
 
 	.announcement__dismiss {
