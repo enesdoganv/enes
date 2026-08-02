@@ -411,3 +411,61 @@
 		text-align: left;
 	}
 }
+
+/*
+ * Prestations block on the homepage.
+ *
+ * Only the section heading needs styling — the cards below reuse .service-card
+ * from the prestations index unchanged, so prices and hover behaviour stay
+ * identical in both places.
+ */
+.service-preview {
+	padding-block: 5.5rem 4.5rem;
+	text-align: center;
+}
+
+.service-preview__kicker {
+	margin: 0 0 1rem;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
+.service-preview__title {
+	margin: 0 0 3.5rem;
+	font-family: var(--font-display);
+	font-size: var(--fs-section-title);
+	line-height: var(--lh-section-title);
+	font-weight: 400;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+@media (max-width: 47.9375em) {
+	.service-preview {
+		padding-block: 3.5rem 2.5rem;
+	}
+
+	.service-preview__title {
+		margin-bottom: 2.25rem;
+	}
+
+	/*
+	 * Six full-bleed portrait cards stacked one per row ran to 3,970px on a
+	 * phone — the section alone was longer than four screens. Landscape crops
+	 * keep each card full width, so the photograph still carries the section,
+	 * while cutting the block roughly in half. Scoped to the homepage: the
+	 * prestations index keeps its portrait cards, where the taller format is
+	 * the point of the page.
+	 */
+	.service-preview .service-card__media img {
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.service-preview .service-list {
+		gap: 2rem;
+	}
+}

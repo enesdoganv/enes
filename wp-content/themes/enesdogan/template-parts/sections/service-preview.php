@@ -1,0 +1,112 @@
+<?php
+/**
+ * Prestations on the homepage.
+ *
+ * Replaces the journal teaser that used to sit here. The brief was to show
+ * prices on these cards, and a price on a journal card would be untrue — those
+ * are articles, not something anyone books. So the section shows the
+ * prestations themselves, which is also what a visitor scanning the homepage is
+ * actually looking for.
+ *
+ * Reuses the .service-card / .service-list markup from the prestations index
+ * rather than introducing a parallel card: one component, one set of styles.
+ *
+ * The journal keeps its homepage link through the band below.
+ *
+ * @package EnesDogan
+ */
+
+declare( strict_types = 1 );
+
+defined( 'ABSPATH' ) || exit;
+
+$enesdogan_hub = function_exists( 'get_field' ) ? (int) get_field( 'services_hub_page', 'option' ) : 0;
+
+if ( $enesdogan_hub && function_exists( 'pll_get_post' ) ) {
+	$enesdogan_translated = pll_get_post( $enesdogan_hub );
+
+	if ( $enesdogan_translated ) {
+		$enesdogan_hub = (int) $enesdogan_translated;
+	}
+}
+
+if ( ! $enesdogan_hub ) {
+	return;
+}
+
+$enesdogan_services = get_posts(
+	array(
+		'post_type'      => 'page',
+		'post_parent'    => $enesdogan_hub,
+		'posts_per_page' => 6,
+		'orderby'        => 'menu_order title',
+		'order'          => 'ASC',
+		'post_status'    => 'publish',
+	)
+);
+
+if ( empty( $enesdogan_services ) ) {
+	return;
+}
+?>
+
+<section class="service-preview" aria-labelledby="service-preview-title">
+	<div class="container">
+		<p class="service-preview__kicker"><?php esc_html_e( 'Prestations', 'enesdogan' ); ?></p>
+
+		<h2 class="service-preview__title" id="service-preview-title">
+			<?php esc_html_e( 'Séances photo à Paris', 'enesdogan' ); ?>
+		</h2>
+
+		<ul class="service-list grid">
+			<?php foreach ( $enesdogan_services as $enesdogan_i => $enesdogan_service ) : ?>
+				<?php
+				$enesdogan_service_id = (int) $enesdogan_service->ID;
+				$enesdogan_cta        = enesdogan_service_cta( $enesdogan_service_id );
+				$enesdogan_subtitle   = (string) get_field( 'page_subtitle', $enesdogan_service_id );
+				$enesdogan_thumb      = (int) get_post_thumbnail_id( $enesdogan_service_id );
+
+				// Fall back to the prestation's first hero slide.
+				if ( ! $enesdogan_thumb ) {
+					$enesdogan_slides = get_field( 'page_slides', $enesdogan_service_id );
+
+					if ( is_array( $enesdogan_slides ) && ! empty( $enesdogan_slides ) ) {
+						$enesdogan_first = reset( $enesdogan_slides );
+						$enesdogan_thumb = (int) ( $enesdogan_first['page_slides_image'] ?? 0 );
+					}
+				}
+				?>
+				<li class="service-card" <?php enesdogan_reveal( 'scale-down', ( $enesdogan_i % 3 ) * 0.1 ); ?>>
+					<?php if ( $enesdogan_thumb ) : ?>
+						<div class="service-card__media">
+							<?php
+							echo enesdogan_image(
+								$enesdogan_thumb,
+								'enesdogan-card',
+								array(
+									'sizes'        => '(max-width: 40em) 100vw, (max-width: 62em) 50vw, 30vw',
+									'fallback_alt' => get_the_title( $enesdogan_service_id ),
+								)
+							); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() escapes.
+							?>
+						</div>
+					<?php endif; ?>
+
+					<div class="service-card__body">
+						<h3 class="service-card__title">
+							<a href="<?php echo esc_url( (string) get_permalink( $enesdogan_service_id ) ); ?>">
+								<?php echo esc_html( get_the_title( $enesdogan_service_id ) ); ?>
+							</a>
+						</h3>
+
+						<?php if ( '' !== trim( $enesdogan_subtitle ) ) : ?>
+							<p class="service-card__subtitle"><?php echo esc_html( $enesdogan_subtitle ); ?></p>
+						<?php endif; ?>
+
+						<p class="service-card__price"><?php echo esc_html( $enesdogan_cta['price'] ); ?></p>
+					</div>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+</section>

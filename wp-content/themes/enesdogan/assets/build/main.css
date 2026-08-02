@@ -2240,6 +2240,42 @@ ol {
     text-align: left;
   }
 }
+.service-preview {
+  padding-block: 5.5rem 4.5rem;
+  text-align: center;
+}
+.service-preview__kicker {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--ls-meta);
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+.service-preview__title {
+  margin: 0 0 3.5rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-section-title);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--c-ink);
+}
+@media (max-width: 47.9375em) {
+  .service-preview {
+    padding-block: 3.5rem 2.5rem;
+  }
+  .service-preview__title {
+    margin-bottom: 2.25rem;
+  }
+  .service-preview .service-card__media img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .service-preview .service-list {
+    gap: 2rem;
+  }
+}
 
 /* wp-content/themes/enesdogan/assets/css/11-forms.css */
 .field {
