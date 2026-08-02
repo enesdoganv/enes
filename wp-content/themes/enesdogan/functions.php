@@ -42,7 +42,8 @@ $enesdogan_includes = array(
 	'acf/options.php',     // ACF options pages (theme settings).
 	'acf/fields.php',      // ACF field group registration.
 	'content-model.php',   // Post types and taxonomies.
-	'seo.php',             // Per-page meta title/description/OG.
+	'seo.php',             // Per-page meta title/description/OG, canonical, robots.
+	'schema.php',          // Structured data: one linked @graph.
 	'announcement-bar.php',// Promotional banner mechanism.
 	'multilingual.php',    // Polylang integration.
 	'admin-tools.php',     // Editor tooling: placeholder tracking, dashboard.

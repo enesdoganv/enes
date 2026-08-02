@@ -760,6 +760,40 @@ function enesdogan_register_field_groups(): void {
 			'fields'   => array(
 				enesdogan_field_text( 'wordmark_name', __( 'Nom (ligne 1)', 'enesdogan' ), array( 'default_value' => 'Enes Dogan' ) ),
 				enesdogan_field_text( 'wordmark_suffix', __( 'Mention (ligne 2)', 'enesdogan' ), array( 'default_value' => 'Photography' ) ),
+				/*
+				 * The photographer as a person, not just as a brand. These feed
+				 * the Person node in the structured-data graph — without them
+				 * Google reads "Enes Dogan" as a byline rather than as a
+				 * photographer working in Paris.
+				 */
+				enesdogan_field_text(
+					'person_name',
+					__( 'Nom du photographe', 'enesdogan' ),
+					array(
+						'default_value' => 'Enes Dogan',
+						'instructions'  => __( 'Identique dans toutes les langues — un nom propre ne se traduit pas.', 'enesdogan' ),
+					)
+				),
+				enesdogan_field_text(
+					'person_job_title',
+					__( 'Intitulé du métier', 'enesdogan' ),
+					array( 'default_value' => 'Photographe de mariage' )
+				),
+				enesdogan_field_textarea(
+					'person_bio',
+					__( 'Biographie courte', 'enesdogan' ),
+					array( 'instructions' => __( 'Une ou deux phrases : le métier et la ville.', 'enesdogan' ) )
+				),
+				enesdogan_field_image( 'person_image', __( 'Portrait', 'enesdogan' ) ),
+				enesdogan_field_textarea(
+					'person_knows_about',
+					__( 'Domaines d’expertise', 'enesdogan' ),
+					array(
+						'rows'         => 2,
+						'instructions' => __( 'Un domaine par ligne. Ex. : Photographie de mariage, Demande en mariage, Elopement.', 'enesdogan' ),
+					)
+				),
+
 				enesdogan_field_text( 'contact_email', __( 'E-mail', 'enesdogan' ) ),
 				enesdogan_field_text( 'contact_phone', __( 'Téléphone', 'enesdogan' ) ),
 				enesdogan_field_text( 'contact_city', __( 'Ville', 'enesdogan' ), array( 'default_value' => 'Paris, France' ) ),

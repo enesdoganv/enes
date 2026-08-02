@@ -1,0 +1,532 @@
+<?php
+/**
+ * Structured data.
+ *
+ * Everything ships as a single `@graph` rather than as separate blocks, and
+ * every node carries a stable `@id` so the others can point at it instead of
+ * repeating it.
+ *
+ * That is the whole reason this file exists. The previous implementation was
+ * correct JSON-LD but emitted five disconnected scripts, and each one restated
+ * the business and the author inline: a service page described its own copy of
+ * the studio, an article described its own copy of the person. Google had no
+ * way to tell that those were the same studio and the same photographer as the
+ * ones on the homepage, so instead of one confident entity it saw a scatter of
+ * near-duplicates. Declaring each node once and linking by `@id` is what turns
+ * that scatter into the sentence we actually want understood:
+ *
+ *   Enes Dogan is a photographer, in Paris, who runs this studio.
+ *
+ * Held in its own file deliberately. If Rank Math (or any other SEO plugin)
+ * later takes over the site-wide graph, disabling this one file hands it over
+ * cleanly — there is no schema logic scattered through the templates.
+ *
+ * @package EnesDogan
+ */
+
+declare( strict_types = 1 );
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Stable node identifiers.
+ *
+ * Fragments on the site root for site-wide singletons, on the page URL for
+ * per-page nodes. Never derived from post IDs — those change between
+ * environments and would break every reference on a migration.
+ *
+ * @param string $fragment Fragment name.
+ * @param string $base     Optional base URL; defaults to the site root.
+ */
+function enesdogan_schema_id( string $fragment, string $base = '' ): string {
+	$base = '' !== $base ? $base : home_url( '/' );
+
+	return $base . '#' . $fragment;
+}
+
+/**
+ * Social profile URLs that actually point at a profile.
+ *
+ * A bare `https://instagram.com/` says nothing true about this business —
+ * `sameAs` is meant to identify *our* profiles, and pointing it at a network's
+ * front page is a claim we cannot support. Seeded placeholders are dropped.
+ *
+ * @return array<int,string>
+ */
+function enesdogan_schema_same_as(): array {
+	$links = function_exists( 'get_field' ) ? get_field( 'social_links', 'option' ) : array();
+	$out   = array();
+
+	if ( ! is_array( $links ) ) {
+		return $out;
+	}
+
+	foreach ( $links as $link ) {
+		$url = (string) ( $link['social_url'] ?? '' );
+
+		if ( '' === $url ) {
+			continue;
+		}
+
+		if ( '' === trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' ) ) {
+			continue;
+		}
+
+		$out[] = $url;
+	}
+
+	return $out;
+}
+
+/**
+ * An attachment as an ImageObject node.
+ *
+ * @param int    $id       Attachment ID.
+ * @param string $size     Image size.
+ * @return array<string,mixed>|null
+ */
+function enesdogan_schema_image( int $id, string $size = 'enesdogan-wide' ): ?array {
+	if ( ! $id ) {
+		return null;
+	}
+
+	$src = wp_get_attachment_image_src( $id, $size );
+
+	if ( ! $src ) {
+		return null;
+	}
+
+	$node = array(
+		'@type'      => 'ImageObject',
+		'@id'        => enesdogan_schema_id( 'image', (string) $src[0] ),
+		'url'        => $src[0],
+		'contentUrl' => $src[0],
+		'width'      => (int) $src[1],
+		'height'     => (int) $src[2],
+	);
+
+	$alt = (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
+
+	if ( '' !== $alt ) {
+		$node['caption'] = $alt;
+	}
+
+	return $node;
+}
+
+/**
+ * The photographer.
+ *
+ * @return array<string,mixed>
+ */
+function enesdogan_schema_person(): array {
+	$field = static fn( string $name ): string =>
+		function_exists( 'get_field' ) ? trim( (string) get_field( $name, 'option' ) ) : '';
+
+	$name = $field( 'person_name' ) ?: 'Enes Dogan';
+
+	$node = array(
+		'@type'    => 'Person',
+		'@id'      => enesdogan_schema_id( 'person' ),
+		'name'     => $name,
+		'worksFor' => array( '@id' => enesdogan_schema_id( 'organization' ) ),
+	);
+
+	$job = $field( 'person_job_title' );
+
+	if ( '' !== $job ) {
+		$node['jobTitle'] = $job;
+	}
+
+	$bio = $field( 'person_bio' );
+
+	if ( '' !== $bio ) {
+		$node['description'] = $bio;
+	}
+
+	$about = $field( 'person_knows_about' );
+
+	if ( '' !== $about ) {
+		$topics = array_values( array_filter( array_map( 'trim', preg_split( '/\R/', $about ) ?: array() ) ) );
+
+		if ( ! empty( $topics ) ) {
+			$node['knowsAbout'] = $topics;
+		}
+	}
+
+	$portrait = function_exists( 'get_field' ) ? (int) get_field( 'person_image', 'option' ) : 0;
+	$image    = enesdogan_schema_image( $portrait, 'enesdogan-card' );
+
+	if ( $image ) {
+		$node['image'] = $image;
+	}
+
+	$same_as = enesdogan_schema_same_as();
+
+	if ( ! empty( $same_as ) ) {
+		$node['sameAs'] = $same_as;
+	}
+
+	$about_page = get_page_by_path( 'a-propos' );
+
+	if ( $about_page ) {
+		$node['url'] = (string) get_permalink( $about_page );
+	}
+
+	// Paris is where the work happens, not a postal address we can verify.
+	$node['address'] = array(
+		'@type'           => 'PostalAddress',
+		'addressLocality' => 'Paris',
+		'addressCountry'  => 'FR',
+	);
+
+	return $node;
+}
+
+/**
+ * The studio.
+ *
+ * ProfessionalService is a LocalBusiness subtype, so it already carries the
+ * local-search properties without inventing a second Organization node.
+ *
+ * No street address, no coordinates and no opening hours: there is no verified
+ * premises behind them, and a local signal we cannot back up is worse than a
+ * missing one — it contradicts the Business Profile the moment one exists.
+ *
+ * @return array<string,mixed>
+ */
+function enesdogan_schema_organization(): array {
+	$field = static fn( string $name ): string =>
+		function_exists( 'get_field' ) ? trim( (string) get_field( $name, 'option' ) ) : '';
+
+	$node = array(
+		'@type'       => 'ProfessionalService',
+		'@id'         => enesdogan_schema_id( 'organization' ),
+		'name'        => get_bloginfo( 'name' ),
+		'description' => enesdogan_meta_description(),
+		'url'         => home_url( '/' ),
+		'founder'     => array( '@id' => enesdogan_schema_id( 'person' ) ),
+		'employee'    => array( '@id' => enesdogan_schema_id( 'person' ) ),
+		'areaServed'  => array(
+			'@type' => 'City',
+			'name'  => 'Paris',
+		),
+		'address'     => array(
+			'@type'           => 'PostalAddress',
+			'addressLocality' => 'Paris',
+			'addressCountry'  => 'FR',
+		),
+	);
+
+	/*
+	 * Service-area business: the radius describes where we travel, which is the
+	 * honest analogue of a shopfront's location.
+	 */
+	$node['serviceArea'] = array(
+		'@type'     => 'GeoCircle',
+		'geoRadius' => '50000',
+		'address'   => array(
+			'@type'           => 'PostalAddress',
+			'addressLocality' => 'Paris',
+			'addressCountry'  => 'FR',
+		),
+	);
+
+	$email = $field( 'contact_email' );
+	$phone = $field( 'contact_phone' );
+
+	if ( '' !== $email ) {
+		$node['email'] = $email;
+	}
+
+	if ( '' !== $phone ) {
+		$node['telephone'] = $phone;
+	}
+
+	if ( '' !== $email || '' !== $phone ) {
+		$contact = array(
+			'@type'       => 'ContactPoint',
+			'contactType' => 'customer service',
+		);
+
+		if ( '' !== $email ) {
+			$contact['email'] = $email;
+		}
+
+		if ( '' !== $phone ) {
+			$contact['telephone'] = $phone;
+		}
+
+		if ( function_exists( 'pll_languages_list' ) ) {
+			$languages = pll_languages_list();
+
+			if ( ! empty( $languages ) ) {
+				$contact['availableLanguage'] = array_values( $languages );
+			}
+		}
+
+		$node['contactPoint'] = $contact;
+	}
+
+	$same_as = enesdogan_schema_same_as();
+
+	if ( ! empty( $same_as ) ) {
+		$node['sameAs'] = $same_as;
+	}
+
+	if ( function_exists( 'pll_languages_list' ) ) {
+		$languages = pll_languages_list();
+
+		if ( ! empty( $languages ) ) {
+			$node['knowsLanguage'] = array_values( $languages );
+		}
+	}
+
+	$logo = enesdogan_schema_image( 0 );
+	$icon = ENESDOGAN_DIR . '/assets/icons/icon-512.png';
+
+	if ( is_readable( $icon ) ) {
+		$node['logo'] = array(
+			'@type'  => 'ImageObject',
+			'@id'    => enesdogan_schema_id( 'logo' ),
+			'url'    => enesdogan_asset_uri( 'assets/icons/icon-512.png' ),
+			'width'  => 512,
+			'height' => 512,
+		);
+	}
+
+	$hero = enesdogan_first_hero_image_url();
+
+	if ( '' !== $hero ) {
+		$node['image'] = $hero;
+	}
+
+	$catalogue = enesdogan_service_catalogue();
+
+	if ( ! empty( $catalogue['offers'] ) ) {
+		$node['hasOfferCatalog'] = array(
+			'@type'           => 'OfferCatalog',
+			'name'            => __( 'Prestations photographiques', 'enesdogan' ),
+			'itemListElement' => $catalogue['offers'],
+		);
+	}
+
+	if ( '' !== $catalogue['price_range'] ) {
+		$node['priceRange'] = $catalogue['price_range'];
+	}
+
+	$currency = get_option( 'woocommerce_currency' );
+
+	if ( $currency ) {
+		$node['currenciesAccepted'] = $currency;
+	}
+
+	return $node;
+}
+
+/**
+ * The site itself.
+ *
+ * @return array<string,mixed>
+ */
+function enesdogan_schema_website(): array {
+	return array(
+		'@type'         => 'WebSite',
+		'@id'           => enesdogan_schema_id( 'website' ),
+		'url'           => home_url( '/' ),
+		'name'          => get_bloginfo( 'name' ),
+		'description'   => get_bloginfo( 'description' ),
+		'publisher'     => array( '@id' => enesdogan_schema_id( 'organization' ) ),
+		'inLanguage'    => get_bloginfo( 'language' ),
+	);
+}
+
+/**
+ * The current page.
+ *
+ * @return array<string,mixed>
+ */
+function enesdogan_schema_webpage(): array {
+	$url = enesdogan_schema_current_url();
+
+	$node = array(
+		'@type'      => 'WebPage',
+		'@id'        => enesdogan_schema_id( 'webpage', $url ),
+		'url'        => $url,
+		'name'       => wp_get_document_title(),
+		'isPartOf'   => array( '@id' => enesdogan_schema_id( 'website' ) ),
+		'about'      => array( '@id' => enesdogan_schema_id( 'organization' ) ),
+		'inLanguage' => get_bloginfo( 'language' ),
+	);
+
+	$description = enesdogan_meta_description();
+
+	if ( '' !== $description ) {
+		$node['description'] = $description;
+	}
+
+	if ( is_singular() ) {
+		$node['datePublished'] = get_the_date( DATE_W3C );
+		$node['dateModified']  = get_the_modified_date( DATE_W3C );
+	}
+
+	$image = enesdogan_schema_image( enesdogan_share_image_id() );
+
+	if ( $image ) {
+		$node['primaryImageOfPage'] = array( '@id' => $image['@id'] );
+	}
+
+	if ( ! is_front_page() ) {
+		$node['breadcrumb'] = array( '@id' => enesdogan_schema_id( 'breadcrumb', $url ) );
+	}
+
+	return $node;
+}
+
+/**
+ * Canonical URL of the view being rendered.
+ */
+function enesdogan_schema_current_url(): string {
+	if ( is_singular() ) {
+		return (string) get_permalink();
+	}
+
+	if ( is_home() ) {
+		$posts_page = (int) get_option( 'page_for_posts' );
+
+		return $posts_page ? (string) get_permalink( $posts_page ) : home_url( '/' );
+	}
+
+	return home_url( '/' );
+}
+
+/**
+ * Testimonials as Review nodes.
+ *
+ * No AggregateRating: Google does not surface self-serving ratings for a
+ * LocalBusiness, so a star average here would be decoration at best and a
+ * structured-data flag at worst. The reviews still earn their place by
+ * describing the business in someone else's words.
+ *
+ * @return array<int,array<string,mixed>>
+ */
+function enesdogan_schema_reviews(): array {
+	$posts = get_posts(
+		array(
+			'post_type'      => 'enesdogan_kudos',
+			'posts_per_page' => 6,
+			'post_status'    => 'publish',
+		)
+	);
+
+	$reviews = array();
+
+	foreach ( $posts as $index => $post ) {
+		$body = trim( wp_strip_all_tags( (string) $post->post_content ) );
+
+		if ( '' === $body ) {
+			continue;
+		}
+
+		$author = function_exists( 'get_field' )
+			? trim( (string) get_field( 'kudos_author', $post->ID ) )
+			: '';
+
+		$reviews[] = array(
+			'@type'        => 'Review',
+			'@id'          => enesdogan_schema_id( 'review-' . ( $index + 1 ) ),
+			'reviewBody'   => $body,
+			'author'       => array(
+				'@type' => 'Person',
+				'name'  => '' !== $author ? $author : get_the_title( $post ),
+			),
+			'itemReviewed' => array( '@id' => enesdogan_schema_id( 'organization' ) ),
+		);
+	}
+
+	return $reviews;
+}
+
+/**
+ * Assemble and print the graph.
+ */
+function enesdogan_schema_graph(): void {
+	if ( is_404() || is_search() ) {
+		return;
+	}
+
+	$url   = enesdogan_schema_current_url();
+	$graph = array(
+		enesdogan_schema_website(),
+		enesdogan_schema_organization(),
+		enesdogan_schema_person(),
+		enesdogan_schema_webpage(),
+	);
+
+	// The page's own image, declared once so WebPage can reference it.
+	$image = enesdogan_schema_image( enesdogan_share_image_id() );
+
+	if ( $image ) {
+		$graph[] = $image;
+	}
+
+	if ( ! is_front_page() ) {
+		$crumbs = enesdogan_breadcrumbs();
+
+		if ( count( $crumbs ) > 1 ) {
+			$items = array();
+
+			foreach ( array_values( $crumbs ) as $position => $crumb ) {
+				$item = array(
+					'@type'    => 'ListItem',
+					'position' => $position + 1,
+					'name'     => $crumb['label'],
+				);
+
+				if ( ! empty( $crumb['url'] ) ) {
+					$item['item'] = $crumb['url'];
+				}
+
+				$items[] = $item;
+			}
+
+			$graph[] = array(
+				'@type'           => 'BreadcrumbList',
+				'@id'             => enesdogan_schema_id( 'breadcrumb', $url ),
+				'itemListElement' => $items,
+			);
+		}
+	}
+
+	if ( is_front_page() ) {
+		foreach ( enesdogan_schema_reviews() as $review ) {
+			$graph[] = $review;
+		}
+	}
+
+	/**
+	 * Page-type nodes contributed elsewhere — Service, FAQPage, Article.
+	 *
+	 * @param array<int,array<string,mixed>> $nodes Extra graph nodes.
+	 * @param string                         $url   Canonical URL of the view.
+	 */
+	$extra = apply_filters( 'enesdogan_schema_nodes', array(), $url );
+
+	foreach ( $extra as $node ) {
+		if ( is_array( $node ) && ! empty( $node ) ) {
+			$graph[] = $node;
+		}
+	}
+
+	printf(
+		'<script type="application/ld+json">%s</script>' . "\n",
+		wp_json_encode(
+			array(
+				'@context' => 'https://schema.org',
+				'@graph'   => $graph,
+			),
+			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+		)
+	);
+}
+add_action( 'wp_head', 'enesdogan_schema_graph', 20 );

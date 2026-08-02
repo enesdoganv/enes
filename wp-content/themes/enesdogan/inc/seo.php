@@ -373,120 +373,6 @@ function enesdogan_service_catalogue(): array {
 	);
 }
 
-/**
- * Business-level structured data for the homepage.
- */
-function enesdogan_json_ld(): void {
-	if ( ! is_front_page() ) {
-		return;
-	}
-
-	$email = function_exists( 'get_field' ) ? (string) get_field( 'contact_email', 'option' ) : '';
-	$phone = function_exists( 'get_field' ) ? (string) get_field( 'contact_phone', 'option' ) : '';
-
-	/*
-	 * ProfessionalService is a LocalBusiness subtype, so it already carries the
-	 * local-search properties. Everything below is derived from real data —
-	 * no invented street address, coordinates or opening hours, which would be
-	 * a trust signal we cannot back up.
-	 */
-	$data = array(
-		'@context'    => 'https://schema.org',
-		'@type'       => 'ProfessionalService',
-		'@id'         => home_url( '/#business' ),
-		'name'        => get_bloginfo( 'name' ),
-		'description' => enesdogan_meta_description(),
-		'url'         => home_url( '/' ),
-		'areaServed'  => array(
-			'@type'   => 'City',
-			'name'    => 'Paris',
-			'address' => array(
-				'@type'          => 'PostalAddress',
-				'addressCountry' => 'FR',
-			),
-		),
-		'address'     => array(
-			'@type'           => 'PostalAddress',
-			'addressLocality' => 'Paris',
-			'addressCountry'  => 'FR',
-		),
-	);
-
-	if ( '' !== $email ) {
-		$data['email'] = $email;
-	}
-
-	if ( '' !== $phone ) {
-		$data['telephone'] = $phone;
-	}
-
-	// Social profiles: the standard way to tie the site to its other accounts.
-	$socials = function_exists( 'get_field' ) ? get_field( 'social_links', 'option' ) : array();
-	$same_as = array();
-
-	if ( is_array( $socials ) ) {
-		foreach ( $socials as $social ) {
-			$url = (string) ( $social['social_url'] ?? '' );
-
-			if ( '' === $url ) {
-				continue;
-			}
-
-			/*
-			 * Skip bare domains like https://instagram.com/ — the seeded
-			 * placeholders. sameAs is meant to point at *this* business's
-			 * profiles, and a link to a network's front page tells Google
-			 * something untrue about who we are.
-			 */
-			$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
-
-			if ( '' === $path ) {
-				continue;
-			}
-
-			$same_as[] = $url;
-		}
-	}
-
-	if ( ! empty( $same_as ) ) {
-		$data['sameAs'] = $same_as;
-	}
-
-	// Languages actually configured on the site, not aspirational ones.
-	if ( function_exists( 'pll_languages_list' ) ) {
-		$languages = pll_languages_list();
-
-		if ( ! empty( $languages ) ) {
-			$data['knowsLanguage'] = array_values( $languages );
-		}
-	}
-
-	$hero = enesdogan_first_hero_image_url();
-
-	if ( '' !== $hero ) {
-		$data['image'] = $hero;
-	}
-
-	$catalogue = enesdogan_service_catalogue();
-
-	if ( ! empty( $catalogue['offers'] ) ) {
-		$data['hasOfferCatalog'] = array(
-			'@type'           => 'OfferCatalog',
-			'name'            => __( 'Prestations photographiques', 'enesdogan' ),
-			'itemListElement' => $catalogue['offers'],
-		);
-	}
-
-	if ( '' !== $catalogue['price_range'] ) {
-		$data['priceRange'] = $catalogue['price_range'];
-	}
-
-	printf(
-		'<script type="application/ld+json">%s</script>' . "\n",
-		wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE )
-	);
-}
-add_action( 'wp_head', 'enesdogan_json_ld', 20 );
 
 /**
  * Keep the non-public testimonial type out of sitemaps entirely.
@@ -565,43 +451,13 @@ function enesdogan_breadcrumbs(): array {
 	return $trail;
 }
 
-/**
- * BreadcrumbList schema.
- */
-function enesdogan_breadcrumb_schema(): void {
-	$trail = enesdogan_breadcrumbs();
-
-	if ( count( $trail ) < 2 ) {
-		return;
-	}
-
-	$items = array();
-
-	foreach ( $trail as $i => $crumb ) {
-		$items[] = array(
-			'@type'    => 'ListItem',
-			'position' => $i + 1,
-			'name'     => $crumb['name'],
-			'item'     => $crumb['url'],
-		);
-	}
-
-	enesdogan_json_ld_block(
-		array(
-			'@context'        => 'https://schema.org',
-			'@type'           => 'BreadcrumbList',
-			'itemListElement' => $items,
-		)
-	);
-}
-add_action( 'wp_head', 'enesdogan_breadcrumb_schema', 21 );
 
 /**
  * Service schema on the six service hubs and four business sectors.
  */
-function enesdogan_service_schema(): void {
+function enesdogan_service_schema( array $nodes, string $url ): array {
 	if ( ! is_page_template( array( 'templates/page-service.php', 'templates/page-sector.php' ) ) ) {
-		return;
+		return $nodes;
 	}
 
 	$id   = (int) get_the_ID();
@@ -609,18 +465,16 @@ function enesdogan_service_schema(): void {
 	$desc = wp_strip_all_tags( (string) get_field( 'page_intro', $id ) );
 
 	$data = array(
-		'@context'      => 'https://schema.org',
-		'@type'         => 'Service',
-		'name'          => get_the_title(),
-		'serviceType'   => get_the_title(),
-		'description'   => trim( wp_html_excerpt( $desc, 300, '…' ) ),
-		'url'           => (string) get_permalink(),
-		'areaServed'    => array( '@type' => 'City', 'name' => 'Paris' ),
-		'provider'      => array(
-			'@type' => 'ProfessionalService',
-			'name'  => get_bloginfo( 'name' ),
-			'url'   => home_url( '/' ),
-		),
+		'@type'            => 'Service',
+		'@id'              => enesdogan_schema_id( 'service', $url ),
+		'name'             => get_the_title(),
+		'serviceType'      => get_the_title(),
+		'description'      => trim( wp_html_excerpt( $desc, 300, '…' ) ),
+		'url'              => (string) get_permalink(),
+		'areaServed'       => array( '@type' => 'City', 'name' => 'Paris' ),
+		// A reference, not a copy: the studio is declared once, in the graph.
+		'provider'         => array( '@id' => enesdogan_schema_id( 'organization' ) ),
+		'mainEntityOfPage' => array( '@id' => enesdogan_schema_id( 'webpage', $url ) ),
 	);
 
 	// Only advertise a price where one genuinely exists.
@@ -638,22 +492,24 @@ function enesdogan_service_schema(): void {
 		}
 	}
 
-	enesdogan_json_ld_block( $data );
+	$nodes[] = $data;
+
+	return $nodes;
 }
-add_action( 'wp_head', 'enesdogan_service_schema', 22 );
+add_filter( 'enesdogan_schema_nodes', 'enesdogan_service_schema', 10, 2 );
 
 /**
  * FAQPage schema wherever a page carries real questions.
  */
-function enesdogan_faq_schema(): void {
+function enesdogan_faq_schema( array $nodes, string $url ): array {
 	if ( ! is_singular() || ! function_exists( 'get_field' ) ) {
-		return;
+		return $nodes;
 	}
 
 	$rows = get_field( 'page_faq', get_the_ID() );
 
 	if ( ! is_array( $rows ) || empty( $rows ) ) {
-		return;
+		return $nodes;
 	}
 
 	$questions = array();
@@ -674,50 +530,54 @@ function enesdogan_faq_schema(): void {
 	}
 
 	if ( empty( $questions ) ) {
-		return;
+		return $nodes;
 	}
 
-	enesdogan_json_ld_block(
-		array(
-			'@context'   => 'https://schema.org',
-			'@type'      => 'FAQPage',
-			'mainEntity' => $questions,
-		)
+	$nodes[] = array(
+		'@type'      => 'FAQPage',
+		'@id'        => enesdogan_schema_id( 'faq', $url ),
+		'mainEntity' => $questions,
 	);
+
+	return $nodes;
 }
-add_action( 'wp_head', 'enesdogan_faq_schema', 23 );
+add_filter( 'enesdogan_schema_nodes', 'enesdogan_faq_schema', 10, 2 );
 
 /**
  * Article schema on journal posts.
  */
-function enesdogan_article_schema(): void {
+function enesdogan_article_schema( array $nodes, string $url ): array {
 	if ( ! is_singular( 'post' ) ) {
-		return;
+		return $nodes;
 	}
 
 	$image_id = enesdogan_share_image_id();
 	$src      = $image_id ? wp_get_attachment_image_src( $image_id, 'enesdogan-wide' ) : null;
 
 	$data = array(
-		'@context'         => 'https://schema.org',
 		'@type'            => 'Article',
+		'@id'              => enesdogan_schema_id( 'article', $url ),
 		'headline'         => wp_html_excerpt( get_the_title(), 110, '' ),
 		'description'      => enesdogan_meta_description(),
 		'datePublished'    => get_the_date( 'c' ),
 		'dateModified'     => get_the_modified_date( 'c' ),
 		'inLanguage'       => get_locale(),
-		'mainEntityOfPage' => array( '@type' => 'WebPage', '@id' => (string) get_permalink() ),
-		'author'           => array( '@type' => 'Person', 'name' => 'Enes Dogan' ),
-		'publisher'        => array( '@type' => 'Organization', 'name' => get_bloginfo( 'name' ) ),
+		'mainEntityOfPage' => array( '@id' => enesdogan_schema_id( 'webpage', $url ) ),
+		'isPartOf'         => array( '@id' => enesdogan_schema_id( 'webpage', $url ) ),
+		// References, not inline copies — the person and studio live in the graph.
+		'author'           => array( '@id' => enesdogan_schema_id( 'person' ) ),
+		'publisher'        => array( '@id' => enesdogan_schema_id( 'organization' ) ),
 	);
 
 	if ( $src ) {
 		$data['image'] = $src[0];
 	}
 
-	enesdogan_json_ld_block( $data );
+	$nodes[] = $data;
+
+	return $nodes;
 }
-add_action( 'wp_head', 'enesdogan_article_schema', 24 );
+add_filter( 'enesdogan_schema_nodes', 'enesdogan_article_schema', 10, 2 );
 
 /**
  * Include images in the sitemap so the photography itself is indexable.
