@@ -529,7 +529,7 @@ WP_CLI::log( '— Réglages du thème' );
 update_field( 'wordmark_name', 'Enes Dogan', 'option' );
 update_field( 'wordmark_suffix', 'Photography', 'option' );
 update_field( 'contact_email', 'bonjour@enesdoganphotography.com', 'option' );
-update_field( 'contact_phone', '+33 6 00 00 00 00', 'option' );
+update_field( 'contact_phone', '+33 6 22 73 10 71', 'option' );
 update_field( 'contact_city', 'Paris, France', 'option' );
 
 update_field(
