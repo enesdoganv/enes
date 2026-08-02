@@ -32,9 +32,39 @@ export default function initSlideshow(root) {
 	let index = 0;
 	let timer = null;
 
+	/**
+	 * Put a deferred slide's source back where the browser expects it.
+	 *
+	 * Slides past the second ship with their source in data-src/data-srcset so
+	 * the browser does not fetch all eight on first paint. Hydration is
+	 * idempotent — the attributes are removed once used.
+	 */
+	function hydrate(slideIndex) {
+		const slide = slides[(slideIndex + slides.length) % slides.length];
+		const img = slide && slide.querySelector('img[data-src]');
+
+		if (!img) {
+			return;
+		}
+
+		const srcset = img.getAttribute('data-srcset');
+
+		if (srcset) {
+			img.setAttribute('srcset', srcset);
+			img.removeAttribute('data-srcset');
+		}
+
+		img.setAttribute('src', img.getAttribute('data-src'));
+		img.removeAttribute('data-src');
+	}
+
 	function render(nextIndex, { announce = false } = {}) {
 		const previous = index;
 		index = (nextIndex + slides.length) % slides.length;
+
+		// The one being shown, and the one after it, so advancing never waits.
+		hydrate(index);
+		hydrate(index + 1);
 
 		slides.forEach((slide, i) => {
 			const isActive = i === index;

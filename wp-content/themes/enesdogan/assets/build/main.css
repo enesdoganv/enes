@@ -1907,6 +1907,15 @@ ol {
     line-height: var(--lh-section-title);
   }
 }
+@media (max-width: 47.9375em) {
+  .story-card__media {
+    aspect-ratio: 4 / 3;
+  }
+  .story-card__title {
+    margin-top: 1.25rem;
+    font-size: 1.375rem;
+  }
+}
 
 /* wp-content/themes/enesdogan/assets/css/10-service.css */
 .page-intro {
@@ -2715,8 +2724,6 @@ textarea {
     padding-block: 3.5rem;
   }
   .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
     padding-block: 3.5rem 2rem;
   }
   .footer-grid__name {
@@ -2730,6 +2737,20 @@ textarea {
     justify-content: center;
     flex-wrap: wrap;
     gap: 0.5rem 1.25rem;
+  }
+}
+@media (max-width: 47.9375em) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+  .footer-grid__brand {
+    grid-column: 1 / -1;
+  }
+  .footer-grid__list a,
+  .footer-grid__plain {
+    min-height: 2.5rem;
+    font-size: 0.875rem;
   }
 }
 

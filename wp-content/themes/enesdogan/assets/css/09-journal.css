@@ -489,3 +489,23 @@
 		line-height: var(--lh-section-title);
 	}
 }
+
+/*
+ * Phone density.
+ *
+ * The homepage ran to 10,318px on a 375px screen — roughly thirteen screens
+ * before the footer. Most of that was desktop proportions surviving into a
+ * narrow column: a 30px headline and a 435px portrait per story card, three
+ * times over. The card keeps its portrait crop, since the photograph is the
+ * point, but stops claiming most of the viewport on its own.
+ */
+@media (max-width: 47.9375em) {
+	.story-card__media {
+		aspect-ratio: 4 / 3;
+	}
+
+	.story-card__title {
+		margin-top: 1.25rem;
+		font-size: 1.375rem;
+	}
+}

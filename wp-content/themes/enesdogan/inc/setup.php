@@ -70,6 +70,36 @@ function enesdogan_setup(): void {
 add_action( 'after_setup_theme', 'enesdogan_setup' );
 
 /**
+ * Generate sub-sizes as WebP.
+ *
+ * A photography site is almost entirely image bytes, and WebP carries the same
+ * perceived quality as JPEG at roughly a third less weight. WordPress does this
+ * natively, so no `<picture>` markup and no per-image bookkeeping is needed —
+ * `srcset` simply points at .webp files.
+ *
+ * The uploaded original is left untouched as JPEG: it is the archive copy, and
+ * it is what anyone downloading from the media library should get.
+ *
+ * WebP rather than AVIF, despite AVIF compressing better. AVIF encoding is far
+ * slower — enough to time out a shared host on bulk regeneration — and its
+ * browser support still trails WebP's. Revisit once the host is known.
+ *
+ * @param array<string,string> $formats Source mime => output mime.
+ * @return array<string,string>
+ */
+function enesdogan_webp_subsizes( array $formats ): array {
+	// Only when the installed GD/Imagick build can actually write WebP.
+	if ( ! function_exists( 'wp_image_editor_supports' ) || ! wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ) {
+		return $formats;
+	}
+
+	$formats['image/jpeg'] = 'image/webp';
+
+	return $formats;
+}
+add_filter( 'image_editor_output_format', 'enesdogan_webp_subsizes' );
+
+/**
  * Content width used by embeds inside the 1160px container.
  */
 function enesdogan_content_width(): void {

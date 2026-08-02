@@ -116,7 +116,26 @@ function enesdogan_image( int $attachment_id, string $size = 'large', array $arg
 		$attr['loading']       = 'eager';
 	}
 
-	return wp_get_attachment_image( $attachment_id, $size, false, $attr );
+	$html = wp_get_attachment_image( $attachment_id, $size, false, $attr );
+
+	/*
+	 * Deferred slides.
+	 *
+	 * `loading="lazy"` does nothing for a stacked slideshow: every slide sits in
+	 * the viewport, so the browser fetches all of them on first paint. Eight hero
+	 * frames came to 555 KB before a visitor had seen the second one. Moving the
+	 * source out of `src`/`srcset` is the only way to actually hold them back;
+	 * slideshow.js puts it there when the slide is about to be shown.
+	 */
+	if ( ! empty( $args['defer'] ) && '' !== $html ) {
+		$html = str_replace(
+			array( ' src="', ' srcset="' ),
+			array( ' data-src="', ' data-srcset="' ),
+			$html
+		);
+	}
+
+	return $html;
 }
 
 /**

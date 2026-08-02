@@ -59,7 +59,13 @@ $enesdogan_total = count( $enesdogan_slides );
 			>
 				<div class="hero__media">
 					<?php
-					// The first slide is the LCP element: eager and high priority.
+					/*
+					 * Slide one is the LCP element: eager and high priority.
+					 * Slide two loads normally so the first advance is instant.
+					 * Everything after that is held back until it is needed —
+					 * see the note in enesdogan_image() on why `lazy` cannot do
+					 * this job for a stacked slideshow.
+					 */
 					echo enesdogan_image(
 						$enesdogan_image_id,
 						'enesdogan-hero',
@@ -68,6 +74,7 @@ $enesdogan_total = count( $enesdogan_slides );
 							'loading'       => 0 === $enesdogan_i ? 'eager' : 'lazy',
 							'fetchpriority' => 0 === $enesdogan_i ? 'high' : '',
 							'fallback_alt'  => $enesdogan_title,
+							'defer'         => $enesdogan_i > 1,
 						)
 					); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() escapes.
 					?>
