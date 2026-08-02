@@ -416,6 +416,23 @@ function enesdogan_schema_reviews(): array {
 			'post_type'      => 'enesdogan_kudos',
 			'posts_per_page' => 6,
 			'post_status'    => 'publish',
+			/*
+			 * Sample testimonials are excluded, not merely deprioritised.
+			 * The seeded ones are invented copy standing in for a design block;
+			 * emitting them as Review turns placeholder prose into a
+			 * machine-readable claim that real people said these things. In
+			 * France that is a pratique commerciale trompeuse under the Code de
+			 * la consommation, and it breaches Google's review policy besides.
+			 * The block still renders on the page as a layout placeholder —
+			 * only the structured-data claim is withheld until the words are
+			 * genuinely someone's.
+			 */
+			'meta_query'     => array(
+				array(
+					'key'     => '_enesdogan_sample',
+					'compare' => 'NOT EXISTS',
+				),
+			),
 		)
 	);
 

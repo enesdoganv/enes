@@ -127,6 +127,30 @@ function enesdogan_clear_placeholder_flag( array $data, $post_id = 0 ): array {
 add_filter( 'wp_insert_attachment_data', 'enesdogan_clear_placeholder_flag', 10, 2 );
 
 /**
+ * Count the sample testimonials still on the site.
+ *
+ * The seeded ones are invented copy filling a design block. They stay visible
+ * as a layout placeholder but are held out of Review structured data, because
+ * publishing invented customer quotes as machine-readable reviews is a
+ * pratique commerciale trompeuse under the French Code de la consommation —
+ * and breaches Google's review policy. This keeps the count in front of an
+ * editor until real words replace them.
+ */
+function enesdogan_sample_testimonial_count(): int {
+	$ids = get_posts(
+		array(
+			'post_type'      => 'enesdogan_kudos',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'meta_key'       => '_enesdogan_sample',
+			'meta_value'     => '1',
+		)
+	);
+
+	return count( $ids );
+}
+
+/**
  * Dashboard summary: what still needs doing before launch.
  */
 function enesdogan_dashboard_widget(): void {
@@ -158,6 +182,15 @@ function enesdogan_dashboard_widget(): void {
 					'done'  => false,
 					'label' => __( 'Remplacer les marques d’exemple par de vrais clients', 'enesdogan' ),
 					'url'   => admin_url( 'edit.php?category_name=marques-en-lumiere' ),
+				),
+				array(
+					'done'  => 0 === enesdogan_sample_testimonial_count(),
+					'label' => sprintf(
+						/* translators: %d: number of sample testimonials still published. */
+						__( '%d témoignages d’exemple — les remplacer par de vrais avis', 'enesdogan' ),
+						enesdogan_sample_testimonial_count()
+					),
+					'url'   => admin_url( 'edit.php?post_type=enesdogan_kudos' ),
 				),
 			);
 
