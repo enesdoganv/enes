@@ -38,25 +38,36 @@ function enesdogan_setup(): void {
 	);
 
 	/*
-	 * Hero slides are served at 2560 for retina desktop; the srcset steps below
-	 * mirror the reference's 300/500/1000/1500/2500 ladder.
+	 * Hero slides are served at 2560 for retina desktop.
+	 *
+	 * WordPress only puts sizes of the *same aspect ratio* into a srcset, and it
+	 * emits no srcset at all when only one candidate qualifies. With the hero
+	 * ratio (5:3) registered once, every device — a 375px phone included — was
+	 * downloading the full 2400px file. These steps share the hero's ratio so a
+	 * real ladder exists.
 	 */
 	add_image_size( 'enesdogan-hero', 2560, 1440, true );
+	add_image_size( 'enesdogan-hero-sm', 640, 384, true );
+	add_image_size( 'enesdogan-hero-md', 960, 576, true );
+	add_image_size( 'enesdogan-hero-lg', 1280, 768, true );
+	add_image_size( 'enesdogan-hero-xl', 1920, 1152, true );
+	/*
+	 * Card (3:4 portrait) and wide (16:9) need their own ladders for the same
+	 * reason as the hero: a lone size at a given ratio produces no srcset at
+	 * all, so a phone was downloading the full-width file for every card and
+	 * every editorial image, not just the hero.
+	 */
 	add_image_size( 'enesdogan-card', 900, 1200, true );
+	add_image_size( 'enesdogan-card-sm', 450, 600, true );
+	add_image_size( 'enesdogan-card-md', 600, 800, true );
+	add_image_size( 'enesdogan-card-lg', 1200, 1600, true );
+
 	add_image_size( 'enesdogan-wide', 1600, 900, true );
+	add_image_size( 'enesdogan-wide-sm', 640, 360, true );
+	add_image_size( 'enesdogan-wide-md', 960, 540, true );
+	add_image_size( 'enesdogan-wide-lg', 1280, 720, true );
 }
 add_action( 'after_setup_theme', 'enesdogan_setup' );
-
-/**
- * Widen the srcset ladder so large hero images downscale cleanly on mobile.
- *
- * @param array<int,string> $sizes Registered image sizes.
- * @return array<int,string>
- */
-function enesdogan_srcset_sizes( array $sizes ): array {
-	return $sizes;
-}
-add_filter( 'intermediate_image_sizes', 'enesdogan_srcset_sizes' );
 
 /**
  * Content width used by embeds inside the 1160px container.

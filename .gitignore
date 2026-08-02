@@ -11,3 +11,6 @@ tools/media/
 
 # Bundled ACF Pro is a licensed plugin; keep the vendor zip out of the repo.
 plugins/advanced-custom-fields-pro/
+
+# Database snapshots taken before migrations. Data, not code.
+backups/

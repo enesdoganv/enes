@@ -101,6 +101,67 @@ function enesdogan_preload_fonts(): void {
 add_action( 'wp_head', 'enesdogan_preload_fonts', 1 );
 
 /**
+ * Site icons.
+ *
+ * Shipped with the theme rather than set through the customiser's Site Icon so
+ * the mark is versioned with the code and cannot be lost with the database.
+ * Skipped entirely when an editor has set a Site Icon, so their choice wins.
+ */
+function enesdogan_site_icons(): void {
+	if ( has_site_icon() ) {
+		return;
+	}
+
+	$icons = array(
+		array( 'rel' => 'icon', 'file' => 'assets/icons/icon-32.png', 'sizes' => '32x32', 'type' => 'image/png' ),
+		array( 'rel' => 'icon', 'file' => 'assets/icons/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png' ),
+		array( 'rel' => 'apple-touch-icon', 'file' => 'assets/icons/apple-touch-icon.png', 'sizes' => '180x180', 'type' => '' ),
+	);
+
+	foreach ( $icons as $icon ) {
+		if ( ! is_readable( ENESDOGAN_DIR . '/' . $icon['file'] ) ) {
+			continue;
+		}
+
+		printf(
+			'<link rel="%1$s" href="%2$s"%3$s%4$s>' . "\n",
+			esc_attr( $icon['rel'] ),
+			esc_url( enesdogan_asset_uri( $icon['file'] ) ),
+			$icon['sizes'] ? ' sizes="' . esc_attr( $icon['sizes'] ) . '"' : '',
+			$icon['type'] ? ' type="' . esc_attr( $icon['type'] ) . '"' : ''
+		);
+	}
+
+	// The ink mark reads better than a browser-chosen tint on mobile Chrome.
+	printf( '<meta name="theme-color" content="%s">' . "\n", '#1c1c1a' );
+}
+add_action( 'wp_head', 'enesdogan_site_icons', 2 );
+
+/**
+ * Serve /favicon.ico from the theme.
+ *
+ * Without this WordPress 302-redirects the request, costing a round trip on
+ * every cold visit.
+ */
+function enesdogan_favicon_ico(): void {
+	if ( has_site_icon() ) {
+		return;
+	}
+
+	$path = ENESDOGAN_DIR . '/assets/icons/favicon.ico';
+
+	if ( ! is_readable( $path ) ) {
+		return;
+	}
+
+	header( 'Content-Type: image/x-icon' );
+	header( 'Cache-Control: public, max-age=31536000, immutable' );
+	readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- streaming a static file.
+	exit;
+}
+add_action( 'do_faviconico', 'enesdogan_favicon_ico' );
+
+/**
  * Drop WooCommerce's block/cart styles on pages that have no commerce on them.
  *
  * WooCommerce enqueues its stylesheet site-wide by default, which fights our
