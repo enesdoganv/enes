@@ -1,0 +1,1458 @@
+# Enes Dogan Photography — Español.
+# Source language is French.
+msgid ""
+msgstr ""
+"Project-Id-Version: Enes Dogan Photography\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_ES\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: 404.php:17
+msgid "Page introuvable"
+msgstr "Página no encontrada"
+
+#: 404.php:18
+msgid "Cette page n’existe pas ou a été déplacée."
+msgstr "Esta página no existe o se ha movido."
+
+#: 404.php:21
+msgid "Retour à l’accueil"
+msgstr "Volver al inicio"
+
+#: archive.php:34
+#: home.php:99
+#: index.php:34
+msgid "Précédent"
+msgstr "Anterior"
+
+#: archive.php:35
+#: home.php:100
+#: index.php:35
+msgid "Suivant"
+msgstr "Siguiente"
+
+#: archive.php:41
+#: index.php:41
+msgid "Aucun contenu pour le moment."
+msgstr "Todavía no hay contenido."
+
+#: footer.php:35
+msgid "Réservons votre séance à Paris"
+msgstr "Organicemos tu sesión en París"
+
+#: footer.php:39
+msgid "Dites-moi ce que vous avez en tête — je réponds sous 24 heures, avec les disponibilités et un devis clair."
+msgstr "Cuéntame lo que tienes en mente: respondo en 24 horas con la disponibilidad y un presupuesto claro."
+
+#: footer.php:43
+#: inc/template-tags.php:166
+msgid "Réserver une séance"
+msgstr "Reservar una sesión"
+
+#. translators: 1: year, 2: site name.
+#: footer.php:56
+msgid "Tout le contenu © %1$s %2$s"
+msgstr "Todo el contenido © %1$s %2$s"
+
+#: footer.php:115
+#: template-parts/sections/service-preview.php:60
+msgid "Prestations"
+msgstr "Sesiones"
+
+#: footer.php:130
+msgid "Explorer"
+msgstr "Explorar"
+
+#: footer.php:145
+#: inc/admin-tools.php:241
+msgid "Contact"
+msgstr "Contacto"
+
+#: footer.php:202
+msgid "Revenir en haut"
+msgstr "Volver arriba"
+
+#: header.php:57
+msgid "Aller au contenu"
+msgstr "Ir al contenido"
+
+#: header.php:77
+#: inc/assets.php:66
+msgid "Ouvrir le menu"
+msgstr "Abrir el menú"
+
+#: header.php:83
+msgid "Navigation principale"
+msgstr "Navegación principal"
+
+#: header.php:97
+msgid "Configurer le menu principal"
+msgstr "Configurar el menú principal"
+
+#: header.php:105
+msgid "Langue"
+msgstr "Idioma"
+
+#: home.php:29
+#: inc/content-model.php:37
+#: inc/content-model.php:39
+msgid "Journal"
+msgstr "Diario"
+
+#: home.php:108
+msgid "Aucun article pour le moment."
+msgstr "Todavía no hay artículos."
+
+#: inc/acf/fields.php:43
+msgid "Renseignez un texte alternatif descriptif dans la médiathèque — il est obligatoire pour l’accessibilité et le référencement."
+msgstr "Añade un texto alternativo descriptivo en la biblioteca de medios: es obligatorio para la accesibilidad y el posicionamiento."
+
+#: inc/acf/fields.php:119
+msgid "Diaporama"
+msgstr "Presentación"
+
+#: inc/acf/fields.php:124
+msgid "Ajouter une image"
+msgstr "Añadir una imagen"
+
+#: inc/acf/fields.php:125
+msgid "Chaque image occupe toute la hauteur de l’écran et défile en fondu."
+msgstr "Cada imagen ocupa toda la pantalla y pasa a la siguiente con un fundido."
+
+#: inc/acf/fields.php:127
+msgid "Image"
+msgstr "Imagen"
+
+#: inc/acf/fields.php:130
+msgid "Titre"
+msgstr "Título"
+
+#: inc/acf/fields.php:131
+msgid "Deux ou trois mots — chaque mot apparaît en cascade."
+msgstr "Dos o tres palabras: cada una aparece en cascada."
+
+#: inc/acf/fields.php:133
+msgid "Sous-titre"
+msgstr "Subtítulo"
+
+#: inc/acf/fields.php:134
+#: inc/acf/fields.php:496
+#: inc/acf/fields.php:609
+#: inc/acf/fields.php:950
+msgid "Libellé du bouton"
+msgstr "Texto del botón"
+
+#: inc/acf/fields.php:138
+msgid "Lien du bouton"
+msgstr "Enlace del botón"
+
+#: inc/acf/fields.php:155
+#: inc/acf/fields.php:450
+#: inc/acf/fields.php:585
+msgid "Sur-titre"
+msgstr "Antetítulo"
+
+#: inc/acf/fields.php:156
+msgid "Sous-titre de la carte"
+msgstr "Subtítulo de la tarjeta"
+
+#: inc/acf/fields.php:157
+msgid "Une ligne courte affichée sous le titre sur la page d’index."
+msgstr "Una línea corta bajo el título en la página de índice."
+
+#: inc/acf/fields.php:159
+#: inc/acf/fields.php:452
+#: inc/acf/fields.php:606
+msgid "Introduction"
+msgstr "Introducción"
+
+#: inc/acf/fields.php:164
+#: templates/page-service.php:63
+msgid "Ce qui est inclus"
+msgstr "Qué incluye"
+
+#: inc/acf/fields.php:167
+msgid "Ajouter une ligne"
+msgstr "Añadir una fila"
+
+#: inc/acf/fields.php:169
+msgid "Intitulé"
+msgstr "Título"
+
+#: inc/acf/fields.php:170
+#: inc/acf/fields.php:269
+msgid "Détail"
+msgstr "Detalle"
+
+#: inc/acf/fields.php:177
+msgid "Galerie"
+msgstr "Galería"
+
+#: inc/acf/fields.php:181
+msgid "Les images doivent correspondre réellement au sujet de cette page."
+msgstr "Las imágenes deben corresponder realmente al tema de esta página."
+
+#: inc/acf/fields.php:192
+msgid "Tarif fixe ?"
+msgstr "¿Precio fijo?"
+
+#: inc/acf/fields.php:196
+msgid "À partir de"
+msgstr "Desde"
+
+#: inc/acf/fields.php:197
+#: inc/template-tags.php:158
+msgid "Sur devis"
+msgstr "Presupuesto a medida"
+
+#: inc/acf/fields.php:198
+msgid "Désactivez pour les prestations sur mesure (mariage complet, travail commercial) : la page affichera « Sur devis » et renverra vers le formulaire de contact."
+msgstr "Desactívalo para trabajos a medida (boda completa, comercial): la página mostrará «Presupuesto a medida» y enlazará al formulario."
+
+#: inc/acf/fields.php:203
+msgid "Tarif de départ (€)"
+msgstr "Precio desde (€)"
+
+#: inc/acf/fields.php:220
+msgid "Lien de réservation"
+msgstr "Enlace de reserva"
+
+#: inc/acf/fields.php:234
+msgid "Bandeau des lieux"
+msgstr "Franja de lugares"
+
+#: inc/acf/fields.php:235
+msgid "Une ligne, ex. « Paris // Normandie // Provence »."
+msgstr "Una línea, p. ej. «París // Normandía // Provenza»."
+
+#: inc/acf/fields.php:240
+#: template-parts/service/slider.php:21
+msgid "Galerie défilante"
+msgstr "Galería deslizante"
+
+#: inc/acf/fields.php:243
+msgid "Bande pleine largeur qui défile horizontalement."
+msgstr "Franja a todo el ancho que se desplaza en horizontal."
+
+#: inc/acf/fields.php:245
+msgid "Titre des formules"
+msgstr "Título de los paquetes"
+
+#: inc/acf/fields.php:249
+#: template-parts/service/packages.php:22
+msgid "Formules"
+msgstr "Paquetes"
+
+#: inc/acf/fields.php:252
+msgid "Ajouter une formule"
+msgstr "Añadir un paquete"
+
+#: inc/acf/fields.php:254
+#: inc/acf/fields.php:672
+#: inc/acf/fields.php:808
+#: inc/contact-form.php:167
+#: inc/contact-form.php:252
+msgid "Nom"
+msgstr "Nombre"
+
+#: inc/acf/fields.php:255
+#: inc/acf/fields.php:282
+msgid "Tarif"
+msgstr "Precio"
+
+#: inc/acf/fields.php:256
+msgid "Contenu (une ligne par élément)"
+msgstr "Contenido (un elemento por línea)"
+
+#: inc/acf/fields.php:259
+msgid "Titre du déroulé"
+msgstr "Título del desarrollo"
+
+#: inc/acf/fields.php:263
+msgid "Déroulé"
+msgstr "Desarrollo"
+
+#: inc/acf/fields.php:266
+msgid "Ajouter une étape"
+msgstr "Añadir un paso"
+
+#: inc/acf/fields.php:268
+msgid "Étape"
+msgstr "Paso"
+
+#: inc/acf/fields.php:272
+msgid "Note déplacement"
+msgstr "Nota de desplazamiento"
+
+#: inc/acf/fields.php:276
+#: template-parts/service/addons.php:21
+msgid "Options"
+msgstr "Extras"
+
+#: inc/acf/fields.php:279
+msgid "Ajouter une option"
+msgstr "Añadir un extra"
+
+#: inc/acf/fields.php:281
+msgid "Option"
+msgstr "Extra"
+
+#: inc/acf/fields.php:288
+msgid "Mosaïque de photos"
+msgstr "Mosaico de fotos"
+
+#: inc/acf/fields.php:291
+msgid "Grille en trois colonnes, hauteurs naturelles — mélangez portraits et paysages."
+msgstr "Cuadrícula de tres columnas, alturas naturales: mezcla vertical y horizontal."
+
+#: inc/acf/fields.php:293
+msgid "Sur-titre des articles liés"
+msgstr "Antetítulo de artículos relacionados"
+
+#: inc/acf/fields.php:294
+msgid "Catégorie des articles liés"
+msgstr "Categoría de artículos relacionados"
+
+#: inc/acf/fields.php:295
+#: inc/acf/fields.php:371
+#: inc/acf/fields.php:422
+#: inc/acf/fields.php:455
+#: inc/acf/fields.php:528
+#: inc/acf/fields.php:611
+msgid "Titre du bandeau final"
+msgstr "Título de la franja final"
+
+#: inc/acf/fields.php:299
+#: inc/acf/fields.php:375
+#: inc/acf/fields.php:459
+#: inc/acf/fields.php:532
+#: inc/acf/fields.php:615
+msgid "Images du bandeau final"
+msgstr "Imágenes de la franja final"
+
+#: inc/acf/fields.php:309
+#: templates/page-service.php:142
+msgid "Questions fréquentes"
+msgstr "Preguntas frecuentes"
+
+#: inc/acf/fields.php:312
+msgid "Ajouter une question"
+msgstr "Añadir una pregunta"
+
+#: inc/acf/fields.php:313
+msgid "Les questions restent intégrées à cette page — elles ne créent jamais d’URL propre."
+msgstr "Las preguntas se quedan en esta página: nunca crean una URL propia."
+
+#: inc/acf/fields.php:315
+msgid "Question"
+msgstr "Pregunta"
+
+#: inc/acf/fields.php:316
+msgid "Réponse"
+msgstr "Respuesta"
+
+#: inc/acf/fields.php:334
+msgid "Page d’accueil"
+msgstr "Página de inicio"
+
+#: inc/acf/fields.php:349
+msgid "Titre du collage"
+msgstr "Título del collage"
+
+#: inc/acf/fields.php:353
+msgid "Images du collage"
+msgstr "Imágenes del collage"
+
+#: inc/acf/fields.php:359
+msgid "Quatre images, dans l’ordre : grande à gauche, haut-milieu, haute à droite, bas-milieu."
+msgstr "Cuatro imágenes, en orden: grande a la izquierda, arriba centro, alta a la derecha, abajo centro."
+
+#: inc/acf/fields.php:362
+msgid "Sur-titre des histoires"
+msgstr "Antetítulo de historias"
+
+#: inc/acf/fields.php:365
+msgid "Sur-titre de la ligne de services"
+msgstr "Antetítulo de la línea de servicios"
+
+#: inc/acf/fields.php:366
+msgid "Ligne de services"
+msgstr "Línea de servicios"
+
+#: inc/acf/fields.php:367
+msgid "Une seule ligne, séparée par des tirets."
+msgstr "Una sola línea, separada por guiones."
+
+#: inc/acf/fields.php:381
+msgid "Six images affichées en bande pleine largeur."
+msgstr "Seis imágenes en una franja a todo el ancho."
+
+#: inc/acf/fields.php:386
+msgid "Section manifeste"
+msgstr "Sección manifiesto"
+
+#: inc/acf/fields.php:388
+msgid "Trois mots séparés par des virgules — ex. « Vrai, Intentionnel, Précieux »."
+msgstr "Tres palabras separadas por comas, p. ej. «Verdadero, Intencionado, Valioso»."
+
+#: inc/acf/fields.php:391
+msgid "Texte du manifeste"
+msgstr "Texto del manifiesto"
+
+#: inc/acf/fields.php:393
+msgid "Titre de la section Journal"
+msgstr "Título de la sección Diario"
+
+#: inc/acf/fields.php:397
+msgid "Nombre d’articles affichés"
+msgstr "Número de artículos mostrados"
+
+#: inc/acf/fields.php:404
+msgid "Photo « À propos »"
+msgstr "Foto «Sobre mí»"
+
+#: inc/acf/fields.php:408
+msgid "Collage « À propos »"
+msgstr "Collage «Sobre mí»"
+
+#: inc/acf/fields.php:414
+msgid "Trois images, dans l’ordre : petite en haut, grande à droite, moyenne au milieu."
+msgstr "Tres imágenes, en orden: pequeña arriba, grande a la derecha, mediana en el centro."
+
+#: inc/acf/fields.php:416
+msgid "Titre « À propos »"
+msgstr "Título «Sobre mí»"
+
+#: inc/acf/fields.php:417
+msgid "Texte « À propos »"
+msgstr "Texto «Sobre mí»"
+
+#: inc/acf/fields.php:419
+#: inc/acf/fields.php:525
+msgid "Titre des témoignages"
+msgstr "Título de los testimonios"
+
+#: inc/acf/fields.php:421
+msgid "Image du bandeau final"
+msgstr "Imagen de la franja final"
+
+#: inc/acf/fields.php:423
+msgid "Libellé du bouton final"
+msgstr "Texto del botón final"
+
+#: inc/acf/fields.php:427
+msgid "Lien du bouton final"
+msgstr "Enlace del botón final"
+
+#: inc/acf/fields.php:439
+#: inc/admin-tools.php:239
+msgid "Index de rubrique"
+msgstr "Índice de sección"
+
+#: inc/acf/fields.php:449
+msgid "Catégorie des marques"
+msgstr "Categoría de marcas"
+
+#: inc/acf/fields.php:451
+msgid "Mention sous le titre"
+msgstr "Nota bajo el título"
+
+#: inc/acf/fields.php:453
+msgid "Libellé du 1er groupe"
+msgstr "Título del primer grupo"
+
+#: inc/acf/fields.php:454
+msgid "Libellé du 2e groupe"
+msgstr "Título del segundo grupo"
+
+#: inc/acf/fields.php:473
+msgid "Page « À propos »"
+msgstr "Página «Sobre mí»"
+
+#: inc/acf/fields.php:480
+msgid "Image de bannière"
+msgstr "Imagen de cabecera"
+
+#: inc/acf/fields.php:481
+msgid "Titre de bannière"
+msgstr "Título de cabecera"
+
+#: inc/acf/fields.php:482
+msgid "Sous-titre de bannière"
+msgstr "Subtítulo de cabecera"
+
+#: inc/acf/fields.php:484
+msgid "Titre « Voici moi »"
+msgstr "Título «Este soy yo»"
+
+#: inc/acf/fields.php:485
+msgid "Texte de présentation"
+msgstr "Texto de presentación"
+
+#: inc/acf/fields.php:489
+msgid "Images de présentation"
+msgstr "Imágenes de presentación"
+
+#: inc/acf/fields.php:494
+msgid "Deux images : celle du milieu puis la grande de droite."
+msgstr "Dos imágenes: la del centro y luego la grande de la derecha."
+
+#: inc/acf/fields.php:498
+msgid "Sur-titre — qualités"
+msgstr "Antetítulo — cualidades"
+
+#: inc/acf/fields.php:499
+msgid "Qualités (4, séparées par des virgules)"
+msgstr "Cualidades (4, separadas por comas)"
+
+#: inc/acf/fields.php:501
+msgid "Image du bandeau vidéo"
+msgstr "Imagen de la franja de vídeo"
+
+#: inc/acf/fields.php:502
+msgid "Titre du bandeau vidéo"
+msgstr "Título de la franja de vídeo"
+
+#: inc/acf/fields.php:503
+msgid "Sous-titre du bandeau vidéo"
+msgstr "Subtítulo de la franja de vídeo"
+
+#: inc/acf/fields.php:507
+msgid "Lien de la vidéo"
+msgstr "Enlace del vídeo"
+
+#: inc/acf/fields.php:509
+msgid "Laissez vide pour afficher une image fixe sans bouton de lecture."
+msgstr "Déjalo vacío para mostrar una imagen fija sin botón de reproducción."
+
+#: inc/acf/fields.php:512
+msgid "Titre « faits »"
+msgstr "Título «datos»"
+
+#: inc/acf/fields.php:513
+msgid "Texte « faits »"
+msgstr "Texto «datos»"
+
+#: inc/acf/fields.php:514
+msgid "Image « faits »"
+msgstr "Imagen «datos»"
+
+#: inc/acf/fields.php:516
+msgid "Titre « obsession »"
+msgstr "Título «obsesión»"
+
+#: inc/acf/fields.php:517
+msgid "Texte « obsession »"
+msgstr "Texto «obsesión»"
+
+#: inc/acf/fields.php:518
+msgid "Image « obsession »"
+msgstr "Imagen «obsesión»"
+
+#: inc/acf/fields.php:519
+msgid "Libellé du bouton « obsession »"
+msgstr "Texto del botón «obsesión»"
+
+#: inc/acf/fields.php:521
+msgid "Sur-titre — collaboration"
+msgstr "Antetítulo — colaboración"
+
+#: inc/acf/fields.php:522
+msgid "Mots (4, séparés par des virgules)"
+msgstr "Palabras (4, separadas por comas)"
+
+#: inc/acf/fields.php:523
+msgid "Libellé du bouton central"
+msgstr "Texto del botón central"
+
+#: inc/acf/fields.php:526
+msgid "Sur-titre « plus de liens »"
+msgstr "Antetítulo «más enlaces»"
+
+#: inc/acf/fields.php:546
+msgid "Contenu de la page"
+msgstr "Contenido de la página"
+
+#: inc/acf/fields.php:578
+msgid "Page Contact"
+msgstr "Página de contacto"
+
+#: inc/acf/fields.php:587
+msgid "Titre du bloc « dialogue »"
+msgstr "Título del bloque «hablemos»"
+
+#: inc/acf/fields.php:588
+msgid "Texte du bloc « dialogue »"
+msgstr "Texto del bloque «hablemos»"
+
+#: inc/acf/fields.php:589
+msgid "Titre du bloc professionnels"
+msgstr "Título del bloque profesional"
+
+#: inc/acf/fields.php:590
+msgid "Texte du bloc professionnels"
+msgstr "Texto del bloque profesional"
+
+#: inc/acf/fields.php:599
+msgid "Page Journal"
+msgstr "Página del diario"
+
+#: inc/acf/fields.php:607
+msgid "Titre du bandeau"
+msgstr "Título de la franja"
+
+#: inc/acf/fields.php:608
+msgid "Texte du bandeau"
+msgstr "Texto de la franja"
+
+#: inc/acf/fields.php:610
+msgid "Image du bandeau"
+msgstr "Imagen de la franja"
+
+#: inc/acf/fields.php:629
+msgid "Détails de l’article"
+msgstr "Detalles del artículo"
+
+#: inc/acf/fields.php:640
+msgid "Chapô"
+msgstr "Entradilla"
+
+#: inc/acf/fields.php:641
+msgid "Une phrase d’accroche affichée sous le titre."
+msgstr "Una frase de entrada bajo el título."
+
+#: inc/acf/fields.php:643
+msgid "Lieu"
+msgstr "Lugar"
+
+#: inc/acf/fields.php:644
+msgid "Paris, Trocadéro"
+msgstr "París, Trocadéro"
+
+#: inc/acf/fields.php:649
+msgid "Galerie de l’article"
+msgstr "Galería del artículo"
+
+#: inc/acf/fields.php:661
+#: inc/content-model.php:63
+msgid "Témoignage"
+msgstr "Testimonio"
+
+#: inc/acf/fields.php:673
+msgid "Prestation / lieu"
+msgstr "Sesión / lugar"
+
+#: inc/acf/fields.php:682
+msgid "Référencement"
+msgstr "Posicionamiento"
+
+#: inc/acf/fields.php:695
+msgid "Titre méta"
+msgstr "Meta título"
+
+#: inc/acf/fields.php:696
+msgid "60 caractères maximum."
+msgstr "Máximo 60 caracteres."
+
+#: inc/acf/fields.php:700
+msgid "Description méta"
+msgstr "Meta descripción"
+
+#: inc/acf/fields.php:701
+msgid "160 caractères maximum. Doit décrire cette page précisément."
+msgstr "Máximo 160 caracteres. Debe describir esta página con precisión."
+
+#: inc/acf/fields.php:703
+msgid "Image de partage"
+msgstr "Imagen para compartir"
+
+#: inc/acf/fields.php:712
+#: inc/acf/options.php:35
+msgid "Bandeau promotionnel"
+msgstr "Franja promocional"
+
+#: inc/acf/fields.php:722
+msgid "Afficher le bandeau"
+msgstr "Mostrar la franja"
+
+#: inc/acf/fields.php:729
+msgid "Identifiant de campagne"
+msgstr "Identificador de campaña"
+
+#: inc/acf/fields.php:731
+msgid "Ex. « proposal-2027 ». Changez-le pour relancer le bandeau auprès des visiteurs qui l’avaient fermé."
+msgstr "P. ej. «proposal-2027». Cámbialo para volver a mostrar la franja a quien la cerró."
+
+#: inc/acf/fields.php:735
+msgid "Texte"
+msgstr "Texto"
+
+#: inc/acf/fields.php:736
+msgid "Code affiché"
+msgstr "Código mostrado"
+
+#: inc/acf/fields.php:737
+msgid "Texte d’affichage uniquement : aucune réduction n’est appliquée automatiquement."
+msgstr "Solo visual: no se aplica ningún descuento automáticamente."
+
+#: inc/acf/fields.php:739
+msgid "Libellé du lien"
+msgstr "Texto del enlace"
+
+#: inc/acf/fields.php:743
+msgid "URL du lien"
+msgstr "URL del enlace"
+
+#: inc/acf/fields.php:754
+#: inc/acf/options.php:36
+msgid "Identité & contact"
+msgstr "Identidad y contacto"
+
+#: inc/acf/fields.php:761
+msgid "Nom (ligne 1)"
+msgstr "Nombre (línea 1)"
+
+#: inc/acf/fields.php:762
+msgid "Mention (ligne 2)"
+msgstr "Mención (línea 2)"
+
+#: inc/acf/fields.php:771
+msgid "Nom du photographe"
+msgstr "Nombre del fotógrafo"
+
+#: inc/acf/fields.php:774
+msgid "Identique dans toutes les langues — un nom propre ne se traduit pas."
+msgstr "Igual en todos los idiomas: un nombre propio no se traduce."
+
+#: inc/acf/fields.php:779
+msgid "Intitulé du métier"
+msgstr "Cargo profesional"
+
+#: inc/acf/fields.php:784
+msgid "Biographie courte"
+msgstr "Biografía breve"
+
+#: inc/acf/fields.php:785
+msgid "Une ou deux phrases : le métier et la ville."
+msgstr "Una o dos frases: el oficio y la ciudad."
+
+#: inc/acf/fields.php:787
+msgid "Portrait"
+msgstr "Retrato"
+
+#: inc/acf/fields.php:790
+msgid "Domaines d’expertise"
+msgstr "Áreas de especialidad"
+
+#: inc/acf/fields.php:793
+msgid "Un domaine par ligne. Ex. : Photographie de mariage, Demande en mariage, Elopement."
+msgstr "Una por línea. P. ej.: Fotografía de boda, Pedida de mano, Elopement."
+
+#: inc/acf/fields.php:797
+#: inc/contact-form.php:168
+#: inc/contact-form.php:253
+#: template-parts/contact/form.php:58
+msgid "E-mail"
+msgstr "Correo electrónico"
+
+#: inc/acf/fields.php:798
+#: inc/contact-form.php:172
+#: inc/contact-form.php:254
+#: template-parts/contact/form.php:63
+msgid "Téléphone"
+msgstr "Teléfono"
+
+#: inc/acf/fields.php:799
+msgid "Ville"
+msgstr "Ciudad"
+
+#: inc/acf/fields.php:803
+msgid "Réseaux sociaux"
+msgstr "Redes sociales"
+
+#: inc/acf/fields.php:806
+msgid "Ajouter un réseau"
+msgstr "Añadir una red"
+
+#: inc/acf/fields.php:812
+msgid "URL"
+msgstr "URL"
+
+#: inc/acf/fields.php:834
+msgid "Lieu de séance"
+msgstr "Lugar de la sesión"
+
+#: inc/acf/fields.php:844
+msgid "Nom du lieu"
+msgstr "Nombre del lugar"
+
+#: inc/acf/fields.php:845
+msgid "Tel qu’on le nomme sur place. Ex. : Trocadéro, Pont Alexandre III."
+msgstr "Tal como se conoce allí. P. ej.: Trocadéro, Pont Alexandre III."
+
+#: inc/acf/fields.php:847
+msgid "Arrondissement"
+msgstr "Distrito"
+
+#: inc/acf/fields.php:850
+msgid "Pourquoi ce lieu"
+msgstr "Por qué este lugar"
+
+#: inc/acf/fields.php:851
+msgid "Ce que ce lieu apporte à vos images — pas une description touristique."
+msgstr "Lo que este lugar aporta a tus fotos, no una descripción turística."
+
+#: inc/acf/fields.php:855
+msgid "Meilleur moment"
+msgstr "Mejor momento"
+
+#: inc/acf/fields.php:856
+msgid "Heure, lumière, saison. Soyez concret."
+msgstr "Hora, luz, estación. Sé concreto."
+
+#: inc/acf/fields.php:860
+#: templates/page-location.php:36
+msgid "Affluence"
+msgstr "Afluencia"
+
+#: inc/acf/fields.php:861
+msgid "À quoi s’attendre, et comment on compose avec."
+msgstr "Qué esperar y cómo lo resolvemos."
+
+#: inc/acf/fields.php:865
+#: templates/page-location.php:37
+msgid "Autorisations"
+msgstr "Permisos"
+
+#: inc/acf/fields.php:866
+msgid "Règles de tournage / photographie sur place, s’il y en a."
+msgstr "Normas de rodaje o fotografía que se apliquen en el lugar."
+
+#: inc/acf/fields.php:868
+#: templates/page-location.php:38
+msgid "Accès"
+msgstr "Cómo llegar"
+
+#: inc/acf/fields.php:872
+msgid "Prestation associée"
+msgstr "Sesión asociada"
+
+#: inc/acf/fields.php:873
+msgid "Relie ce lieu à la prestation qu’il illustre."
+msgstr "Vincula este lugar con la sesión a la que pertenece."
+
+#: inc/acf/fields.php:882
+msgid "Galerie du lieu"
+msgstr "Galería del lugar"
+
+#: inc/acf/fields.php:886
+msgid "Uniquement des images réellement faites sur place."
+msgstr "Solo imágenes hechas realmente allí."
+
+#: inc/acf/fields.php:902
+#: inc/acf/options.php:37
+msgid "Structure du site"
+msgstr "Estructura del sitio"
+
+#: inc/acf/fields.php:912
+msgid "Page « Prestations »"
+msgstr "Página «Sesiones»"
+
+#: inc/acf/fields.php:913
+msgid "Page parente des prestations. Sert à lister les prestations dans le pied de page."
+msgstr "Página madre de las sesiones. Alimenta la lista del pie de página."
+
+#: inc/acf/fields.php:922
+msgid "Page « Professionnels »"
+msgstr "Página «Profesional»"
+
+#: inc/acf/fields.php:923
+msgid "Page parente des secteurs professionnels."
+msgstr "Página madre de los sectores profesionales."
+
+#: inc/acf/fields.php:937
+#: inc/acf/options.php:38
+msgid "Pied de page"
+msgstr "Pie de página"
+
+#: inc/acf/fields.php:944
+msgid "Accroche"
+msgstr "Lema"
+
+#: inc/acf/fields.php:945
+msgid "Mention de copyright"
+msgstr "Línea de copyright"
+
+#: inc/acf/fields.php:948
+msgid "Titre de l’appel à l’action"
+msgstr "Título de la llamada a la acción"
+
+#: inc/acf/fields.php:949
+msgid "Texte de l’appel à l’action"
+msgstr "Texto de la llamada a la acción"
+
+#: inc/acf/fields.php:954
+msgid "Page du bouton"
+msgstr "Página del botón"
+
+#: inc/acf/fields.php:968
+#: inc/acf/options.php:39
+msgid "Cartes cadeaux"
+msgstr "Tarjetas regalo"
+
+#: inc/acf/fields.php:978
+msgid "Montants proposés (€)"
+msgstr "Importes propuestos (€)"
+
+#: inc/acf/fields.php:981
+msgid "Ajouter un montant"
+msgstr "Añadir un importe"
+
+#: inc/acf/fields.php:986
+#: inc/woocommerce.php:322
+#: inc/woocommerce.php:355
+msgid "Montant"
+msgstr "Importe"
+
+#: inc/acf/fields.php:996
+msgid "Montant libre minimum (€)"
+msgstr "Importe libre mínimo (€)"
+
+#: inc/acf/fields.php:999
+msgid "Un plancher évite d’émettre une carte inférieure au prix réel d’une séance."
+msgstr "Un mínimo evita emitir una tarjeta por debajo del precio real de una sesión."
+
+#: inc/acf/fields.php:1004
+msgid "Montant libre maximum (€)"
+msgstr "Importe libre máximo (€)"
+
+#: inc/acf/fields.php:1011
+msgid "Produit WooCommerce associé"
+msgstr "Producto WooCommerce asociado"
+
+#: inc/acf/options.php:22
+#: inc/acf/options.php:23
+msgid "Réglages du site"
+msgstr "Ajustes del sitio"
+
+#: inc/acf/options.php:29
+msgid "Enregistrer"
+msgstr "Guardar"
+
+#: inc/acf/options.php:30
+msgid "Réglages enregistrés."
+msgstr "Ajustes guardados."
+
+#: inc/acf/options.php:71
+msgid "Le thème Enes Dogan Photography nécessite ACF Pro. Les champs de contenu ne s’afficheront pas tant que l’extension n’est pas activée."
+msgstr "El tema Enes Dogan Photography necesita ACF Pro. Los campos de contenido no aparecerán hasta que el plugin esté activo."
+
+#: inc/admin-tools.php:55
+msgid "Toutes les images"
+msgstr "Todas las imágenes"
+
+#. translators: %d: number of placeholder images.
+#: inc/admin-tools.php:60
+msgid "Images à remplacer (%d)"
+msgstr "Imágenes por reemplazar (%d)"
+
+#: inc/admin-tools.php:66
+msgid "Photographies définitives"
+msgstr "Fotografías definitivas"
+
+#: inc/admin-tools.php:159
+msgid "Avant la mise en ligne"
+msgstr "Antes de publicar"
+
+#. translators: %d: number of placeholder images left.
+#: inc/admin-tools.php:168
+msgid "%d images à remplacer par les photographies d’Enes"
+msgstr "%d imágenes por reemplazar con las fotografías de Enes"
+
+#: inc/admin-tools.php:173
+msgid "Configurer l’envoi d’e-mails (SMTP)"
+msgstr "Configurar el envío de correos (SMTP)"
+
+#: inc/admin-tools.php:178
+msgid "Ajouter une véritable passerelle de paiement"
+msgstr "Añadir una pasarela de pago real"
+
+#: inc/admin-tools.php:183
+msgid "Remplacer les marques d’exemple par de vrais clients"
+msgstr "Sustituir las marcas de ejemplo por clientes reales"
+
+#. translators: %d: number of sample testimonials still published.
+#: inc/admin-tools.php:190
+msgid "%d témoignages d’exemple — les remplacer par de vrais avis"
+msgstr "%d testimonios de ejemplo: sustitúyelos por reseñas reales"
+
+#: inc/admin-tools.php:213
+msgid "Demandes reçues :"
+msgstr "Solicitudes recibidas:"
+
+#: inc/admin-tools.php:235
+msgid "Contenu de la page d’accueil"
+msgstr "Contenido de la página de inicio"
+
+#: inc/admin-tools.php:236
+msgid "Contenu de la page À propos"
+msgstr "Contenido de la página Sobre mí"
+
+#: inc/admin-tools.php:237
+#: inc/contact-form.php:190
+#: inc/contact-form.php:258
+msgid "Prestation"
+msgstr "Sesión"
+
+#: inc/admin-tools.php:238
+msgid "Secteur professionnel"
+msgstr "Sector profesional"
+
+#: inc/admin-tools.php:240
+msgid "Marques en lumière"
+msgstr "Marcas destacadas"
+
+#: inc/admin-tools.php:242
+msgid "Portfolio"
+msgstr "Portafolio"
+
+#: inc/announcement-bar.php:131
+msgid "Annonce"
+msgstr "Aviso"
+
+#: inc/announcement-bar.php:154
+msgid "Fermer l’annonce"
+msgstr "Cerrar el aviso"
+
+#: inc/assets.php:67
+msgid "Fermer le menu"
+msgstr "Cerrar el menú"
+
+#: inc/assets.php:68
+#: template-parts/hero/slideshow.php:119
+msgid "Image précédente"
+msgstr "Imagen anterior"
+
+#: inc/assets.php:69
+#: template-parts/hero/slideshow.php:126
+msgid "Image suivante"
+msgstr "Imagen siguiente"
+
+#: inc/contact-form.php:33
+#: inc/contact-form.php:35
+msgid "Demandes"
+msgstr "Solicitudes"
+
+#: inc/contact-form.php:34
+#: inc/contact-form.php:246
+msgid "Demande"
+msgstr "Solicitud"
+
+#: inc/contact-form.php:62
+#: inc/content-model.php:90
+msgid "Demande en mariage"
+msgstr "Pedida de mano"
+
+#: inc/contact-form.php:63
+msgid "Séance couple"
+msgstr "Sesión de pareja"
+
+#: inc/contact-form.php:64
+#: inc/content-model.php:92
+msgid "Fiançailles"
+msgstr "Compromiso"
+
+#: inc/contact-form.php:65
+#: inc/content-model.php:93
+msgid "Mariage"
+msgstr "Boda"
+
+#: inc/contact-form.php:66
+#: inc/content-model.php:94
+msgid "Famille"
+msgstr "Familia"
+
+#: inc/contact-form.php:67
+msgid "Vacances à Paris"
+msgstr "Vacaciones en París"
+
+#: inc/contact-form.php:68
+msgid "Projet professionnel"
+msgstr "Proyecto profesional"
+
+#. translators: 1: sender name, 2: date.
+#: inc/contact-form.php:138
+#: inc/schema.php:527
+msgid "%1$s — %2$s"
+msgstr "%1$s — %2$s"
+
+#: inc/contact-form.php:176
+#: inc/contact-form.php:255
+#: template-parts/contact/form.php:69
+msgid "Société"
+msgstr "Empresa"
+
+#: inc/contact-form.php:180
+#: inc/contact-form.php:256
+#: template-parts/contact/form.php:74
+msgid "Instagram"
+msgstr "Instagram"
+
+#: inc/contact-form.php:184
+#: template-parts/contact/form.php:80
+msgid "Date envisagée"
+msgstr "Fecha prevista"
+
+#. translators: %s: sender name.
+#: inc/contact-form.php:203
+msgid "Nouvelle demande — %s"
+msgstr "Nueva solicitud — %s"
+
+#: inc/contact-form.php:230
+msgid "Merci — votre message est bien arrivé. Je réponds sous 48 heures."
+msgstr "Gracias, tu mensaje ha llegado. Respondo en 48 horas."
+
+#: inc/contact-form.php:231
+msgid "Il manque le nom, l’e-mail ou le message."
+msgstr "Falta el nombre, el correo o el mensaje."
+
+#: inc/contact-form.php:232
+msgid "Votre session a expiré. Merci de renvoyer le formulaire."
+msgstr "Tu sesión ha caducado. Vuelve a enviar el formulario."
+
+#: inc/contact-form.php:233
+msgid "Un message vient d’être envoyé. Patientez une minute avant de réessayer."
+msgstr "Acabas de enviar un mensaje. Espera un minuto antes de reintentarlo."
+
+#: inc/contact-form.php:234
+msgid "Une erreur est survenue. Écrivez-moi directement par e-mail."
+msgstr "Ha ocurrido un error. Escríbeme directamente por correo."
+
+#: inc/contact-form.php:257
+msgid "Date"
+msgstr "Fecha"
+
+#: inc/contact-form.php:282
+#: inc/woocommerce.php:332
+#: inc/woocommerce.php:360
+msgid "Message"
+msgstr "Mensaje"
+
+#: inc/content-model.php:38
+msgid "Article"
+msgstr "Artículo"
+
+#: inc/content-model.php:40
+msgid "Tous les articles"
+msgstr "Todos los artículos"
+
+#: inc/content-model.php:41
+msgid "Ajouter un article"
+msgstr "Añadir un artículo"
+
+#: inc/content-model.php:42
+msgid "Modifier l’article"
+msgstr "Editar artículo"
+
+#: inc/content-model.php:43
+msgid "Nouvel article"
+msgstr "Nuevo artículo"
+
+#: inc/content-model.php:44
+msgid "Voir l’article"
+msgstr "Ver artículo"
+
+#: inc/content-model.php:45
+msgid "Rechercher un article"
+msgstr "Buscar artículos"
+
+#: inc/content-model.php:46
+msgid "Aucun article"
+msgstr "No hay artículos"
+
+#: inc/content-model.php:47
+msgid "Aucun article dans la corbeille"
+msgstr "No hay artículos en la papelera"
+
+#: inc/content-model.php:62
+#: inc/content-model.php:64
+#: template-parts/sections/testimonials.php:81
+msgid "Témoignages"
+msgstr "Testimonios"
+
+#: inc/content-model.php:65
+msgid "Ajouter un témoignage"
+msgstr "Añadir un testimonio"
+
+#: inc/content-model.php:66
+msgid "Modifier le témoignage"
+msgstr "Editar testimonio"
+
+#: inc/content-model.php:91
+msgid "Couple"
+msgstr "Pareja"
+
+#: inc/content-model.php:95
+msgid "Vacances"
+msgstr "Vacaciones"
+
+#: inc/content-model.php:96
+msgid "Conseils & inspiration"
+msgstr "Consejos e inspiración"
+
+#. translators: %s: parent menu item title.
+#: inc/nav-walker.php:86
+msgid "Afficher le sous-menu de %s"
+msgstr "Mostrar el submenú de %s"
+
+#: inc/schema.php:309
+msgid "Prestations photographiques"
+msgstr "Sesiones fotográficas"
+
+#: inc/security.php:86
+msgid "Accès non autorisé."
+msgstr "Acceso no autorizado."
+
+#: inc/seo.php:423
+msgid "Accueil"
+msgstr "Inicio"
+
+#: inc/setup.php:34
+msgid "Menu principal"
+msgstr "Menú principal"
+
+#: inc/setup.php:35
+msgid "Menu du pied de page"
+msgstr "Menú del pie de página"
+
+#: inc/setup.php:36
+msgid "Mentions légales"
+msgstr "Aviso legal"
+
+#: inc/template-tags.php:156
+msgid "Demander un devis"
+msgstr "Pedir presupuesto"
+
+#. translators: %s: formatted starting price, e.g. "450 €".
+#: inc/template-tags.php:169
+msgid "À partir de %s"
+msgstr "Desde %s"
+
+#: inc/woocommerce.php:121
+msgid "Montant de la carte"
+msgstr "Importe de la tarjeta"
+
+#: inc/woocommerce.php:138
+msgid "Autre montant"
+msgstr "Otro importe"
+
+#. translators: 1: minimum amount, 2: maximum amount.
+#: inc/woocommerce.php:147
+msgid "Montant libre (entre %1$s et %2$s)"
+msgstr "Importe libre (entre %1$s y %2$s)"
+
+#: inc/woocommerce.php:165
+msgid "Nom du destinataire"
+msgstr "Nombre del destinatario"
+
+#: inc/woocommerce.php:170
+#: inc/woocommerce.php:357
+msgid "E-mail du destinataire"
+msgstr "Correo del destinatario"
+
+#: inc/woocommerce.php:175
+msgid "Message personnel (facultatif)"
+msgstr "Mensaje personal (opcional)"
+
+#. translators: 1: minimum amount, 2: maximum amount.
+#: inc/woocommerce.php:200
+msgid "Le montant doit être compris entre %1$s et %2$s."
+msgstr "El importe debe estar entre %1$s y %2$s."
+
+#: inc/woocommerce.php:213
+msgid "Veuillez choisir un montant."
+msgstr "Elige un importe."
+
+#: inc/woocommerce.php:242
+msgid "Le nom du destinataire est obligatoire."
+msgstr "El nombre del destinatario es obligatorio."
+
+#: inc/woocommerce.php:247
+msgid "L’e-mail du destinataire n’est pas valide."
+msgstr "El correo del destinatario no es válido."
+
+#: inc/woocommerce.php:326
+#: inc/woocommerce.php:356
+msgid "Destinataire"
+msgstr "Destinatario"
+
+#: single.php:95
+msgid "Articles"
+msgstr "Artículos"
+
+#: single.php:100
+msgid "Article précédent"
+msgstr "Artículo anterior"
+
+#: single.php:107
+msgid "Article suivant"
+msgstr "Artículo siguiente"
+
+#: template-parts/about/facts.php:56
+msgid "Découvrir"
+msgstr "Descubrir"
+
+#: template-parts/about/intro.php:58
+msgid "Prenons contact"
+msgstr "Hablemos"
+
+#: template-parts/about/kudos.php:27
+#: template-parts/sections/testimonials.php:33
+msgid "Leurs mots"
+msgstr "Sus palabras"
+
+#: template-parts/about/kudos.php:48
+#: template-parts/sections/testimonials.php:106
+msgid "Plus de témoignages"
+msgstr "Más testimonios"
+
+#: template-parts/about/links.php:24
+msgid "Liens utiles"
+msgstr "Enlaces útiles"
+
+#: template-parts/about/video.php:44
+msgid "Lire la vidéo"
+msgstr "Reproducir vídeo"
+
+#: template-parts/contact/form.php:47
+msgid "Site web"
+msgstr "Sitio web"
+
+#: template-parts/contact/form.php:53
+msgid "Votre nom"
+msgstr "Tu nombre"
+
+#: template-parts/contact/form.php:86
+msgid "Ce qui vous intéresse"
+msgstr "Lo que te interesa"
+
+#: template-parts/contact/form.php:114
+msgid "Votre message"
+msgstr "Tu mensaje"
+
+#: template-parts/contact/form.php:119
+msgid "Envoyer"
+msgstr "Enviar"
+
+#: template-parts/hero/slideshow.php:33
+msgid "Diaporama de présentation"
+msgstr "Presentación de inicio"
+
+#. translators: 1: slide number, 2: total slides.
+#: template-parts/hero/slideshow.php:53
+msgid "%1$d sur %2$d"
+msgstr "%1$d de %2$d"
+
+#: template-parts/sections/about.php:99
+msgid "En savoir plus"
+msgstr "Saber más"
+
+#: template-parts/sections/service-preview.php:63
+msgid "Séances photo à Paris"
+msgstr "Sesiones de fotos en París"
+
+#: template-parts/sections/story-preview.php:43
+msgid "Dernières"
+msgstr "Últimas"
+
+#: template-parts/sections/story-preview.php:45
+msgid "Histoires d’amour et de vie"
+msgstr "Historias de amor y de vida"
+
+#: template-parts/sections/story-preview.php:107
+msgid "Tout mon travail photographique"
+msgstr "Todo mi trabajo fotográfico"
+
+#. translators: %d: testimonial number.
+#: template-parts/sections/testimonials.php:94
+msgid "Témoignage %d"
+msgstr "Testimonio %d"
+
+#: template-parts/service/banner.php:59
+msgid "Nous contacter"
+msgstr "Contactar"
+
+#: template-parts/service/experience.php:22
+msgid "Comment ça se passe"
+msgstr "Cómo funciona"
+
+#: templates/page-about.php:60
+msgid "Je suis prêt — écrivons-nous"
+msgstr "Estoy listo, escríbeme"
+
+#: templates/page-brands.php:90
+msgid "Travaillons ensemble"
+msgstr "Trabajemos juntos"
+
+#: templates/page-giftcards.php:31
+msgid "Offrir une carte cadeau"
+msgstr "Regalar una tarjeta"
+
+#: templates/page-giftcards.php:53
+msgid "Choisissez un montant"
+msgstr "Elige un importe"
+
+#: templates/page-giftcards.php:54
+msgid "Un montant proposé, ou la somme de votre choix."
+msgstr "Un importe propuesto o la cantidad que quieras."
+
+#: templates/page-giftcards.php:57
+msgid "Écrivez un mot"
+msgstr "Escribe unas palabras"
+
+#: templates/page-giftcards.php:58
+msgid "Nom du destinataire, e-mail et message personnel."
+msgstr "Nombre del destinatario, correo y mensaje personal."
+
+#: templates/page-giftcards.php:61
+msgid "Nous nous occupons du reste"
+msgstr "Nosotros nos ocupamos del resto"
+
+#: templates/page-giftcards.php:62
+msgid "La carte est envoyée par e-mail, valable un an."
+msgstr "La tarjeta se envía por correo y vale un año."
+
+#: templates/page-home.php:54
+msgid "Lire le journal"
+msgstr "Leer el diario"
+
+#: templates/page-location.php:35
+msgid "Le bon moment"
+msgstr "El momento adecuado"
+
+#: templates/page-location.php:81
+msgid "Sur place"
+msgstr "En el lugar"
+
+#: templates/page-location.php:98
+msgid "Séances réalisées ici"
+msgstr "Sesiones hechas aquí"
+
+#. translators: %s: name of the photography service.
+#: templates/page-location.php:123
+msgid "Ce lieu fait partie de la prestation « %s »."
+msgstr "Este lugar forma parte de la sesión «%s»."
+
+#: templates/page-location.php:129
+msgid "Voir la prestation"
+msgstr "Ver la sesión"
+
+#: templates/page-location.php:152
+msgid "Autres lieux à Paris"
+msgstr "Otros lugares de París"
+
+#: templates/page-service.php:95
+msgid "Chaque prestation de ce type est construite sur mesure : parlons de votre projet pour établir une proposition juste."
+msgstr "Cada sesión de este tipo se construye a medida: cuéntame la tuya y prepararé una propuesta justa."
