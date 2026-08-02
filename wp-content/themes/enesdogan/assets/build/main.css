@@ -521,18 +521,6 @@ ol {
 .nav-primary .menu-item-has-children > a {
   padding-right: 1.4rem;
 }
-.nav-primary .menu-item-has-children > a::before {
-  content: "";
-  position: absolute;
-  right: 0.5rem;
-  top: 50%;
-  width: 0.375rem;
-  height: 0.375rem;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  transform: translateY(-70%) rotate(45deg);
-  transition: transform var(--dur-hover) var(--ease-hover);
-}
 .nav-primary__submenu-toggle {
   position: absolute;
   top: 0;
@@ -551,10 +539,6 @@ ol {
   outline: 2px solid currentColor;
   outline-offset: -2px;
 }
-.nav-primary li.is-open > a::before,
-.nav-primary li:hover > a::before {
-  transform: translateY(-20%) rotate(-135deg);
-}
 .nav-primary .sub-menu {
   position: absolute;
   top: 100%;
@@ -565,30 +549,18 @@ ol {
   background-color: var(--c-bg);
   border: 1px solid var(--c-rule);
   color: var(--c-ink);
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, -0.5rem);
-  transition:
-    opacity var(--dur-hover) var(--ease-hover),
-    transform var(--dur-hover) var(--ease-hover),
-    visibility var(--dur-hover) var(--ease-hover);
+  display: none;
+  transform: translateX(-50%);
 }
 .nav-primary li:hover > .sub-menu,
 .nav-primary li:focus-within > .sub-menu,
 .nav-primary li.is-open > .sub-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
+  display: block;
 }
 .nav-primary > ul > li:last-child > .sub-menu {
   left: auto;
   right: 0;
-  transform: translate(0, -0.5rem);
-}
-.nav-primary > ul > li:last-child:hover > .sub-menu,
-.nav-primary > ul > li:last-child:focus-within > .sub-menu,
-.nav-primary > ul > li:last-child.is-open > .sub-menu {
-  transform: translate(0, 0);
+  transform: none;
 }
 .nav-primary .sub-menu a {
   padding: 0.5rem 1.5rem;
@@ -668,9 +640,11 @@ ol {
     min-width: 0;
     padding: 0 0 0.75rem;
     border: 0;
-    opacity: 1;
-    visibility: visible;
     transform: none;
+    display: none;
+  }
+  .nav-primary li:hover > .sub-menu,
+  .nav-primary li:focus-within > .sub-menu {
     display: none;
   }
   .nav-primary li.is-open > .sub-menu {

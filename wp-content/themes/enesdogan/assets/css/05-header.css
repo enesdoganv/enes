@@ -177,27 +177,19 @@
 
 /* --- Dropdowns (Services, Business) ------------------------------------ */
 
+/*
+ * No chevron on parent items, per client direction. The keyboard/touch toggle
+ * below keeps its width so those users still have a target, but nothing is
+ * drawn in it.
+ */
 .nav-primary .menu-item-has-children > a {
 	padding-right: 1.4rem;
 }
 
-.nav-primary .menu-item-has-children > a::before {
-	content: "";
-	position: absolute;
-	right: 0.5rem;
-	top: 50%;
-	width: 0.375rem;
-	height: 0.375rem;
-	border-right: 1px solid currentColor;
-	border-bottom: 1px solid currentColor;
-	transform: translateY(-70%) rotate(45deg);
-	transition: transform var(--dur-hover) var(--ease-hover);
-}
-
 /*
  * The submenu toggle exists for keyboard and touch users; pointer users get
- * the hover behaviour. It sits transparently over the chevron on the parent
- * link rather than adding a second visible control.
+ * the hover behaviour. It is an invisible hit area at the end of the parent
+ * link rather than a second visible control.
  */
 .nav-primary__submenu-toggle {
 	position: absolute;
@@ -219,11 +211,6 @@
 	outline-offset: -2px;
 }
 
-.nav-primary li.is-open > a::before,
-.nav-primary li:hover > a::before {
-	transform: translateY(-20%) rotate(-135deg);
-}
-
 .nav-primary .sub-menu {
 	position: absolute;
 	top: 100%;
@@ -234,21 +221,20 @@
 	background-color: var(--c-bg);
 	border: 1px solid var(--c-rule);
 	color: var(--c-ink);
-	opacity: 0;
-	visibility: hidden;
-	transform: translate(-50%, -0.5rem);
-	transition:
-		opacity var(--dur-hover) var(--ease-hover),
-		transform var(--dur-hover) var(--ease-hover),
-		visibility var(--dur-hover) var(--ease-hover);
+	/*
+	 * No animation on the panel, per client direction: it is either there or it
+	 * is not. `display` rather than opacity/visibility so there is nothing left
+	 * to transition, and the panel is out of the accessibility tree while
+	 * closed instead of merely invisible.
+	 */
+	display: none;
+	transform: translateX(-50%);
 }
 
 .nav-primary li:hover > .sub-menu,
 .nav-primary li:focus-within > .sub-menu,
 .nav-primary li.is-open > .sub-menu {
-	opacity: 1;
-	visibility: visible;
-	transform: translate(-50%, 0);
+	display: block;
 }
 
 /*
@@ -258,13 +244,7 @@
 .nav-primary > ul > li:last-child > .sub-menu {
 	left: auto;
 	right: 0;
-	transform: translate(0, -0.5rem);
-}
-
-.nav-primary > ul > li:last-child:hover > .sub-menu,
-.nav-primary > ul > li:last-child:focus-within > .sub-menu,
-.nav-primary > ul > li:last-child.is-open > .sub-menu {
-	transform: translate(0, 0);
+	transform: none;
 }
 
 .nav-primary .sub-menu a {
@@ -362,9 +342,18 @@
 		min-width: 0;
 		padding: 0 0 0.75rem;
 		border: 0;
-		opacity: 1;
-		visibility: visible;
 		transform: none;
+		display: none;
+	}
+
+	/*
+	 * Neutralise the pointer rules here. The desktop `li:hover` selector is more
+	 * specific than `.nav-primary .sub-menu`, so without this a tap — which a
+	 * touch browser reports as a lingering hover — would spring the panel open
+	 * inside the full-screen menu, where only the toggle should control it.
+	 */
+	.nav-primary li:hover > .sub-menu,
+	.nav-primary li:focus-within > .sub-menu {
 		display: none;
 	}
 
