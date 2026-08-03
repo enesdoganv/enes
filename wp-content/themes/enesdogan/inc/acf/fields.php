@@ -332,6 +332,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_home',
 			'title'    => __( 'Page d’accueil', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array(
@@ -437,6 +438,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_hub',
 			'title'    => __( 'Index de rubrique', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array( 'param' => 'page_template', 'operator' => '==', 'value' => 'templates/page-index.php' ),
@@ -471,6 +473,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_about',
 			'title'    => __( 'Page « À propos »', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array( 'param' => 'page_template', 'operator' => '==', 'value' => 'templates/page-about.php' ),
@@ -544,6 +547,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_detail',
 			'title'    => __( 'Contenu de la page', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array(
@@ -576,6 +580,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_contact',
 			'title'    => __( 'Page Contact', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array( 'param' => 'page_template', 'operator' => '==', 'value' => 'templates/page-contact.php' ),
@@ -597,6 +602,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_journal_page',
 			'title'    => __( 'Page Journal', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array( 'param' => 'page_type', 'operator' => '==', 'value' => 'posts_page' ),
@@ -627,6 +633,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_journal',
 			'title'    => __( 'Détails de l’article', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array(
@@ -659,6 +666,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_kudos',
 			'title'    => __( 'Témoignage', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array(
@@ -710,6 +718,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_announcement',
 			'title'    => __( 'Bandeau promotionnel', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array( 'param' => 'options_page', 'operator' => '==', 'value' => 'enesdogan-announcement' ),
@@ -752,6 +761,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_identity',
 			'title'    => __( 'Identité & contact', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array( 'param' => 'options_page', 'operator' => '==', 'value' => 'enesdogan-identity' ),
@@ -832,6 +842,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_location',
 			'title'    => __( 'Lieu de séance', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array( 'param' => 'page_template', 'operator' => '==', 'value' => 'templates/page-location.php' ),
@@ -900,6 +911,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_structure',
 			'title'    => __( 'Structure du site', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array( 'param' => 'options_page', 'operator' => '==', 'value' => 'enesdogan-structure' ),
@@ -935,6 +947,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_footer',
 			'title'    => __( 'Pied de page', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array( 'param' => 'options_page', 'operator' => '==', 'value' => 'enesdogan-footer' ),
@@ -966,6 +979,7 @@ function enesdogan_register_field_groups(): void {
 		array(
 			'key'      => 'group_enesdogan_giftcards',
 			'title'    => __( 'Cartes cadeaux', 'enesdogan' ),
+			'position' => 'acf_after_title',
 			'location' => array(
 				array(
 					array( 'param' => 'options_page', 'operator' => '==', 'value' => 'enesdogan-giftcards' ),

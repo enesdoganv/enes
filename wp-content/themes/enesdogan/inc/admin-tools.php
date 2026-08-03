@@ -15,6 +15,56 @@ declare( strict_types = 1 );
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Page templates whose content is 100% ACF — the block editor's own content
+ * area is never read by any of them (verified: zero `the_content()` calls).
+ *
+ * Contrast with page-service.php, page-index.php and the like, where an
+ * editor might legitimately add extra prose in the classic content area on
+ * top of the ACF fields — those keep the editor.
+ *
+ * @return array<int,string>
+ */
+function enesdogan_acf_only_templates(): array {
+	return array(
+		'templates/page-home.php',
+		'templates/page-about.php',
+		'templates/page-sector.php',
+		'templates/page-location.php',
+	);
+}
+
+/**
+ * Hide the block editor's content area on pages where it does nothing.
+ *
+ * A page built entirely from ACF fields still shipped an empty "Type / to
+ * choose a block" canvas above them, pushing the fields an accordion and a
+ * scroll away — confusing enough that it was the subject of an actual
+ * complaint. `remove_post_type_support()` is normally global for a post type,
+ * but 'page' covers templates that do need the editor (page-contact.php,
+ * page-giftcards.php use it as required intro copy), so this only calls it
+ * for the specific post being edited, on the two hooks that fire early enough
+ * to affect that edit screen.
+ *
+ * A newly created page has no template yet — Page Attributes only offers one
+ * after the first save — so the editor still shows once on a brand new page.
+ * Not worth solving: it disappears the moment the template is chosen and saved.
+ */
+function enesdogan_hide_editor_for_acf_pages(): void {
+	$post_id = isset( $_GET['post'] ) ? (int) $_GET['post'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+	if ( ! $post_id || 'page' !== get_post_type( $post_id ) ) {
+		return;
+	}
+
+	$template = (string) get_post_meta( $post_id, '_wp_page_template', true );
+
+	if ( in_array( $template, enesdogan_acf_only_templates(), true ) ) {
+		remove_post_type_support( 'page', 'editor' );
+	}
+}
+add_action( 'load-post.php', 'enesdogan_hide_editor_for_acf_pages' );
+
+/**
  * Count the placeholder images still in the library.
  */
 function enesdogan_placeholder_count(): int {
@@ -249,3 +299,72 @@ function enesdogan_page_row_hint( array $actions, WP_Post $post ): array {
 	return $actions;
 }
 add_filter( 'page_row_actions', 'enesdogan_page_row_hint', 10, 2 );
+
+/**
+ * Media categories.
+ *
+ * The library has no folders out of the box, and with four languages'
+ * worth of imagery on the way, "which of 115 files is the Trocadéro one"
+ * only gets harder. `category` already ships with the UI this needs —
+ * a column, a Quick Edit control, list-table filtering — the only thing
+ * missing is attaching it to attachments, which is the documented way to
+ * do this without a plugin.
+ *
+ * Only visible in List View (the icon next to the upload button, beside
+ * Grid View) — the Grid/modal view does not render custom taxonomy
+ * controls inline, that is a WordPress limitation this cannot route
+ * around without a JS build of its own.
+ */
+function enesdogan_register_media_categories(): void {
+	register_taxonomy_for_object_type( 'category', 'attachment' );
+}
+add_action( 'init', 'enesdogan_register_media_categories' );
+
+/**
+ * Add a category filter dropdown to the media list table, matching the
+ * placeholder filter already there.
+ */
+function enesdogan_media_category_filter(): void {
+	$screen = get_current_screen();
+
+	if ( ! $screen || 'upload' !== $screen->id ) {
+		return;
+	}
+
+	wp_dropdown_categories(
+		array(
+			'show_option_all' => __( 'Toutes les catégories', 'enesdogan' ),
+			'taxonomy'         => 'category',
+			'name'             => 'enesdogan_media_cat',
+			'selected'         => isset( $_GET['enesdogan_media_cat'] ) ? (int) $_GET['enesdogan_media_cat'] : 0, // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			'hierarchical'     => true,
+			'hide_empty'       => false,
+			'value_field'      => 'term_id',
+		)
+	);
+}
+add_action( 'restrict_manage_posts', 'enesdogan_media_category_filter' );
+
+/**
+ * Apply the media category filter.
+ *
+ * @param WP_Query $query Admin query.
+ */
+function enesdogan_media_category_filter_query( WP_Query $query ): void {
+	if ( ! is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+	if ( ! $screen || 'upload' !== $screen->id ) {
+		return;
+	}
+
+	$cat = isset( $_GET['enesdogan_media_cat'] ) ? (int) $_GET['enesdogan_media_cat'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+	if ( $cat ) {
+		$query->set( 'cat', $cat );
+	}
+}
+add_action( 'pre_get_posts', 'enesdogan_media_category_filter_query' );
