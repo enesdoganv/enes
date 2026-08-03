@@ -34,16 +34,71 @@ function enesdogan_acf_only_templates(): array {
 }
 
 /**
- * Hide the block editor's content area on pages where it does nothing.
+ * Every page template that carries an `acf_after_title` field group keyed to
+ * a `page_template` location rule (see inc/acf/fields.php). Kept as its own
+ * list — separate from enesdogan_acf_only_templates() — because it drives a
+ * different decision: which templates need the classic edit screen at all,
+ * not which ones additionally lose the content editor.
  *
- * A page built entirely from ACF fields still shipped an empty "Type / to
- * choose a block" canvas above them, pushing the fields an accordion and a
- * scroll away — confusing enough that it was the subject of an actual
- * complaint. `remove_post_type_support()` is normally global for a post type,
- * but 'page' covers templates that do need the editor (page-contact.php,
- * page-giftcards.php use it as required intro copy), so this only calls it
- * for the specific post being edited, on the two hooks that fire early enough
- * to affect that edit screen.
+ * @return array<int,string>
+ */
+function enesdogan_acf_after_title_templates(): array {
+	return array(
+		'templates/page-home.php',
+		'templates/page-index.php',
+		'templates/page-brands.php',
+		'templates/page-about.php',
+		'templates/page-service.php',
+		'templates/page-sector.php',
+		'templates/page-portfolio.php',
+		'templates/page-contact.php',
+		'templates/page-location.php',
+	);
+}
+
+/**
+ * Force the classic edit screen on templates with an `acf_after_title` field
+ * group.
+ *
+ * ACF's block-editor support for that position works by using JS to move a
+ * meta box from the editor's default "Meta Boxes" drawer up to right after
+ * the title, once the block editor has mounted. On this WP/ACF pairing that
+ * relocation silently fails — the fields stay parked in the collapsed drawer
+ * at the bottom of the screen, and the page reads as a blank canvas. That's
+ * exactly the complaint this fixes.
+ *
+ * The classic screen doesn't have this failure mode: `acf_after_title` there
+ * is a plain `do_action( 'edit_form_after_title' )` call, unconditionally
+ * reliable since WordPress 3.x, no DOM-selector guesswork involved. Losing
+ * the block editor's own canvas is not a real loss on these templates — it's
+ * either unused (the four in enesdogan_acf_only_templates()) or optional
+ * prose that TinyMCE handles fine.
+ */
+function enesdogan_classic_editor_for_acf_pages( bool $use_block_editor, WP_Post $post ): bool {
+	if ( 'page' !== $post->post_type ) {
+		return $use_block_editor;
+	}
+
+	$template = (string) get_post_meta( $post->ID, '_wp_page_template', true );
+
+	if ( in_array( $template, enesdogan_acf_after_title_templates(), true ) ) {
+		return false;
+	}
+
+	return $use_block_editor;
+}
+add_filter( 'use_block_editor_for_post', 'enesdogan_classic_editor_for_acf_pages', 10, 2 );
+
+/**
+ * Hide the content editor entirely on pages where it does nothing.
+ *
+ * A page built entirely from ACF fields still shipped an empty content area
+ * — confusing enough that it was the subject of an actual complaint.
+ * `remove_post_type_support()` is normally global for a post type, but
+ * 'page' covers templates that do need the editor (page-contact.php,
+ * page-giftcards.php use it as required or optional intro copy), so this
+ * only calls it for the specific post being edited, on the hook that fires
+ * early enough to affect that edit screen.
  *
  * A newly created page has no template yet — Page Attributes only offers one
  * after the first save — so the editor still shows once on a brand new page.
