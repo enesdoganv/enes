@@ -34,17 +34,20 @@ function enesdogan_relabel_posts(): void {
 
 	$labels = $post_type->labels;
 
-	$labels->name               = __( 'Journal', 'enesdogan' );
-	$labels->singular_name      = __( 'Article', 'enesdogan' );
-	$labels->menu_name          = __( 'Journal', 'enesdogan' );
-	$labels->all_items          = __( 'Tous les articles', 'enesdogan' );
-	$labels->add_new_item       = __( 'Ajouter un article', 'enesdogan' );
-	$labels->edit_item          = __( 'Modifier l’article', 'enesdogan' );
-	$labels->new_item           = __( 'Nouvel article', 'enesdogan' );
-	$labels->view_item          = __( 'Voir l’article', 'enesdogan' );
-	$labels->search_items       = __( 'Rechercher un article', 'enesdogan' );
-	$labels->not_found          = __( 'Aucun article', 'enesdogan' );
-	$labels->not_found_in_trash = __( 'Aucun article dans la corbeille', 'enesdogan' );
+	// Plain strings, not __() — see the note on enesdogan_load_textdomain()
+	// in inc/setup.php for why translating admin-only labels here breaks the
+	// front end's language switching.
+	$labels->name               = 'Journal';
+	$labels->singular_name      = 'Article';
+	$labels->menu_name          = 'Journal';
+	$labels->all_items          = 'Tous les articles';
+	$labels->add_new_item       = 'Ajouter un article';
+	$labels->edit_item          = 'Modifier l’article';
+	$labels->new_item           = 'Nouvel article';
+	$labels->view_item          = 'Voir l’article';
+	$labels->search_items       = 'Rechercher un article';
+	$labels->not_found          = 'Aucun article';
+	$labels->not_found_in_trash = 'Aucun article dans la corbeille';
 }
 add_action( 'init', 'enesdogan_relabel_posts', 20 );
 
@@ -59,11 +62,11 @@ function enesdogan_register_testimonials(): void {
 		'enesdogan_kudos',
 		array(
 			'labels'              => array(
-				'name'          => __( 'Témoignages', 'enesdogan' ),
-				'singular_name' => __( 'Témoignage', 'enesdogan' ),
-				'menu_name'     => __( 'Témoignages', 'enesdogan' ),
-				'add_new_item'  => __( 'Ajouter un témoignage', 'enesdogan' ),
-				'edit_item'     => __( 'Modifier le témoignage', 'enesdogan' ),
+				'name'          => 'Témoignages',
+				'singular_name' => 'Témoignage',
+				'menu_name'     => 'Témoignages',
+				'add_new_item'  => 'Ajouter un témoignage',
+				'edit_item'     => 'Modifier le témoignage',
 			),
 			'public'              => false,
 			'publicly_queryable'  => false,

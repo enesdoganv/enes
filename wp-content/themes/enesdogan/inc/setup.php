@@ -13,8 +13,6 @@ defined( 'ABSPATH' ) || exit;
  * Register theme supports and navigation menus.
  */
 function enesdogan_setup(): void {
-	load_theme_textdomain( 'enesdogan', ENESDOGAN_DIR . '/languages' );
-
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'automatic-feed-links' );
@@ -29,11 +27,23 @@ function enesdogan_setup(): void {
 	// WooCommerce — the gift card flow is rendered by our own templates.
 	add_theme_support( 'woocommerce' );
 
+	/*
+	 * These labels are plain strings, not __(), on purpose: they're
+	 * register_nav_menus() location names, visible only to the site admin in
+	 * Appearance > Menus, never on the front end. Translating them would call
+	 * __( ..., 'enesdogan' ) here on 'after_setup_theme' — before Polylang has
+	 * determined the request's language for this site's /en/, /tr/, /es/
+	 * subdirectory URLs (that happens on 'wp', see enesdogan_load_textdomain()
+	 * below). WordPress's just-in-time textdomain loading locks in whichever
+	 * locale is active on the *first* __( ..., 'enesdogan' ) call of the
+	 * request and caches it for every later call — so translating these three
+	 * admin-only labels was silently pinning the entire front end to French.
+	 */
 	register_nav_menus(
 		array(
-			'primary' => __( 'Menu principal', 'enesdogan' ),
-			'footer'  => __( 'Menu du pied de page', 'enesdogan' ),
-			'legal'   => __( 'Mentions légales', 'enesdogan' ),
+			'primary' => 'Menu principal',
+			'footer'  => 'Menu du pied de page',
+			'legal'   => 'Mentions légales',
 		)
 	);
 
@@ -68,6 +78,26 @@ function enesdogan_setup(): void {
 	add_image_size( 'enesdogan-wide-lg', 1280, 720, true );
 }
 add_action( 'after_setup_theme', 'enesdogan_setup' );
+
+/**
+ * Load the theme's translations.
+ *
+ * Deliberately NOT called from enesdogan_setup() on 'after_setup_theme':
+ * that fires before Polylang has filtered `locale` for the current request,
+ * so load_theme_textdomain() would always resolve to the site's default
+ * language (French) regardless of which language the page is actually in —
+ * every non-French page silently fell back to French strings.
+ *
+ * With this site's subdirectory URLs (/en/, /tr/, /es/), Polylang only
+ * determines the current language and registers its `locale` filter on the
+ * 'wp' action (PLL_Choose_Lang_Content::wp(), priority 5) — after the main
+ * query resolves. Even 'init' is too early. 'wp' at a later priority is the
+ * first point where get_locale() reliably reflects the page's language.
+ */
+function enesdogan_load_textdomain(): void {
+	load_theme_textdomain( 'enesdogan', ENESDOGAN_DIR . '/languages' );
+}
+add_action( 'wp', 'enesdogan_load_textdomain', 6 );
 
 /**
  * Generate sub-sizes as WebP.

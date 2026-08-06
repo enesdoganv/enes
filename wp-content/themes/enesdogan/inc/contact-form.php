@@ -30,9 +30,9 @@ function enesdogan_register_enquiries(): void {
 		ENESDOGAN_ENQUIRY_TYPE,
 		array(
 			'labels'              => array(
-				'name'          => __( 'Demandes', 'enesdogan' ),
-				'singular_name' => __( 'Demande', 'enesdogan' ),
-				'menu_name'     => __( 'Demandes', 'enesdogan' ),
+				'name'          => 'Demandes',
+				'singular_name' => 'Demande',
+				'menu_name'     => 'Demandes',
 			),
 			'public'              => false,
 			'publicly_queryable'  => false,

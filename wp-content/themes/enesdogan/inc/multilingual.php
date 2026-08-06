@@ -93,6 +93,10 @@ function enesdogan_register_pll_strings(): void {
 		'announcement_cta'    => (string) get_field( 'announcement_cta_label', 'option' ),
 		'footer_tagline'      => (string) get_field( 'footer_tagline', 'option' ),
 		'footer_copyright'    => (string) get_field( 'footer_copyright', 'option' ),
+		'contact_city'        => (string) get_field( 'contact_city', 'option' ),
+		'footer_cta_title'    => (string) get_field( 'footer_cta_title', 'option' ),
+		'footer_cta_text'     => (string) get_field( 'footer_cta_text', 'option' ),
+		'footer_cta_label'    => (string) get_field( 'footer_cta_label', 'option' ),
 	);
 
 	foreach ( $strings as $name => $value ) {
