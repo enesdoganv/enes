@@ -623,3 +623,17 @@ function enesdogan_schema_graph(): void {
 	);
 }
 add_action( 'wp_head', 'enesdogan_schema_graph', 20 );
+
+/**
+ * Suppress Rank Math's own JSON-LD output.
+ *
+ * Rank Math (now Pro) generates its own Organization/WebSite/WebPage/Person
+ * graph with the same @id fragments this file uses (#organization, #website,
+ * #webpage) but thinner data — no address, no service catalogue, no phone.
+ * Two competing @graph blocks sharing the same @id values is invalid JSON-LD;
+ * this theme's hand-built graph is the single source of truth, so Rank Math's
+ * copy is dropped entirely rather than left to fight it. Everything else
+ * Rank Math does (sitemap, redirections, 404 monitor, link suggestions) is
+ * unaffected — only its schema module is silenced.
+ */
+add_filter( 'rank_math/json_ld', '__return_empty_array', PHP_INT_MAX );
