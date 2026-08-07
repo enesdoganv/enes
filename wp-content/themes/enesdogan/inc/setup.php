@@ -100,6 +100,81 @@ function enesdogan_load_textdomain(): void {
 add_action( 'wp', 'enesdogan_load_textdomain', 6 );
 
 /**
+ * Fallback translation lookup for the 'enesdogan' domain.
+ *
+ * Even fixed to fire on 'wp' at the right priority (see above),
+ * load_theme_textdomain() was verified live to leave is_textdomain_loaded()
+ * false and __() returning the raw French source string on every locale —
+ * reproducible even with an explicit switch_to_locale() + manual
+ * load_theme_textdomain() call in isolation, so this is a WordPress/Polylang
+ * textdomain-registry interaction, not a hook-timing bug. The .mo files
+ * themselves parse correctly (confirmed via MO::import_from_file()); only
+ * the load_theme_textdomain() → WP_Textdomain_Registry → __() path fails to
+ * surface them. Rather than chase that further, parse the current
+ * language's .mo file directly and serve it through a gettext filter, which
+ * intercepts __()'s return value regardless of whether WordPress's own
+ * loader succeeded. Source strings are French, so fr needs no lookup table.
+ *
+ * This was invisible all evening because a failed lookup returns the
+ * original $text unchanged — which happens to already be the correct
+ * string on French pages. Every non-French page was silently showing
+ * French for every hardcoded UI string (buttons, labels, the skip link)
+ * while ACF field content translated fine, since that comes from
+ * per-language posts, not gettext.
+ */
+function enesdogan_gettext_fallback( string $translated, string $text, string $domain ): string {
+	if ( 'enesdogan' !== $domain ) {
+		return $translated;
+	}
+
+	static $mo_by_locale = array();
+
+	$lang = function_exists( 'pll_current_language' ) ? pll_current_language() : '';
+
+	if ( ! $lang || 'fr' === $lang ) {
+		return $translated;
+	}
+
+	$locales = array(
+		'en' => 'en_US',
+		'tr' => 'tr_TR',
+		'es' => 'es_ES',
+	);
+
+	$locale = $locales[ $lang ] ?? null;
+
+	if ( ! $locale ) {
+		return $translated;
+	}
+
+	if ( ! array_key_exists( $locale, $mo_by_locale ) ) {
+		$path = ENESDOGAN_DIR . "/languages/enesdogan-{$locale}.mo";
+		$mo   = null;
+
+		if ( is_readable( $path ) && class_exists( 'MO' ) ) {
+			$candidate = new MO();
+
+			if ( $candidate->import_from_file( $path ) ) {
+				$mo = $candidate;
+			}
+		}
+
+		$mo_by_locale[ $locale ] = $mo;
+	}
+
+	$mo = $mo_by_locale[ $locale ];
+
+	if ( ! $mo || ! isset( $mo->entries[ $text ] ) ) {
+		return $translated;
+	}
+
+	$entry = $mo->entries[ $text ]->translations[0] ?? '';
+
+	return '' !== $entry ? $entry : $translated;
+}
+add_filter( 'gettext_enesdogan', 'enesdogan_gettext_fallback', 10, 3 );
+
+/**
  * Generate sub-sizes as WebP.
  *
  * A photography site is almost entirely image bytes, and WebP carries the same
