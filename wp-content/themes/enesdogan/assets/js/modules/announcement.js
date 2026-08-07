@@ -46,6 +46,29 @@ export default function initAnnouncement() {
 
 	document.body.classList.add('has-announcement');
 
+	/*
+	 * --announce-h is a static guess (see 00-tokens.css) used only so the hero
+	 * has something to size against before this runs. The real bar height
+	 * varies with copy length, viewport width, and font swap, so anything
+	 * relying on the guess (the hero's calc(100vh - announce-h)) drifts out of
+	 * sync and either overflows or leaves a gap. Measure the actual bar and
+	 * keep the CSS variable pinned to it.
+	 */
+	function syncHeight() {
+		document.documentElement.style.setProperty('--announce-h', `${bar.offsetHeight}px`);
+	}
+
+	syncHeight();
+
+	if ('ResizeObserver' in window) {
+		new ResizeObserver(syncHeight).observe(bar);
+	} else {
+		window.addEventListener('resize', syncHeight);
+	}
+
+	// Custom fonts can swap in after the first measurement and change wrapping.
+	document.fonts?.ready?.then(syncHeight);
+
 	bar.querySelector('.announcement__dismiss')?.addEventListener('click', () => {
 		writeDismissed(campaign);
 		document.body.classList.remove('has-announcement');

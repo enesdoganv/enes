@@ -68,7 +68,9 @@ function sampleLuminance(img, box, region) {
 
 export default function initLogoContrast(header) {
 	const wordmark = header.querySelector('.wordmark');
-	const hero = document.querySelector('.hero');
+	// The homepage uses the `.hero` slideshow; every other page with a header
+	// banner (service, business, about) uses the single-image `.bio-banner`.
+	const hero = document.querySelector('.hero') || document.querySelector('.bio-banner');
 
 	if (!wordmark || !hero) {
 		return;
@@ -80,7 +82,7 @@ export default function initLogoContrast(header) {
 
 	function update() {
 		const slide = hero.querySelector('.hero__slide.is-active') || hero.querySelector('.hero__slide');
-		const img = slide && slide.querySelector('img');
+		const img = (slide && slide.querySelector('img')) || hero.querySelector('img');
 
 		if (!img) {
 			return;

@@ -63,22 +63,28 @@ if ( '' === trim( $enesdogan_suffix ) ) {
 	<header class="<?php echo esc_attr( implode( ' ', $enesdogan_header_classes ) ); ?>" id="site-header">
 		<div class="container site-header__inner">
 
+			<?php
+			$enesdogan_header_instagram = '';
+			if ( function_exists( 'get_field' ) ) {
+				foreach ( (array) get_field( 'social_links', 'option' ) as $enesdogan_header_social ) {
+					if ( 'Instagram' === ( $enesdogan_header_social['social_label'] ?? '' ) ) {
+						$enesdogan_header_instagram = (string) ( $enesdogan_header_social['social_url'] ?? '' );
+						break;
+					}
+				}
+			}
+			?>
 			<a class="wordmark" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 				<span class="wordmark__name"><?php echo esc_html( $enesdogan_name ); ?></span>
 				<span class="wordmark__suffix"><?php echo esc_html( $enesdogan_suffix ); ?></span>
 			</a>
 
-			<button
-				class="nav-toggle"
-				type="button"
-				aria-expanded="false"
-				aria-controls="nav-primary"
-			>
-				<span class="screen-reader-text"><?php esc_html_e( 'Ouvrir le menu', 'enesdogan' ); ?></span>
-				<span class="nav-toggle__bar" aria-hidden="true"></span>
-				<span class="nav-toggle__bar" aria-hidden="true"></span>
-				<span class="nav-toggle__bar" aria-hidden="true"></span>
-			</button>
+			<?php if ( '' !== $enesdogan_header_instagram ) : ?>
+				<a class="site-header__instagram" href="<?php echo esc_url( $enesdogan_header_instagram ); ?>" rel="noopener me" target="_blank">
+					<span class="screen-reader-text"><?php esc_html_e( 'Instagram', 'enesdogan' ); ?></span>
+					<?php enesdogan_social_icon( 'Instagram' ); ?>
+				</a>
+			<?php endif; ?>
 
 			<nav class="nav-primary" id="nav-primary" aria-label="<?php esc_attr_e( 'Navigation principale', 'enesdogan' ); ?>">
 				<?php
@@ -117,6 +123,18 @@ if ( '' === trim( $enesdogan_suffix ) ) {
 				endif;
 				?>
 			</nav>
+
+			<button
+				class="nav-toggle"
+				type="button"
+				aria-expanded="false"
+				aria-controls="nav-primary"
+			>
+				<span class="screen-reader-text"><?php esc_html_e( 'Ouvrir le menu', 'enesdogan' ); ?></span>
+				<span class="nav-toggle__bar" aria-hidden="true"></span>
+				<span class="nav-toggle__bar" aria-hidden="true"></span>
+				<span class="nav-toggle__bar" aria-hidden="true"></span>
+			</button>
 
 		</div>
 	</header>

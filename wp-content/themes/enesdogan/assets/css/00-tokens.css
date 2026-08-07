@@ -114,6 +114,6 @@
 /* The bar wraps to three lines once the copy no longer fits one. */
 @media (max-width: 47.9375em) {
 	:root {
-		--announce-h: 7.8125rem;
+		--announce-h: 6rem;
 	}
 }

@@ -227,12 +227,25 @@ function enesdogan_eyebrow( string $text ): void {
 function enesdogan_social_icon( string $label ): void {
 	$key = strtolower( trim( $label ) );
 
+	// Instagram renders as a thin outline (see below) rather than a filled
+	// path, so it's kept out of this filled-glyph table.
 	$paths = array(
-		'instagram' => 'M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1 0 18.6 12 6.6 6.6 0 0 0 12 5.4zm0 10.9A4.3 4.3 0 1 1 16.3 12 4.3 4.3 0 0 1 12 16.3zm6.9-11.1a1.55 1.55 0 1 1-1.55-1.55A1.55 1.55 0 0 1 18.9 5.2z',
 		'pinterest' => 'M12 2a10 10 0 0 0-3.6 19.3 9.6 9.6 0 0 1 .04-2.86c.18-.78 1.16-4.95 1.16-4.95a3.6 3.6 0 0 1-.3-1.47c0-1.38.8-2.4 1.8-2.4a1.25 1.25 0 0 1 1.26 1.4c0 .85-.55 2.13-.83 3.31a1.44 1.44 0 0 0 1.47 1.8c1.77 0 3.13-1.86 3.13-4.55a3.92 3.92 0 0 0-4.15-4.04 4.3 4.3 0 0 0-4.48 4.31 3.87 3.87 0 0 0 .74 2.27.3.3 0 0 1 .07.28c-.08.32-.25.98-.28 1.12-.05.18-.15.22-.34.13-1.25-.58-2.03-2.4-2.03-3.87 0-3.15 2.29-6.04 6.6-6.04a5.86 5.86 0 0 1 6.16 5.77c0 3.45-2.17 6.22-5.19 6.22a2.68 2.68 0 0 1-2.29-1.15l-.62 2.38a11.15 11.15 0 0 1-1.25 2.63A10 10 0 1 0 12 2z',
 		'linkedin'  => 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05a4.17 4.17 0 0 1 3.75-2.06c4 0 4.75 2.64 4.75 6.07V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.85V21h-4z',
 		'facebook'  => 'M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.55.45-1 1-1z',
 	);
+
+	if ( 'instagram' === $key ) {
+		// Thin outline instead of the solid glyph — stroke-width 1.5 rather
+		// than the usual 2 reads noticeably lighter next to the serif nav.
+		echo '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '
+			. 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+			. '<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>'
+			. '<path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>'
+			. '<line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>'
+			. '</svg>';
+		return;
+	}
 
 	$path = $paths[ $key ] ?? null;
 

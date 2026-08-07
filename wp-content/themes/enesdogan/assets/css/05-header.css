@@ -83,6 +83,53 @@
 	height: 100%;
 }
 
+/* --- Instagram + menu toggle --------------------------------------------
+ *
+ * The auto margin has to sit on instagram itself, not on nav: an auto margin
+ * absorbs exactly the free space and nothing more, so putting it on nav (the
+ * later item) only pushes nav away from instagram — it can't pull nav closer.
+ * Putting it on instagram instead means instagram absorbs the space on ITS
+ * left (moving away from the wordmark), while nav — with no auto margin of
+ * its own — packs up tight against whatever comes right before it.
+ *
+ * This is also why it works unchanged on mobile: nav-primary leaves the flow
+ * there (position:fixed overlay), so instagram is simply the last item left
+ * of the toggle, and the same left-auto-margin pulls the {instagram, toggle}
+ * pair to the right edge together.
+ */
+
+.site-header__instagram {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;   /* 44px touch target */
+	height: 2.75rem;
+	margin-left: auto;
+	color: inherit;   /* follows the header's light/dark state, same as the nav-toggle bars */
+	transition: opacity var(--dur-hover) var(--ease-hover);
+}
+
+/*
+ * Desktop only: pull the touch target's own padding in so the icon's visual
+ * edge (not the invisible 44px box around it) is what actually sits flush
+ * against "À propos".
+ */
+@media (min-width: 62em) {
+	.site-header__instagram {
+		margin-right: -0.9rem;
+	}
+}
+
+.site-header__instagram:hover,
+.site-header__instagram:focus-visible {
+	opacity: 0.7;
+}
+
+.site-header__instagram svg {
+	width: 1.4rem;
+	height: 1.4rem;
+}
+
 /* --- Two-tier centred wordmark ---------------------------------------- */
 
 /*
@@ -130,6 +177,20 @@
 }
 
 /* --- Primary navigation ------------------------------------------------ */
+
+/*
+ * `nav-primary` wraps both the menu <ul> and the language-switcher <ul>. Left
+ * as a plain block element, the switcher fell onto its own line and, being a
+ * block child, stretched to the menu's full width — landing it visually under
+ * "Prestations" instead of after the last menu item, and leaving a dead gap
+ * before the Instagram icon that follows. Row layout keeps both in one line.
+ */
+@media (min-width: 62em) {
+	.nav-primary {
+		display: flex;
+		align-items: center;
+	}
+}
 
 .nav-primary > ul {
 	display: flex;
@@ -264,6 +325,14 @@
 
 .nav-toggle {
 	display: none;
+	/*
+	 * The overlay menu (.nav-primary, z-index: var(--z-overlay-menu)) is this
+	 * button's sibling and covers the full viewport including the header, so
+	 * without its own higher z-index the toggle would be painted over and
+	 * unreachable — leaving no way to close the menu once it's open.
+	 */
+	position: relative;
+	z-index: calc(var(--z-overlay-menu) + 1);
 	flex-direction: column;
 	justify-content: center;
 	gap: 5px;
@@ -324,6 +393,16 @@
 	.nav-primary.is-open {
 		opacity: 1;
 		visibility: visible;
+	}
+
+	/*
+	 * The toggle normally follows the header's hero state (white over a photo).
+	 * The overlay it opens is always a light panel, so on hero pages that left
+	 * the bars white-on-white and invisible — force them dark while open,
+	 * regardless of what's behind the header.
+	 */
+	.nav-primary.is-open ~ .nav-toggle {
+		color: var(--c-ink);
 	}
 
 	.nav-primary > ul {

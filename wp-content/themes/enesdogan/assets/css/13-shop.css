@@ -205,3 +205,239 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+
+/* --- WooCommerce Bookings: reskin the plugin's default jQuery UI calendar
+ * and time-slot picker to match the site instead of the stock plugin look
+ * (grey gradient header, bright green/red states, PNG arrow sprites). All
+ * selectors mirror the plugin's own scoping so specificity wins without
+ * fighting its !important background-color rules. ------------------------- */
+
+.wc-bookings-booking-form {
+	border: 1px solid var(--c-rule);
+	padding: 1.5rem 1.5rem 0.5rem;
+	margin: 0 0 1.5rem;
+}
+
+.wc-bookings-date-picker-timezone-block {
+	font-family: var(--font-ui);
+	font-size: 0.875rem;
+	color: var(--c-muted);
+}
+
+.wc-bookings-date-picker .ui-widget-content {
+	border: 1px solid var(--c-rule);
+	box-shadow: none;
+}
+
+.wc-bookings-date-picker .ui-datepicker-header {
+	background: var(--c-bg);
+	background-image: none;
+	border: 0;
+	border-bottom: 1px solid var(--c-rule);
+	color: var(--c-ink);
+	border-radius: 0;
+}
+
+.wc-bookings-date-picker .ui-datepicker-header .ui-state-hover {
+	background: transparent;
+}
+
+.wc-bookings-date-picker .ui-datepicker .ui-datepicker-title {
+	font-family: var(--font-display);
+	font-size: 1rem;
+	font-weight: 400;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.wc-bookings-date-picker .ui-datepicker .ui-datepicker-prev,
+.wc-bookings-date-picker .ui-datepicker .ui-datepicker-next {
+	background: transparent;
+	top: 0;
+	height: 100%;
+}
+
+.wc-bookings-date-picker .ui-datepicker .ui-datepicker-prev.ui-state-hover,
+.wc-bookings-date-picker .ui-datepicker .ui-datepicker-next.ui-state-hover {
+	background: transparent;
+	opacity: 0.6;
+}
+
+/* Swap the plugin's PNG sprite arrows for simple text chevrons. */
+.wc-bookings-date-picker .ui-icon-circle-triangle-e,
+.wc-bookings-date-picker .ui-icon-circle-triangle-w {
+	background-image: none !important;
+	text-indent: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--c-ink);
+	font-size: 0.875rem;
+}
+
+.wc-bookings-date-picker .ui-icon-circle-triangle-e::before {
+	content: "\2192";
+}
+
+.wc-bookings-date-picker .ui-icon-circle-triangle-w::before {
+	content: "\2190";
+}
+
+.wc-bookings-date-picker .ui-datepicker th {
+	color: var(--c-muted);
+	background: var(--c-bg);
+	border-top: 1px solid var(--c-rule);
+	font-family: var(--font-ui);
+	font-size: 0.6875rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	font-weight: 400;
+}
+
+.wc-bookings-date-picker .ui-datepicker td {
+	background: var(--c-bg);
+	border-top: 1px solid var(--c-rule);
+	border-right: 1px solid var(--c-rule);
+}
+
+.wc-bookings-date-picker .ui-datepicker td .ui-state-default {
+	color: var(--c-ink);
+	font-family: var(--font-ui);
+	font-weight: 400;
+}
+
+.wc-bookings-date-picker .ui-datepicker td.ui-datepicker-other-month {
+	background: var(--c-rule-faint) !important;
+}
+
+/* Bookable days: the site's own button colour rather than plugin green. */
+.wc-bookings-date-picker .ui-datepicker td.bookable a,
+.wc-bookings-date-picker .ui-datepicker td.partial_booked a,
+.wc-bookings-date-picker .ui-datepicker td.bookable-range .ui-state-default {
+	background: var(--c-button-bg) !important;
+	color: var(--c-button-fg) !important;
+	text-shadow: none !important;
+	border-color: transparent !important;
+}
+
+.wc-bookings-date-picker .ui-datepicker td.ui-datepicker-current-day a {
+	background: var(--c-ink) !important;
+}
+
+/* Unavailable days: muted grey instead of alarming red. */
+.wc-bookings-date-picker .ui-datepicker td.fully_booked:not(.not_bookable_by_rules) span,
+.wc-bookings-date-picker .ui-datepicker td.fully_booked:not(.not_bookable_by_rules) a {
+	background: var(--c-rule) !important;
+	color: var(--c-muted) !important;
+	text-shadow: none !important;
+}
+
+.wc-bookings-date-picker .ui-datepicker td a.ui-state-active {
+	background: var(--c-heart) !important;
+	color: var(--c-bg) !important;
+	text-decoration: none !important;
+}
+
+.wc-bookings-date-picker .ui-datepicker .ui-state-disabled {
+	opacity: 0.4;
+}
+
+/* --- Time-slot list once a date is picked -------------------------------- */
+
+.wc-bookings-booking-form .block-picker li a {
+	font-family: var(--font-ui);
+	font-size: 0.9375rem;
+	border: 1px solid var(--c-rule);
+}
+
+.wc-bookings-booking-form .block-picker li:nth-child(odd) a,
+.wc-bookings-booking-form .block-picker li:nth-child(even) a {
+	background: var(--c-bg);
+	color: var(--c-ink);
+}
+
+.wc-bookings-booking-form .block-picker li:nth-child(odd) a:hover,
+.wc-bookings-booking-form .block-picker li:nth-child(odd) a:focus,
+.wc-bookings-booking-form .block-picker li:nth-child(even) a:hover,
+.wc-bookings-booking-form .block-picker li:nth-child(even) a:focus,
+.wc-bookings-booking-form .block-picker li a.selected {
+	background: var(--c-button-bg) !important;
+	color: var(--c-button-fg) !important;
+}
+
+.wc-bookings-booking-form .block-picker li.fully_booked a,
+.wc-bookings-booking-form .block-picker li.fully_booked a.selected {
+	background: var(--c-rule) !important;
+	color: var(--c-muted) !important;
+	text-shadow: none !important;
+	opacity: 1;
+}
+
+/* --- Cost summary panel -------------------------------------------------- */
+
+.wc-bookings-booking-form .wc-bookings-booking-cost {
+	background: var(--c-rule-faint);
+	border-top: 1px solid var(--c-rule);
+	font-family: var(--font-ui);
+}
+
+.wc-bookings-booking-form .wc-bookings-booking-cost .booking-cost-label {
+	font-family: var(--font-display);
+	color: var(--c-ink);
+}
+
+/* --- Complianz cookie consent modal: match the site instead of the plugin's
+ * default blue-button, rounded-corner look. The plugin exposes its palette
+ * as CSS custom properties (see cookiebanner.css :root), so overriding the
+ * variables is enough — no selector fights needed. -------------------- */
+
+.cmplz-cookiebanner {
+	--cmplz_banner_width: 420px;
+	--cmplz_banner_background_color: var(--c-bg);
+	--cmplz_banner_border_color: var(--c-rule);
+	--cmplz_banner_border_radius: 0px;
+	--cmplz_text_color: var(--c-body);
+	--cmplz_hyperlink_color: var(--c-ink);
+	--cmplz_title_font_size: 0.9375rem;
+	--cmplz_text_font_size: 0.75rem;
+	--cmplz_link_font_size: 0.75rem;
+	--cmplz_category_body_font_size: 0.75rem;
+	--cmplz_button_accept_background_color: var(--c-button-bg);
+	--cmplz_button_accept_border_color: var(--c-button-bg);
+	--cmplz_button_accept_text_color: var(--c-button-fg);
+	--cmplz_button_deny_background_color: var(--c-bg);
+	--cmplz_button_deny_border_color: var(--c-rule);
+	--cmplz_button_deny_text_color: var(--c-ink);
+	--cmplz_button_settings_background_color: var(--c-bg);
+	--cmplz_button_settings_border_color: var(--c-rule);
+	--cmplz_button_settings_text_color: var(--c-ink);
+	--cmplz_button_border_radius: 0px;
+	--cmplz_button_font_size: 0.75rem;
+	font-family: var(--font-ui);
+	padding: 0.75rem 1rem !important;
+}
+
+.cmplz-cookiebanner .cmplz-buttons .cmplz-btn {
+	padding: 0.5rem 0.75rem !important;
+	min-height: 0 !important;
+}
+
+.cmplz-cookiebanner .cmplz-header .cmplz-close {
+	transform: scale(0.75);
+}
+
+.cmplz-cookiebanner .cmplz-header .cmplz-title {
+	font-family: var(--font-display);
+	letter-spacing: 0.02em;
+}
+
+.cmplz-cookiebanner .cmplz-buttons .cmplz-btn {
+	font-family: var(--font-ui);
+	letter-spacing: 0.02em;
+	transition: opacity var(--dur-hover) var(--ease-hover);
+}
+
+.cmplz-cookiebanner .cmplz-buttons .cmplz-btn:hover {
+	opacity: 0.8;
+}
