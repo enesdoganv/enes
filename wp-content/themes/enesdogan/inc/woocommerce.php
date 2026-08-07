@@ -2,12 +2,18 @@
 /**
  * WooCommerce: the gift card product and its checkout data.
  *
- * Behaviour:
- *   - Preset amounts and the custom-amount floor/ceiling come from theme
- *     settings, not from constants, so they stay editable.
- *   - The chosen amount overrides the cart item price.
- *   - Recipient name, recipient e-mail and an optional message are captured on
- *     the product page, carried through the cart, and stored on the order.
+ * The purchase-side UI below (amount picker, recipient capture, price
+ * override) was this theme's own build, done before the site had any way to
+ * actually issue a redeemable code — it could sell a gift card but never
+ * deliver one. The official WooCommerce Gift Cards plugin (WC_GC) closes
+ * that gap: real code generation, email delivery, and checkout redemption.
+ * It works to a different model, though — fixed-price product variations,
+ * not a free-typed amount — and it needs to own the product's frontend form
+ * to know who to send the code to. Running both at once would let a
+ * customer pay through our flow while the plugin never saw a purchase to
+ * issue a code for. So this file's whole custom flow is gated behind
+ * WC_GC_Gift_Card_Product's absence: if the official plugin is active, get
+ * out of its way entirely.
  *
  * No payment gateway is configured here. Real credentials belong in wp-admin.
  *
@@ -17,6 +23,15 @@
 declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
+
+/**
+ * True once the official WooCommerce Gift Cards plugin is active — see the
+ * file docblock above for why this theme's own gift card flow steps aside
+ * when it is.
+ */
+function enesdogan_giftcard_plugin_active(): bool {
+	return class_exists( 'WC_GC_Gift_Card_Product' );
+}
 
 /**
  * Replace WooCommerce's default page wrappers with our own container, and drop
@@ -178,7 +193,9 @@ function enesdogan_giftcard_fields(): void {
 	</fieldset>
 	<?php
 }
-add_action( 'woocommerce_before_add_to_cart_button', 'enesdogan_giftcard_fields' );
+if ( ! enesdogan_giftcard_plugin_active() ) {
+	add_action( 'woocommerce_before_add_to_cart_button', 'enesdogan_giftcard_fields' );
+}
 
 /**
  * Resolve the submitted amount, clamped to the configured range.
@@ -250,7 +267,9 @@ function enesdogan_validate_giftcard( $passed, $product_id ) {
 
 	return $passed;
 }
-add_filter( 'woocommerce_add_to_cart_validation', 'enesdogan_validate_giftcard', 10, 2 );
+if ( ! enesdogan_giftcard_plugin_active() ) {
+	add_filter( 'woocommerce_add_to_cart_validation', 'enesdogan_validate_giftcard', 10, 2 );
+}
 
 /**
  * Attach the gift card data to the cart item.
@@ -282,7 +301,9 @@ function enesdogan_add_giftcard_cart_data( $cart_item_data, $product_id ) {
 
 	return $cart_item_data;
 }
-add_filter( 'woocommerce_add_cart_item_data', 'enesdogan_add_giftcard_cart_data', 10, 2 );
+if ( ! enesdogan_giftcard_plugin_active() ) {
+	add_filter( 'woocommerce_add_cart_item_data', 'enesdogan_add_giftcard_cart_data', 10, 2 );
+}
 
 /**
  * Apply the chosen amount as the line price.
@@ -302,7 +323,9 @@ function enesdogan_apply_giftcard_price( $cart ): void {
 		$item['data']->set_price( (float) $item['enesdogan_giftcard']['amount'] );
 	}
 }
-add_action( 'woocommerce_before_calculate_totals', 'enesdogan_apply_giftcard_price', 20 );
+if ( ! enesdogan_giftcard_plugin_active() ) {
+	add_action( 'woocommerce_before_calculate_totals', 'enesdogan_apply_giftcard_price', 20 );
+}
 
 /**
  * Show the gift card details in the cart and checkout line items.
@@ -336,7 +359,9 @@ function enesdogan_display_giftcard_cart_data( $item_data, $cart_item ) {
 
 	return $item_data;
 }
-add_filter( 'woocommerce_get_item_data', 'enesdogan_display_giftcard_cart_data', 10, 2 );
+if ( ! enesdogan_giftcard_plugin_active() ) {
+	add_filter( 'woocommerce_get_item_data', 'enesdogan_display_giftcard_cart_data', 10, 2 );
+}
 
 /**
  * Persist the gift card data on the order line item.
@@ -363,7 +388,9 @@ function enesdogan_store_giftcard_on_order( $item, $cart_item_key, $values ): vo
 	// Machine-readable copy for any later fulfilment automation.
 	$item->add_meta_data( '_enesdogan_giftcard', $data, true );
 }
-add_action( 'woocommerce_checkout_create_order_line_item', 'enesdogan_store_giftcard_on_order', 10, 3 );
+if ( ! enesdogan_giftcard_plugin_active() ) {
+	add_action( 'woocommerce_checkout_create_order_line_item', 'enesdogan_store_giftcard_on_order', 10, 3 );
+}
 
 /**
  * A gift card is delivered by e-mail — never ask for a shipping address.
@@ -385,4 +412,6 @@ function enesdogan_giftcard_is_virtual(): void {
 		return false;
 	} );
 }
-add_action( 'wp', 'enesdogan_giftcard_is_virtual' );
+if ( ! enesdogan_giftcard_plugin_active() ) {
+	add_action( 'wp', 'enesdogan_giftcard_is_virtual' );
+}
