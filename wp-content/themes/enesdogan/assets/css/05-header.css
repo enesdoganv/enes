@@ -107,6 +107,17 @@
 	margin-left: auto;
 	color: inherit;   /* follows the header's light/dark state, same as the nav-toggle bars */
 	transition: opacity var(--dur-hover) var(--ease-hover);
+	/*
+	 * The row centres every item on the wordmark's full two-line box, but
+	 * that box's midpoint falls in the gap between "ENES DOGAN" and the
+	 * quieter "PHOTOGRAPHY" line below it — not on the name itself, which is
+	 * what the eye actually reads as "the logo". Centering on the block was
+	 * nudging the icon (and the toggle, so the pair stays aligned with each
+	 * other) visibly low against it. Shift up to the name line's own centre
+	 * instead — same offset on mobile, since the wordmark doesn't resize
+	 * there.
+	 */
+	transform: translateY(-0.47rem);
 }
 
 /*
@@ -338,6 +349,9 @@
 	gap: 5px;
 	width: 2.75rem;   /* 44px touch target */
 	height: 2.75rem;
+	/* Keeps the toggle level with the Instagram icon — see the comment on
+	   .site-header__instagram for why both need this. */
+	transform: translateY(-0.47rem);
 	padding: 0;
 	border: 0;
 	background: none;
