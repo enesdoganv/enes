@@ -415,3 +415,56 @@ function enesdogan_giftcard_is_virtual(): void {
 if ( ! enesdogan_giftcard_plugin_active() ) {
 	add_action( 'wp', 'enesdogan_giftcard_is_virtual' );
 }
+
+/**
+ * Translate the official plugin's purchase-form strings.
+ *
+ * WC_GC ships no fr/tr/es .mo files, so its own text domain falls back to the
+ * raw English source on every non-English storefront — "To", "From",
+ * "Delivery Date" sitting untranslated on an otherwise fully localised French
+ * checkout. Filtering its specific textdomain here is cheaper than shipping
+ * and maintaining full .mo files for four strings.
+ */
+function enesdogan_translate_giftcard_strings( string $translated, string $text, string $domain ): string {
+	if ( 'woocommerce-gift-cards' !== $domain ) {
+		return $translated;
+	}
+
+	$lang = function_exists( 'pll_current_language' ) ? pll_current_language() : 'fr';
+
+	$strings = array(
+		'fr' => array(
+			'To'                                                       => 'Destinataire',
+			'From'                                                     => 'De la part de',
+			'Message'                                                  => 'Message',
+			'Delivery Date'                                            => 'Date de livraison',
+			'Now'                                                      => 'Maintenant',
+			'Enter your name.'                                         => 'Entrez votre nom.',
+			'Add your message (optional).'                             => 'Ajoutez votre message (facultatif).',
+			'Enter gift card recipient emails, separated by comma (%s)' => 'Entrez les e-mails des destinataires, séparés par une virgule (%s)',
+		),
+		'tr' => array(
+			'To'                                                       => 'Alıcı',
+			'From'                                                     => 'Gönderen',
+			'Message'                                                  => 'Mesaj',
+			'Delivery Date'                                            => 'Teslim Tarihi',
+			'Now'                                                      => 'Şimdi',
+			'Enter your name.'                                         => 'Adınızı girin.',
+			'Add your message (optional).'                             => 'Mesajınızı ekleyin (isteğe bağlı).',
+			'Enter gift card recipient emails, separated by comma (%s)' => 'Alıcıların e-posta adreslerini virgülle ayırarak girin (%s)',
+		),
+		'es' => array(
+			'To'                                                       => 'Para',
+			'From'                                                     => 'De parte de',
+			'Message'                                                  => 'Mensaje',
+			'Delivery Date'                                            => 'Fecha de entrega',
+			'Now'                                                      => 'Ahora',
+			'Enter your name.'                                         => 'Introduce tu nombre.',
+			'Add your message (optional).'                             => 'Añade tu mensaje (opcional).',
+			'Enter gift card recipient emails, separated by comma (%s)' => 'Introduce los correos de los destinatarios, separados por comas (%s)',
+		),
+	);
+
+	return $strings[ $lang ][ $text ] ?? $translated;
+}
+add_filter( 'gettext_woocommerce-gift-cards', 'enesdogan_translate_giftcard_strings', 10, 3 );
