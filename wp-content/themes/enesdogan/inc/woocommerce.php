@@ -430,7 +430,7 @@ function enesdogan_translate_giftcard_strings( string $translated, string $text,
 		return $translated;
 	}
 
-	$lang = function_exists( 'pll_current_language' ) ? pll_current_language() : 'fr';
+	$lang = ( function_exists( 'pll_current_language' ) ? pll_current_language() : '' ) ?: 'fr';
 
 	$strings = array(
 		'fr' => array(
@@ -442,6 +442,9 @@ function enesdogan_translate_giftcard_strings( string $translated, string $text,
 			'Enter your name.'                                         => 'Entrez votre nom.',
 			'Add your message (optional).'                             => 'Ajoutez votre message (facultatif).',
 			'Enter gift card recipient emails, separated by comma (%s)' => 'Entrez les e-mails des destinataires, séparés par une virgule (%s)',
+			// The "gift card received" email — the actual recipient's touchpoint.
+			'Hooray!'                                                  => 'Bonne nouvelle !',
+			'Thanks for shopping with us.'                             => 'Merci pour votre confiance.',
 		),
 		'tr' => array(
 			'To'                                                       => 'Alıcı',
@@ -452,6 +455,8 @@ function enesdogan_translate_giftcard_strings( string $translated, string $text,
 			'Enter your name.'                                         => 'Adınızı girin.',
 			'Add your message (optional).'                             => 'Mesajınızı ekleyin (isteğe bağlı).',
 			'Enter gift card recipient emails, separated by comma (%s)' => 'Alıcıların e-posta adreslerini virgülle ayırarak girin (%s)',
+			'Hooray!'                                                  => 'Harika haber!',
+			'Thanks for shopping with us.'                             => 'Bizi tercih ettiğiniz için teşekkürler.',
 		),
 		'es' => array(
 			'To'                                                       => 'Para',
@@ -462,9 +467,66 @@ function enesdogan_translate_giftcard_strings( string $translated, string $text,
 			'Enter your name.'                                         => 'Introduce tu nombre.',
 			'Add your message (optional).'                             => 'Añade tu mensaje (opcional).',
 			'Enter gift card recipient emails, separated by comma (%s)' => 'Introduce los correos de los destinatarios, separados por comas (%s)',
+			'Hooray!'                                                  => '¡Buenas noticias!',
+			'Thanks for shopping with us.'                             => 'Gracias por confiar en nosotros.',
 		),
 	);
 
 	return $strings[ $lang ][ $text ] ?? $translated;
 }
 add_filter( 'gettext_woocommerce-gift-cards', 'enesdogan_translate_giftcard_strings', 10, 3 );
+
+/**
+ * Translate the official plugin's context-qualified strings (esc_html_x()).
+ *
+ * The "gift card received" email — the one the recipient actually opens —
+ * builds its amount/redeem/expiry copy with esc_html_x(), which fires
+ * gettext_with_context rather than plain gettext. Same missing-.mo problem
+ * as enesdogan_translate_giftcard_strings() above, different hook.
+ */
+function enesdogan_translate_giftcard_strings_with_context( string $translated, string $text, string $context, string $domain ): string {
+	if ( 'woocommerce-gift-cards' !== $domain || 'Email gift card received' !== $context ) {
+		return $translated;
+	}
+
+	$lang = ( function_exists( 'pll_current_language' ) ? pll_current_language() : '' ) ?: 'fr';
+
+	$strings = array(
+		'fr' => array(
+			'Amount %s'                  => 'Montant %s',
+			'Code: %s'                   => 'Code : %s',
+			'Expires on %s'               => 'Expire le %s',
+			'Amount'                      => 'Montant',
+			'Remaining amount'            => 'Solde restant',
+			'Add to your Account'         => 'Ajouter à mon compte',
+			'or'                          => 'ou',
+			'Use this code at checkout'   => 'Utilisez ce code lors du paiement',
+			'Shop Now'                    => 'Découvrir',
+		),
+		'tr' => array(
+			'Amount %s'                  => 'Tutar %s',
+			'Code: %s'                   => 'Kod: %s',
+			'Expires on %s'               => 'Son kullanma tarihi: %s',
+			'Amount'                      => 'Tutar',
+			'Remaining amount'            => 'Kalan bakiye',
+			'Add to your Account'         => 'Hesabıma ekle',
+			'or'                          => 'veya',
+			'Use this code at checkout'   => 'Ödeme sırasında bu kodu kullanın',
+			'Shop Now'                    => 'Keşfet',
+		),
+		'es' => array(
+			'Amount %s'                  => 'Importe %s',
+			'Code: %s'                   => 'Código: %s',
+			'Expires on %s'               => 'Caduca el %s',
+			'Amount'                      => 'Importe',
+			'Remaining amount'            => 'Saldo restante',
+			'Add to your Account'         => 'Añadir a mi cuenta',
+			'or'                          => 'o',
+			'Use this code at checkout'   => 'Usa este código al pagar',
+			'Shop Now'                    => 'Descubrir',
+		),
+	);
+
+	return $strings[ $lang ][ $text ] ?? $translated;
+}
+add_filter( 'gettext_with_context_woocommerce-gift-cards', 'enesdogan_translate_giftcard_strings_with_context', 10, 4 );
