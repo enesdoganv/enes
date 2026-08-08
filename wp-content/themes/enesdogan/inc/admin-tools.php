@@ -423,3 +423,159 @@ function enesdogan_media_category_filter_query( WP_Query $query ): void {
 	}
 }
 add_action( 'pre_get_posts', 'enesdogan_media_category_filter_query' );
+
+/*
+ * --- List-table columns for Pages and Media ------------------------------
+ *
+ * With 128 pages across four languages, the stock Pages table (title, author,
+ * date) tells an editor almost nothing: which template a page runs, what it
+ * sits under, and which photo it leads with are all invisible until you open
+ * it. Same story in the media library, where the one field that matters most
+ * for SEO and screen readers — the alt text — is only visible one attachment
+ * at a time.
+ *
+ * Admin Columns Pro is installed and is meant to cover exactly this, but its
+ * settings screen cannot persist a column layout in this build: every save
+ * leaves its `wp_admin_columns` table empty and the Save button inert. These
+ * four hooks are WordPress core, need no plugin, and cost nothing to keep —
+ * so the capability survives regardless of what happens to that plugin.
+ */
+
+/**
+ * Add Featured Image, Template and Parent to the Pages table.
+ *
+ * @param array<string,string> $columns
+ * @return array<string,string>
+ */
+function enesdogan_page_columns( array $columns ): array {
+	$insert = array(
+		'enesdogan_thumb'    => __( 'Image', 'enesdogan' ),
+		'enesdogan_template' => __( 'Modèle', 'enesdogan' ),
+		'enesdogan_parent'   => __( 'Parent', 'enesdogan' ),
+	);
+
+	/*
+	 * Rebuilt rather than appended: the language flags Polylang adds and the
+	 * SEO columns Rank Math adds both belong to the right of these, and a
+	 * plain array_merge would bury the new columns behind them.
+	 */
+	$out = array();
+
+	foreach ( $columns as $key => $label ) {
+		$out[ $key ] = $label;
+
+		if ( 'title' === $key ) {
+			$out = array_merge( $out, $insert );
+		}
+	}
+
+	// 'title' is always present on the pages table, but never assume.
+	return $out === $columns ? array_merge( $columns, $insert ) : $out;
+}
+add_filter( 'manage_pages_columns', 'enesdogan_page_columns' );
+
+/**
+ * Render the Pages columns added above.
+ */
+function enesdogan_page_column_content( string $column, int $post_id ): void {
+	switch ( $column ) {
+		case 'enesdogan_thumb':
+			$thumb_id = (int) get_post_thumbnail_id( $post_id );
+
+			/*
+			 * These pages are ACF-driven: most never set a featured image and
+			 * lead with the first hero slide instead. Fall back to it so the
+			 * column shows what the visitor actually sees.
+			 */
+			if ( ! $thumb_id && function_exists( 'get_field' ) ) {
+				$slides = get_field( 'page_slides', $post_id );
+
+				if ( is_array( $slides ) && isset( $slides[0]['page_slides_image'] ) ) {
+					$thumb_id = (int) $slides[0]['page_slides_image'];
+				}
+			}
+
+			if ( $thumb_id ) {
+				echo wp_get_attachment_image( $thumb_id, array( 60, 60 ), false, array( 'style' => 'width:60px;height:60px;object-fit:cover;' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			} else {
+				echo '<span aria-hidden="true">—</span>';
+			}
+			break;
+
+		case 'enesdogan_template':
+			$template = (string) get_page_template_slug( $post_id );
+
+			if ( '' === $template ) {
+				echo '<span aria-hidden="true">—</span>';
+				break;
+			}
+
+			// Show the human name the editor picked, not the file path.
+			$templates = wp_get_theme()->get_page_templates( get_post( $post_id ) );
+
+			echo esc_html( $templates[ $template ] ?? $template );
+			break;
+
+		case 'enesdogan_parent':
+			$parent_id = wp_get_post_parent_id( $post_id );
+
+			echo $parent_id
+				? esc_html( (string) get_the_title( $parent_id ) )
+				: '<span aria-hidden="true">—</span>';
+			break;
+	}
+}
+add_action( 'manage_pages_custom_column', 'enesdogan_page_column_content', 10, 2 );
+
+/**
+ * Add Alt text and Dimensions to the Media library table.
+ *
+ * @param array<string,string> $columns
+ * @return array<string,string>
+ */
+function enesdogan_media_columns( array $columns ): array {
+	$columns['enesdogan_alt']  = __( 'Texte alternatif', 'enesdogan' );
+	$columns['enesdogan_dims'] = __( 'Dimensions', 'enesdogan' );
+
+	return $columns;
+}
+add_filter( 'manage_media_columns', 'enesdogan_media_columns' );
+
+/**
+ * Render the Media columns added above.
+ */
+function enesdogan_media_column_content( string $column, int $post_id ): void {
+	switch ( $column ) {
+		case 'enesdogan_alt':
+			$alt = trim( (string) get_post_meta( $post_id, '_wp_attachment_image_alt', true ) );
+
+			if ( '' !== $alt ) {
+				echo esc_html( $alt );
+				break;
+			}
+
+			/*
+			 * Missing alt text is the whole reason this column exists, so it
+			 * is called out rather than left as an easily-skimmed blank. Only
+			 * for images: an alt on a PDF or a video would mean nothing.
+			 */
+			if ( wp_attachment_is_image( $post_id ) ) {
+				printf(
+					'<strong style="color:#b32d2e;">%s</strong>',
+					esc_html__( 'Manquant', 'enesdogan' )
+				);
+			} else {
+				echo '<span aria-hidden="true">—</span>';
+			}
+			break;
+
+		case 'enesdogan_dims':
+			$meta = wp_get_attachment_metadata( $post_id );
+
+			echo isset( $meta['width'], $meta['height'] )
+				? esc_html( sprintf( '%d × %d', (int) $meta['width'], (int) $meta['height'] ) )
+				: '<span aria-hidden="true">—</span>';
+			break;
+	}
+}
+add_action( 'manage_media_custom_column', 'enesdogan_media_column_content', 10, 2 );
