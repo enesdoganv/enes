@@ -208,6 +208,27 @@ function enesdogan_page_url_by_template( string $template ): string {
 }
 
 /**
+ * The site tagline, translated.
+ *
+ * get_bloginfo( 'description' ) is a single WordPress option — one French
+ * string shared by every language, not something Polylang's string
+ * translation covers automatically — so it was surfacing untranslated on
+ * every EN/TR/ES page that reads it (the homepage's screen-reader-only h1,
+ * and the WebSite schema's JSON-LD description).
+ */
+function enesdogan_site_tagline(): string {
+	$fr = (string) get_bloginfo( 'description' );
+
+	$translations = array(
+		'en' => 'Couple and family photographer in Paris',
+		'tr' => "Paris'te çift ve aile fotoğrafçısı",
+		'es' => 'Fotógrafo de pareja y familia en París',
+	);
+
+	return $translations[ enesdogan_current_language() ] ?? $fr;
+}
+
+/**
  * Swap an internal URL for its Polylang translation in the current language.
  *
  * ACF options fields (announcement CTA, etc.) store one raw URL shared by

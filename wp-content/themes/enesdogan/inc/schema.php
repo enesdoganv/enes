@@ -335,7 +335,7 @@ function enesdogan_schema_website(): array {
 		'@id'           => enesdogan_schema_id( 'website' ),
 		'url'           => home_url( '/' ),
 		'name'          => get_bloginfo( 'name' ),
-		'description'   => get_bloginfo( 'description' ),
+		'description'   => enesdogan_site_tagline(),
 		'publisher'     => array( '@id' => enesdogan_schema_id( 'organization' ) ),
 		'inLanguage'    => get_bloginfo( 'language' ),
 	);

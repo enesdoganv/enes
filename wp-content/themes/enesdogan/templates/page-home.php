@@ -26,7 +26,7 @@ get_header();
  */
 printf(
 	'<h1 class="screen-reader-text">%s</h1>',
-	esc_html( get_bloginfo( 'description' ) ?: get_the_title() )
+	esc_html( enesdogan_site_tagline() ?: get_the_title() )
 );
 
 get_template_part(
