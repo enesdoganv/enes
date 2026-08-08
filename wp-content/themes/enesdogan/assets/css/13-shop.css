@@ -241,6 +241,87 @@
 	}
 }
 
+/* --- "Related products" / upsell card grid ------------------------------
+ * Left entirely to WooCommerce's own float-based defaults before this: every
+ * card floated at a fixed percentage width with no shared row height, so a
+ * two-line title on one card and a three-line title on the next threw their
+ * "Lire la suite" buttons out of alignment with each other. */
+
+.related.products ul.products::before,
+.related.products ul.products::after,
+.related.products > ul::before,
+.related.products > ul::after {
+	/* WooCommerce's own stylesheet clears these floats the old way — a
+	 * `content:" "; display:table;` pair. Harmless under its original float
+	 * layout, but under a grid container an unclosed pseudo-element with
+	 * content still counts as a real grid item: it was claiming the grid's
+	 * first cell and pushing every actual card over by one column. */
+	content: none;
+	display: none;
+}
+
+.related.products ul.products,
+.related.products > ul {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 2rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+@media (max-width: 61.9375em) {
+	.related.products ul.products,
+	.related.products > ul {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 34.375em) {
+	.related.products ul.products,
+	.related.products > ul {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.related.products ul.products li.product,
+.related.products > ul li.product {
+	display: flex;
+	flex-direction: column;
+	width: auto;
+	float: none;
+	margin: 0;
+}
+
+.related.products .woocommerce-LoopProduct-link {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+
+.related.products .woocommerce-loop-product__title {
+	margin: 0.75rem 0 0.25rem;
+	font-family: var(--font-display);
+	font-size: 1.0625rem;
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+.related.products .price {
+	display: block;
+	margin-bottom: 1rem;
+	font-family: var(--font-display);
+	color: var(--c-muted);
+}
+
+.related.products .button {
+	/* Pins the button to the same row across every card in the grid line,
+	 * regardless of how many lines the title above it wrapped to. */
+	margin-top: auto;
+	width: 100%;
+	text-align: center;
+}
+
 /* --- WooCommerce Bookings: reskin the plugin's default jQuery UI calendar
  * and time-slot picker to match the site instead of the stock plugin look
  * (grey gradient header, bright green/red states, PNG arrow sprites). All
