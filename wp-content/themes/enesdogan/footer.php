@@ -43,11 +43,25 @@ if ( '' === trim( $enesdogan_cta_label ) ) {
 	$enesdogan_cta_label = __( 'Réserver une séance', 'enesdogan' );
 }
 
-$enesdogan_cta_url = $enesdogan_cta_page ? (string) get_permalink( $enesdogan_cta_page ) : '';
+/*
+ * footer_cta_page is a single ACF option field, one page ID shared by every
+ * language — an editor picking "Contact" while looking at the French admin
+ * necessarily saves the French page's ID, and every other language's footer
+ * silently linked to that same French page. Route it through the same
+ * Polylang-translation lookup used for the announcement bar's CTA.
+ */
+$enesdogan_cta_url = $enesdogan_cta_page ? enesdogan_localize_internal_url( (string) get_permalink( $enesdogan_cta_page ) ) : '';
 
 if ( '' === $enesdogan_cta_url ) {
-	$enesdogan_contact_page = get_page_by_path( 'contact' );
-	$enesdogan_cta_url      = $enesdogan_contact_page ? (string) get_permalink( $enesdogan_contact_page ) : home_url( '/contact/' );
+	/*
+	 * get_page_by_path( 'contact' ) is not Polylang-aware: every language's
+	 * contact page shares the same 'contact' slug (Turkish and Spanish are
+	 * the only ones that differ), so it always resolved to whichever post
+	 * has the lowest ID — the French page — regardless of which language
+	 * this footer is rendering for. enesdogan_page_url_by_template() looks
+	 * up the page by template and Polylang's current language instead.
+	 */
+	$enesdogan_cta_url = enesdogan_page_url_by_template( 'templates/page-contact.php' );
 }
 
 if ( '' === trim( $enesdogan_copyright ) ) {

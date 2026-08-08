@@ -59,7 +59,7 @@ function enesdogan_announcement(): ?array {
 		'text'        => $text,
 		'code'        => trim( (string) get_field( 'announcement_code', 'option' ) ),
 		'cta_label'   => trim( (string) enesdogan_pll( (string) get_field( 'announcement_cta_label', 'option' ) ) ),
-		'cta_url'     => (string) get_field( 'announcement_cta_url', 'option' ),
+		'cta_url'     => enesdogan_localize_internal_url( (string) get_field( 'announcement_cta_url', 'option' ) ),
 	);
 }
 

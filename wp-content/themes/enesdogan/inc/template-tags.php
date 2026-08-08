@@ -208,6 +208,47 @@ function enesdogan_page_url_by_template( string $template ): string {
 }
 
 /**
+ * Swap an internal URL for its Polylang translation in the current language.
+ *
+ * ACF options fields (announcement CTA, etc.) store one raw URL shared by
+ * every language — there's no per-language variant to pick from — so an
+ * editor pointing the campaign CTA at "the contact page" necessarily saves
+ * whichever language's URL they were looking at, and every other language
+ * silently linked to that same page. Resolving the stored URL back to a
+ * post and following its Polylang translation fixes it without needing
+ * per-language options. Genuinely external URLs (or internal ones with no
+ * translation) pass through unchanged.
+ */
+function enesdogan_localize_internal_url( string $url ): string {
+	if ( '' === $url || ! function_exists( 'pll_get_post' ) ) {
+		return $url;
+	}
+
+	$post_id = url_to_postid( $url );
+
+	if ( ! $post_id ) {
+		return $url;
+	}
+
+	/*
+	 * Not an "only swap if different" check: url_to_postid() on a real
+	 * front-end request is itself Polylang-aware (it resolves a bare,
+	 * unprefixed slug like "contact" to whichever language's post matches
+	 * the *current* request), so $post_id can already be the right post —
+	 * but the raw $url string that got us here is still whatever an editor
+	 * originally saved (typically the default language's un-prefixed URL).
+	 * Always rebuild the link from the resolved post's own permalink.
+	 */
+	$translated_id = pll_get_post( $post_id, enesdogan_current_language() );
+
+	if ( ! $translated_id ) {
+		return $url;
+	}
+
+	return (string) get_permalink( $translated_id );
+}
+
+/**
  * Render a section eyebrow / kicker.
  */
 function enesdogan_eyebrow( string $text ): void {

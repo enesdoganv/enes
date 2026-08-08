@@ -90,6 +90,21 @@ function enesdogan_giftcard_config(): array {
 		$min     = (float) ( get_field( 'giftcard_min', 'option' ) ?: $min );
 		$max     = (float) ( get_field( 'giftcard_max', 'option' ) ?: $max );
 		$product = (int) get_field( 'giftcard_product', 'option' );
+
+		/*
+		 * giftcard_product is a single ACF option shared by every language —
+		 * it always holds whichever product ID an editor had selected while
+		 * looking at one language's admin (the French product, here), so the
+		 * "Buy a gift card" CTA silently sent every language to the same
+		 * French product. Swap in the current language's own translation.
+		 */
+		if ( $product && function_exists( 'pll_get_post' ) ) {
+			$translated_product = pll_get_post( $product, enesdogan_current_language() );
+
+			if ( $translated_product ) {
+				$product = $translated_product;
+			}
+		}
 	}
 
 	if ( empty( $presets ) ) {
@@ -607,3 +622,32 @@ function enesdogan_translate_giftcard_strings_with_context( string $translated, 
 	return $strings[ $lang ][ $text ] ?? $translated;
 }
 add_filter( 'gettext_with_context_woocommerce-gift-cards', 'enesdogan_translate_giftcard_strings_with_context', 10, 4 );
+
+/**
+ * Keep "related products" within the viewer's language.
+ *
+ * WC_Product_Data_Store_CPT::get_related_products() runs a direct SQL query
+ * against wp_posts/wp_postmeta, bypassing WP_Query entirely — so it's outside
+ * Polylang's usual 'lang' query-var filtering, and every language edition of
+ * a booking product (same category, same price bracket) was equally eligible
+ * to show up as "related" on any other language's product page.
+ *
+ * @param array<int,int> $related_ids
+ */
+function enesdogan_filter_related_products_by_language( array $related_ids ): array {
+	if ( ! function_exists( 'pll_get_post_language' ) ) {
+		return $related_ids;
+	}
+
+	$current_lang = enesdogan_current_language();
+
+	return array_values(
+		array_filter(
+			$related_ids,
+			static function ( $id ) use ( $current_lang ) {
+				return pll_get_post_language( (int) $id ) === $current_lang;
+			}
+		)
+	);
+}
+add_filter( 'woocommerce_related_products', 'enesdogan_filter_related_products_by_language' );
