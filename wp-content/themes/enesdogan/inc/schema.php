@@ -132,26 +132,23 @@ function enesdogan_schema_person(): array {
 		'worksFor' => array( '@id' => enesdogan_schema_id( 'organization' ) ),
 	);
 
-	$job = $field( 'person_job_title' );
+	$fr_job    = $field( 'person_job_title' );
+	$fr_bio    = $field( 'person_bio' );
+	$fr_about  = $field( 'person_knows_about' );
+	$fr_topics = array_values( array_filter( array_map( 'trim', preg_split( '/\R/', $fr_about ) ?: array() ) ) );
 
-	if ( '' !== $job ) {
-		$node['jobTitle'] = $job;
+	$i18n = enesdogan_person_schema_i18n( $fr_job, $fr_bio, $fr_topics );
+
+	if ( '' !== $i18n['jobTitle'] ) {
+		$node['jobTitle'] = $i18n['jobTitle'];
 	}
 
-	$bio = $field( 'person_bio' );
-
-	if ( '' !== $bio ) {
-		$node['description'] = $bio;
+	if ( '' !== $i18n['bio'] ) {
+		$node['description'] = $i18n['bio'];
 	}
 
-	$about = $field( 'person_knows_about' );
-
-	if ( '' !== $about ) {
-		$topics = array_values( array_filter( array_map( 'trim', preg_split( '/\R/', $about ) ?: array() ) ) );
-
-		if ( ! empty( $topics ) ) {
-			$node['knowsAbout'] = $topics;
-		}
+	if ( ! empty( $i18n['knowsAbout'] ) ) {
+		$node['knowsAbout'] = $i18n['knowsAbout'];
 	}
 
 	$portrait = function_exists( 'get_field' ) ? (int) get_field( 'person_image', 'option' ) : 0;

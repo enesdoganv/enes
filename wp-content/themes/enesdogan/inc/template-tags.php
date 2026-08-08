@@ -229,6 +229,73 @@ function enesdogan_site_tagline(): string {
 }
 
 /**
+ * Photographer bio fields used in JSON-LD, translated.
+ *
+ * person_job_title / person_bio / person_knows_about are single ACF options
+ * (same shared-field pattern as the site tagline above) — invisible to a
+ * visitor, but Google reads this Person schema on every language's pages,
+ * so it was describing the photographer in French regardless of which
+ * language the surrounding page was actually in.
+ *
+ * @return array{jobTitle:string,bio:string,knowsAbout:string[]}
+ */
+function enesdogan_person_schema_i18n( string $fr_job, string $fr_bio, array $fr_topics ): array {
+	$lang = enesdogan_current_language();
+
+	$data = array(
+		'en' => array(
+			'jobTitle'   => 'Wedding Photographer',
+			'bio'        => 'Editorial photographer based in Paris. I photograph marriage proposals, engagements, weddings and family portraits, in natural light.',
+			'knowsAbout' => array(
+				'Wedding photography',
+				'Marriage proposal',
+				'Couple photography',
+				'Engagement photography',
+				'Elopement',
+				'Family portrait',
+				'Editorial photography',
+			),
+		),
+		'tr' => array(
+			'jobTitle'   => 'Düğün Fotoğrafçısı',
+			'bio'        => 'Paris merkezli editoryal fotoğrafçı. Evlilik tekliflerini, nişanları, düğünleri ve aile portrelerini doğal ışıkla fotoğraflıyorum.',
+			'knowsAbout' => array(
+				'Düğün fotoğrafçılığı',
+				'Evlilik teklifi',
+				'Çift fotoğrafçılığı',
+				'Nişan fotoğrafçılığı',
+				'Elopement',
+				'Aile portresi',
+				'Editoryal fotoğrafçılık',
+			),
+		),
+		'es' => array(
+			'jobTitle'   => 'Fotógrafo de Bodas',
+			'bio'        => 'Fotógrafo editorial afincado en París. Fotografío pedidas de mano, compromisos, bodas y retratos familiares, con luz natural.',
+			'knowsAbout' => array(
+				'Fotografía de bodas',
+				'Pedida de mano',
+				'Fotografía de pareja',
+				'Fotografía de compromiso',
+				'Elopement',
+				'Retrato familiar',
+				'Fotografía editorial',
+			),
+		),
+	);
+
+	if ( ! isset( $data[ $lang ] ) ) {
+		return array(
+			'jobTitle'   => $fr_job,
+			'bio'        => $fr_bio,
+			'knowsAbout' => $fr_topics,
+		);
+	}
+
+	return $data[ $lang ];
+}
+
+/**
  * Swap an internal URL for its Polylang translation in the current language.
  *
  * ACF options fields (announcement CTA, etc.) store one raw URL shared by
