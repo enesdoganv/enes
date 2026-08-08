@@ -316,8 +316,12 @@
 
 .related.products .button {
 	/* Pins the button to the same row across every card in the grid line,
-	 * regardless of how many lines the title above it wrapped to. */
-	margin-top: auto;
+	 * regardless of how many lines the title above it wrapped to. WooCommerce's
+	 * own ".woocommerce ul.products li.product .button { margin-top: 1em }"
+	 * outranks a plain margin-top here (one more class in its selector), which
+	 * silently capped the auto margin at 1em instead of letting it fill the
+	 * row's leftover space — force it. */
+	margin-top: auto !important;
 	width: 100%;
 	text-align: center;
 }
