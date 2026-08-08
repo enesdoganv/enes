@@ -138,7 +138,7 @@ while ( have_posts() ) :
 		 */
 		$enesdogan_siblings = get_pages(
 			array(
-				'parent'      => (int) get_post_parent_id( $enesdogan_id ),
+				'parent'      => wp_get_post_parent_id( $enesdogan_id ),
 				'exclude'     => array( $enesdogan_id ),
 				'sort_column' => 'menu_order,post_title',
 				'number'      => 6,
