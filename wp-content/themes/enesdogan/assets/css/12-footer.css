@@ -48,8 +48,8 @@
 	font-family: var(--font-body);
 	font-size: 1rem;
 	line-height: 1.8;
-	/* 0.82 keeps it secondary to the title and still clears 4.5:1 on the green. */
-	opacity: 0.82;
+	/* 0.95 keeps it secondary to the title while clearing WCAG AA's 4.5:1 on the green (0.82 measured ~3.98:1). */
+	opacity: 0.95;
 }
 
 .footer-cta__button {
