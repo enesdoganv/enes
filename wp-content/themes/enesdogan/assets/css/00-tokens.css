@@ -30,7 +30,7 @@
 	/* Height of the campaign bar before JS can measure it — see 07-hero.css. */
 	--announce-h: 3.5rem;
 
-	--c-announce-bg: #33463a;
+	--c-announce-bg: #209d50;
 	--c-announce-fg: #f2efe9;
 	/* Warm dusty rose — reads as colour on the deep green without going garish
 	   the way a literal ❤️ emoji's fixed red would. */

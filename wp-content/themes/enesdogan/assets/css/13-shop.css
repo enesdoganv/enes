@@ -148,8 +148,11 @@
 }
 
 .woocommerce button.button,
+.woocommerce button.button.alt,
 .woocommerce a.button,
+.woocommerce a.button.alt,
 .woocommerce input.button,
+.woocommerce input.button.alt,
 .woocommerce #respond input#submit {
 	min-height: 3.125rem;
 	padding: 0.875rem 1.875rem;
@@ -167,11 +170,37 @@
 }
 
 .woocommerce button.button:hover,
+.woocommerce button.button.alt:hover,
 .woocommerce a.button:hover,
+.woocommerce a.button.alt:hover,
 .woocommerce input.button:hover,
+.woocommerce input.button.alt:hover,
 .woocommerce #respond input#submit:hover {
 	background-color: transparent;
 	color: var(--c-button-bg);
+}
+
+/* WooCommerce Bookings' "Check availability" / "Add to cart" button starts
+ * disabled until a bookable slot is chosen — the plugin's own CSS paints
+ * disabled buttons in its brand purple (#7f54b3), which reads as an
+ * unrelated brand color next to the site's own button. Same ink, dimmed. */
+.woocommerce button.button.alt:disabled,
+.woocommerce button.button.alt.disabled {
+	/* WooCommerce core ships its own equally-specific :disabled/.disabled
+	 * rule (via a zero-specificity :where() wrapper that still carries the
+	 * same class count as this one) later in a separate stylesheet, so a
+	 * plain override doesn't reliably win the cascade — force it. */
+	background-color: var(--c-button-bg) !important;
+	border-color: var(--c-button-bg) !important;
+	color: var(--c-button-fg) !important;
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+
+.woocommerce button.button.alt:disabled:hover,
+.woocommerce button.button.alt.disabled:hover {
+	background-color: var(--c-button-bg);
+	color: var(--c-button-fg);
 }
 
 /* WooCommerce page wrapper — no sidebar in this design. */
@@ -179,21 +208,27 @@
 	padding-block: var(--space-section);
 }
 
-.shop-layout .product {
+/* Direct-child combinator, not a descendant selector: WooCommerce reuses the
+ * bare ".product" class on every card in the "related products" loop further
+ * down this same page, which is nested several levels inside .shop-layout —
+ * a descendant selector here was squeezing each of those small cards into
+ * this single-product two-column grid instead of leaving them to the loop's
+ * own (unrelated, narrow) layout. */
+.shop-layout > .product {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	gap: clamp(2rem, 1rem + 4vw, 4rem);
 	align-items: start;
 }
 
-.shop-layout .product .entry-title,
-.shop-layout .product .product_title {
+.shop-layout > .product .entry-title,
+.shop-layout > .product .product_title {
 	font-size: var(--fs-section-title);
 	line-height: var(--lh-section-title);
 	text-transform: uppercase;
 }
 
-.shop-layout .product .price {
+.shop-layout > .product .price {
 	margin-block: 1rem;
 	font-family: var(--font-display);
 	font-size: 1.25rem;
@@ -201,7 +236,7 @@
 }
 
 @media (max-width: 47.9375em) {
-	.shop-layout .product {
+	.shop-layout > .product {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
