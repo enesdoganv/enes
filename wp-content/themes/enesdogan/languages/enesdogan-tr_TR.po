@@ -1456,3 +1456,103 @@ msgstr "Paris’teki diğer mekanlar"
 #: templates/page-service.php:95
 msgid "Chaque prestation de ce type est construite sur mesure : parlons de votre projet pour établir une proposition juste."
 msgstr "Bu tür çekimlerin her biri size özel kurgulanır: doğru bir teklif için projenizi konuşalım."
+
+#: template-parts/contact/toggle.php
+msgid "Vous êtes particulier ?"
+msgstr "Bireysel misiniz?"
+
+#: template-parts/contact/toggle.php
+msgid "Vous êtes une entreprise ?"
+msgstr "İşletme misiniz?"
+
+#: template-parts/contact/toggle.php
+msgid "Vous êtes"
+msgstr "Siz"
+
+#: inc/woocommerce.php
+msgid "Réserver tout de suite : faites défiler la page"
+msgstr "Hemen rezervasyon yapın: sayfayı aşağı kaydırın"
+
+#: inc/woocommerce.php
+msgid "Le montant ci-dessus correspond à l’acompte de réservation (100 €). Le solde, options incluses, est réglé le jour de la séance par carte ou en espèces."
+msgstr "Yukarıdaki tutar rezervasyon kaporasını (100 €) temsil eder. Bakiye, seçilen ek hizmetlerle birlikte, çekim günü kart veya nakit ile ödenir."
+
+#: inc/woocommerce.php
+msgid "Annulation gratuite jusqu’à 14 jours avant la séance. Passé ce délai, l’acompte de 100 € reste acquis."
+msgstr "Çekimden 14 gün öncesine kadar ücretsiz iptal. Bu sürenin ardından 100 € kapora fotoğrafçıda kalır."
+
+#: inc/woocommerce.php
+msgid "Options"
+msgstr "Ek Seçenekler"
+
+#: inc/woocommerce.php
+msgid "Options sélectionnées (réglées le jour de la séance)"
+msgstr "Seçilen ek seçenekler (çekim günü ödenir)"
+
+#: template-parts/service/packages.php
+msgid "Un acompte de 100 € confirme la réservation. Le solde est réglé le jour de la séance, par carte ou en espèces."
+msgstr "100 € kapora rezervasyonu onaylar. Kalan tutar çekim günü kart veya nakit ile ödenir."
+
+#: inc/woocommerce.php
+msgid "Réservation"
+msgstr "Rezervasyon"
+
+#: inc/woocommerce.php
+msgid "Formulaire de contact"
+msgstr "İletişim formu"
+
+#: inc/woocommerce.php
+msgid "Réponse sous 48h"
+msgstr "48 saat içinde dönüş"
+
+#: templates/page-faq.php
+msgid "Rechercher une question"
+msgstr "Bir soru arayın"
+
+#: templates/page-faq.php
+msgid "Rechercher une question…"
+msgstr "Bir soru arayın…"
+
+#: templates/page-faq.php
+msgid "Aucune question ne correspond à votre recherche."
+msgstr "Aramanızla eşleşen bir soru bulunamadı."
+
+#: home.php
+msgid "Rechercher un article…"
+msgstr "Bir makale ara…"
+
+#: home.php
+msgid "Aucun article ne correspond à votre recherche."
+msgstr "Aramanızla eşleşen bir makale bulunamadı."
+
+#: template-parts/journal/most-read.php
+msgid "Les plus lus"
+msgstr "En çok okunanlar"
+
+#: inc/woocommerce.php
+msgid "Réservez votre séance ci-dessous"
+msgstr "Çekiminizi aşağıdan rezerve edin"
+
+#: inc/woocommerce.php
+msgid "OU"
+msgstr "VEYA"
+
+#: inc/contact-form.php
+msgid "Autre (merci de préciser la séance envisagée dans votre message)"
+msgstr "Diğer (lütfen düşündüğünüz çekimi mesajınızda belirtin)"
+
+#: template-parts/contact/service-picker.php
+msgid "Quelle séance vous intéresse ?"
+msgstr "Hangi çekimle ilgileniyorsunuz?"
+
+#: template-parts/contact/service-picker.php
+msgid "← Revenir au formulaire général"
+msgstr "← Genel forma dön"
+
+#: templates/page-contact.php
+msgid "On crée ça ensemble."
+msgstr "Bunu birlikte yaratıyoruz."
+
+#: inc/woocommerce.php
+msgid "(acompte de %s à la réservation)"
+msgstr "(rezervasyonda %s kapora)"

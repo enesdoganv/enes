@@ -161,13 +161,25 @@ $enesdogan_service_pages = $enesdogan_services_hub
 					<?php if ( '' !== trim( $enesdogan_email ) ) : ?>
 						<li><a href="mailto:<?php echo esc_attr( antispambot( $enesdogan_email ) ); ?>"><?php echo esc_html( antispambot( $enesdogan_email ) ); ?></a></li>
 					<?php endif; ?>
-					<?php if ( '' !== trim( $enesdogan_phone ) ) : ?>
-						<li><a href="tel:<?php echo esc_attr( (string) preg_replace( '/[^0-9+]/', '', $enesdogan_phone ) ); ?>"><?php echo esc_html( $enesdogan_phone ); ?></a></li>
-					<?php endif; ?>
 					<?php if ( '' !== trim( $enesdogan_city ) ) : ?>
 						<li class="footer-grid__plain"><?php echo esc_html( $enesdogan_city ); ?></li>
 					<?php endif; ?>
 				</ul>
+
+				<?php if ( '' !== trim( $enesdogan_phone ) ) : ?>
+					<a
+						class="btn btn--whatsapp"
+						href="https://wa.me/<?php echo esc_attr( (string) preg_replace( '/[^0-9]/', '', $enesdogan_phone ) ); ?>"
+						rel="noopener"
+						target="_blank"
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+							<path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+							<path fill="currentColor" d="M12.004 2C6.486 2 2.01 6.477 2.01 11.996c0 2.117.657 4.081 1.777 5.696L2 22l4.436-1.762a9.94 9.94 0 0 0 5.568 1.686c5.518 0 9.995-4.476 9.995-9.995C21.999 6.476 17.522 2 12.004 2zm0 18.017a8.008 8.008 0 0 1-4.583-1.428l-.328-.212-3.298 1.31.978-3.35-.24-.328a8.005 8.005 0 0 1-1.523-4.708c0-4.42 3.596-8.017 8.017-8.017 4.42 0 8.017 3.596 8.017 8.017 0 4.42-3.596 8.017-8.017 8.017z"/>
+						</svg>
+						<span>WHATSAPP</span>
+					</a>
+				<?php endif; ?>
 
 				<?php if ( is_array( $enesdogan_socials ) && ! empty( $enesdogan_socials ) ) : ?>
 					<ul class="footer-grid__social">

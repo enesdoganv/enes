@@ -34,11 +34,21 @@ while ( have_posts() ) :
 	$enesdogan_gallery = get_field( 'page_gallery' );
 	$enesdogan_faq     = get_field( 'page_faq' );
 	$enesdogan_cta     = enesdogan_service_cta( $enesdogan_id );
+
+	/*
+	 * Arriving from one of the homepage hero slides means the visitor just saw
+	 * this exact photo and headline seconds ago — repeating them as this page's
+	 * own banner reads as padding, not polish. Every other entry point (the
+	 * Prestations dropdown, a related-story link, etc.) keeps the full banner.
+	 */
+	$enesdogan_from_hero = isset( $_GET['ref'] ) && 'hero' === $_GET['ref']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display toggle, no state change.
 	?>
 
 	<article <?php post_class(); ?>>
 
-		<?php get_template_part( 'template-parts/service/banner' ); ?>
+		<?php if ( ! $enesdogan_from_hero ) : ?>
+			<?php get_template_part( 'template-parts/service/banner' ); ?>
+		<?php endif; ?>
 
 		<section class="container">
 			<div class="page-intro" <?php enesdogan_reveal( 'fade' ); ?>>
@@ -47,6 +57,12 @@ while ( have_posts() ) :
 
 				<?php if ( '' !== trim( $enesdogan_intro ) ) : ?>
 					<div class="page-intro__body"><?php echo wp_kses_post( $enesdogan_intro ); ?></div>
+				<?php endif; ?>
+
+				<?php if ( $enesdogan_from_hero ) : ?>
+					<p class="page-intro__hero-cta">
+						<a class="btn" href="<?php echo esc_url( $enesdogan_cta['url'] ); ?>"><?php echo esc_html( $enesdogan_cta['label'] ); ?></a>
+					</p>
 				<?php endif; ?>
 			</div>
 		</section>

@@ -105,7 +105,13 @@
 	transform: translateY(calc(-50% + 38px));
 	text-align: center;
 	color: var(--c-on-dark);
-	padding-inline: var(--gutter);
+	/*
+	 * Full-bleed section: on a notched/Dynamic-Island phone in landscape the
+	 * gutter alone can sit flush against the sensor housing. env() falls back
+	 * to 0 on UAs without safe-area support, so this only ever adds space.
+	 */
+	padding-left: max(var(--gutter), env(safe-area-inset-left));
+	padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
 .hero__inner {

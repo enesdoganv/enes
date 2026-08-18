@@ -1,5 +1,19 @@
 /* Forms: contact, comments, search. */
 
+/*
+ * Contact page only. The banner image is untouched (still the reference's
+ * full 600px) — only the white section's top padding is trimmed, pulling
+ * the eyebrow, title and intro text up closer to the image so more copy
+ * lands in view on load without cropping the photo.
+ */
+.page-template-templatespage-contact-php .page-intro {
+	padding-top: 0;
+}
+
+.page-template-templatespage-contact-php .page-intro__body {
+	margin-top: 0.5rem;
+}
+
 .field {
 	display: block;
 	margin-bottom: 1.5rem;
@@ -85,6 +99,48 @@ textarea {
 	gap: clamp(2rem, 1rem + 4vw, 5rem);
 	padding-block: var(--space-section);
 	align-items: start;
+}
+
+/* --- Service picker (Contact page) -------------------------------------- */
+
+.service-picker {
+	padding-top: var(--space-section);
+}
+
+.service-picker__label {
+	margin-bottom: 1rem;
+	font-family: var(--font-display);
+	font-size: 0.9844rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.service-picker__options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.service-picker__option {
+	padding: 0.625rem 1.25rem;
+	border: 1px solid var(--c-rule);
+	background-color: transparent;
+	font-family: var(--font-body);
+	font-size: 0.9375rem;
+	color: var(--c-body);
+	cursor: pointer;
+	transition: border-color var(--dur-hover) var(--ease-hover), color var(--dur-hover) var(--ease-hover);
+}
+
+.service-picker__option:hover {
+	border-color: var(--c-ink);
+}
+
+.service-picker__option.is-active {
+	border-color: var(--c-ink);
+	background-color: var(--c-ink);
+	color: var(--c-on-dark);
 }
 
 @media (max-width: 61.9375em) {
@@ -199,6 +255,10 @@ textarea {
 	height: 1.125rem;
 	accent-color: var(--c-ink);
 	flex: 0 0 auto;
+}
+
+.cform__choice--wide {
+	grid-column: 1 / -1;
 }
 
 .cform__notice {

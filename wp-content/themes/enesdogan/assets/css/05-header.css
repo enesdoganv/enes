@@ -218,6 +218,63 @@
 	position: relative;
 }
 
+/*
+ * The header's RESERVER item reads as a call to action, not a destination
+ * among the others, so it gets the same white "over imagery" button treatment
+ * used elsewhere (.btn--ghost) rather than a plain nav link. Solid white at
+ * rest works over both the transparent hero header and the solid one.
+ */
+.nav-primary .nav-cta > a {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.625rem 1.25rem;
+	border: 1px solid var(--c-on-dark);
+	background-color: var(--c-on-dark);
+	color: var(--c-ink);
+	text-transform: uppercase;
+	transition:
+		background-color var(--dur-hover) var(--ease-hover),
+		border-color var(--dur-hover) var(--ease-hover),
+		color var(--dur-hover) var(--ease-hover);
+}
+
+/* Solid header states (scrolled-past-hero, or a page with no hero at all)
+   put the button on a light bar, so it inverts to dark-on-transparent. */
+.site-header.is-solid .nav-primary .nav-cta > a,
+.site-header--static .nav-primary .nav-cta > a {
+	border-color: var(--c-ink);
+	background-color: var(--c-ink);
+	color: var(--c-on-dark);
+}
+
+/*
+ * Each header state gets its own self-contained hover rule (background,
+ * border and text colour together) rather than layering a state-specific
+ * override on top of the generic hover rule below — that split used to
+ * leave border-color unset on hover, so it kept whatever the resting state
+ * had, which under the solid header still looked filled instead of the
+ * outline-only look every other ghost button on the site has.
+ */
+.nav-primary .nav-cta > a:hover,
+.nav-primary .nav-cta > a:focus-visible {
+	background-color: transparent;
+	border-color: var(--c-on-dark);
+	color: var(--c-on-dark);
+}
+
+.site-header.is-solid .nav-primary .nav-cta > a:hover,
+.site-header.is-solid .nav-primary .nav-cta > a:focus-visible,
+.site-header--static .nav-primary .nav-cta > a:hover,
+.site-header--static .nav-primary .nav-cta > a:focus-visible {
+	background-color: transparent;
+	border-color: var(--c-ink);
+	color: var(--c-ink);
+}
+
+.nav-primary .nav-cta > a::after {
+	content: none;
+}
+
 /* Hairline marking the current page only — no hover underline. */
 .nav-primary > ul > li > a::after {
 	content: "";

@@ -1456,3 +1456,103 @@ msgstr "Otros lugares de París"
 #: templates/page-service.php:95
 msgid "Chaque prestation de ce type est construite sur mesure : parlons de votre projet pour établir une proposition juste."
 msgstr "Cada sesión de este tipo se construye a medida: cuéntame la tuya y prepararé una propuesta justa."
+
+#: template-parts/contact/toggle.php
+msgid "Vous êtes particulier ?"
+msgstr "¿Eres particular?"
+
+#: template-parts/contact/toggle.php
+msgid "Vous êtes une entreprise ?"
+msgstr "¿Eres una empresa?"
+
+#: template-parts/contact/toggle.php
+msgid "Vous êtes"
+msgstr "Eres"
+
+#: inc/woocommerce.php
+msgid "Réserver tout de suite : faites défiler la page"
+msgstr "Reserva ahora mismo: desplázate hacia abajo"
+
+#: inc/woocommerce.php
+msgid "Le montant ci-dessus correspond à l’acompte de réservation (100 €). Le solde, options incluses, est réglé le jour de la séance par carte ou en espèces."
+msgstr "El importe anterior corresponde al depósito de reserva (100 €). El saldo, incluidas las opciones seleccionadas, se paga el día de la sesión con tarjeta o en efectivo."
+
+#: inc/woocommerce.php
+msgid "Annulation gratuite jusqu’à 14 jours avant la séance. Passé ce délai, l’acompte de 100 € reste acquis."
+msgstr "Cancelación gratuita hasta 14 días antes de la sesión. Pasado ese plazo, el depósito de 100 € queda en poder del fotógrafo."
+
+#: inc/woocommerce.php
+msgid "Options"
+msgstr "Opciones"
+
+#: inc/woocommerce.php
+msgid "Options sélectionnées (réglées le jour de la séance)"
+msgstr "Opciones seleccionadas (se pagan el día de la sesión)"
+
+#: template-parts/service/packages.php
+msgid "Un acompte de 100 € confirme la réservation. Le solde est réglé le jour de la séance, par carte ou en espèces."
+msgstr "Un depósito de 100 € confirma la reserva. El saldo se paga el día de la sesión, con tarjeta o en efectivo."
+
+#: inc/woocommerce.php
+msgid "Réservation"
+msgstr "Reserva"
+
+#: inc/woocommerce.php
+msgid "Formulaire de contact"
+msgstr "Formulario de contacto"
+
+#: inc/woocommerce.php
+msgid "Réponse sous 48h"
+msgstr "Respuesta en 48h"
+
+#: templates/page-faq.php
+msgid "Rechercher une question"
+msgstr "Buscar una pregunta"
+
+#: templates/page-faq.php
+msgid "Rechercher une question…"
+msgstr "Buscar una pregunta…"
+
+#: templates/page-faq.php
+msgid "Aucune question ne correspond à votre recherche."
+msgstr "Ninguna pregunta coincide con su búsqueda."
+
+#: home.php
+msgid "Rechercher un article…"
+msgstr "Buscar un artículo…"
+
+#: home.php
+msgid "Aucun article ne correspond à votre recherche."
+msgstr "Ningún artículo coincide con su búsqueda."
+
+#: template-parts/journal/most-read.php
+msgid "Les plus lus"
+msgstr "Los más leídos"
+
+#: inc/woocommerce.php
+msgid "Réservez votre séance ci-dessous"
+msgstr "Reserve su sesión a continuación"
+
+#: inc/woocommerce.php
+msgid "OU"
+msgstr "O"
+
+#: inc/contact-form.php
+msgid "Autre (merci de préciser la séance envisagée dans votre message)"
+msgstr "Otro (indique la sesión que tiene en mente en su mensaje)"
+
+#: template-parts/contact/service-picker.php
+msgid "Quelle séance vous intéresse ?"
+msgstr "¿Qué sesión te interesa?"
+
+#: template-parts/contact/service-picker.php
+msgid "← Revenir au formulaire général"
+msgstr "← Volver al formulario general"
+
+#: templates/page-contact.php
+msgid "On crée ça ensemble."
+msgstr "Lo creamos juntos."
+
+#: inc/woocommerce.php
+msgid "(acompte de %s à la réservation)"
+msgstr "(depósito de %s al reservar)"

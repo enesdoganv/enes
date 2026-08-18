@@ -448,6 +448,21 @@ function enesdogan_breadcrumbs(): array {
 		$trail[] = array( 'name' => get_the_title(), 'url' => (string) get_permalink() );
 	}
 
+	/*
+	 * The Journal archive itself: WordPress treats the posts page as
+	 * is_home(), not is_page(), so it falls through both branches above and
+	 * was left with only "Accueil" — a single-item trail the schema graph
+	 * then silently dropped, leaving webpage.breadcrumb pointing at a
+	 * BreadcrumbList that was never emitted.
+	 */
+	if ( is_home() ) {
+		$blog = (int) get_option( 'page_for_posts' );
+
+		if ( $blog ) {
+			$trail[] = array( 'name' => get_the_title( $blog ), 'url' => (string) get_permalink( $blog ) );
+		}
+	}
+
 	return $trail;
 }
 

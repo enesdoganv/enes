@@ -28,6 +28,9 @@ if ( ! is_array( $enesdogan_rows ) || empty( $enesdogan_rows ) ) {
 					<?php if ( ! empty( $enesdogan_row['addon_price'] ) ) : ?>
 						<p class="svc-addon__price"><?php echo esc_html( (string) $enesdogan_row['addon_price'] ); ?></p>
 					<?php endif; ?>
+					<?php if ( ! empty( $enesdogan_row['addon_note'] ) ) : ?>
+						<p class="svc-addon__note"><?php echo esc_html( (string) $enesdogan_row['addon_note'] ); ?></p>
+					<?php endif; ?>
 				</li>
 			<?php endforeach; ?>
 		</ul>

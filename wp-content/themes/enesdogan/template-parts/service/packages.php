@@ -53,5 +53,9 @@ if ( ! is_array( $enesdogan_rows ) || empty( $enesdogan_rows ) ) {
 				</li>
 			<?php endforeach; ?>
 		</ul>
+
+		<p class="svc-packages__deposit-note">
+			<?php esc_html_e( 'Un acompte de 100 € confirme la réservation. Le solde est réglé le jour de la séance, par carte ou en espèces.', 'enesdogan' ); ?>
+		</p>
 	</div>
 </section>

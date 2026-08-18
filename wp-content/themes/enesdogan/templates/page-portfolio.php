@@ -46,10 +46,10 @@ while ( have_posts() ) :
 		</section>
 
 		<?php if ( is_array( $enesdogan_gallery ) && ! empty( $enesdogan_gallery ) ) : ?>
-			<section class="container">
+			<section class="container--full">
 				<ul class="page-gallery grid">
 					<?php foreach ( $enesdogan_gallery as $enesdogan_i => $enesdogan_img ) : ?>
-						<li <?php enesdogan_reveal( 'scale-down', ( $enesdogan_i % 3 ) * 0.08 ); ?>>
+						<li id="portfolio-img-<?php echo (int) $enesdogan_img; ?>" <?php enesdogan_reveal( 'scale-down', ( $enesdogan_i % 3 ) * 0.08 ); ?>>
 							<?php
 							echo enesdogan_image(
 								(int) $enesdogan_img,

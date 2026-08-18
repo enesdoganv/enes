@@ -130,13 +130,43 @@
 	}
 }
 
+/*
+ * The variations table (attribute label + select, e.g. "Montant") has no
+ * theme styling of its own, so it falls back entirely to WooCommerce's core
+ * CSS — which doesn't reserve enough gap between the label cell and the
+ * select's border, letting them visually touch/overlap.
+ */
+.woocommerce table.variations {
+	width: 100%;
+	margin-bottom: 1.5rem;
+}
+
+.woocommerce table.variations th.label {
+	padding: 0 1.5rem 0 0;
+	text-align: left;
+	font-family: var(--font-body);
+	font-weight: 700;
+}
+
+.woocommerce table.variations td.value {
+	padding: 0.5rem 0;
+}
+
+.woocommerce table.variations td.value select {
+	min-height: 3rem;
+	padding: 0.5rem 0.75rem;
+}
+
 /* --- WooCommerce defaults we do want to restyle ------------------------- */
 
 .woocommerce-notices-wrapper .woocommerce-message,
 .woocommerce-notices-wrapper .woocommerce-error,
 .woocommerce-notices-wrapper .woocommerce-info {
 	margin-bottom: 2rem;
-	padding: 1rem 1.25rem;
+	/* Left padding clears WooCommerce's own absolutely-positioned status icon,
+	   which this rule's shorthand padding would otherwise strip, letting the
+	   icon land on top of the message text. */
+	padding: 1rem 1.25rem 1rem 3.25rem;
 	border-left: 2px solid var(--c-ink);
 	background-color: #faf8f5;
 	list-style: none;
@@ -214,7 +244,8 @@
  * a descendant selector here was squeezing each of those small cards into
  * this single-product two-column grid instead of leaving them to the loop's
  * own (unrelated, narrow) layout. */
-.shop-layout > .product {
+.shop-layout > .product ,
+.shop-layout > .audience-panel.merged-reservation > .product {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	gap: clamp(2rem, 1rem + 4vw, 4rem);
@@ -222,13 +253,16 @@
 }
 
 .shop-layout > .product .entry-title,
-.shop-layout > .product .product_title {
+.shop-layout > .audience-panel.merged-reservation > .product .entry-title,
+.shop-layout > .product .product_title ,
+.shop-layout > .audience-panel.merged-reservation > .product .product_title {
 	font-size: var(--fs-section-title);
 	line-height: var(--lh-section-title);
 	text-transform: uppercase;
 }
 
-.shop-layout > .product .price {
+.shop-layout > .product .price ,
+.shop-layout > .audience-panel.merged-reservation > .product .price {
 	margin-block: 1rem;
 	font-family: var(--font-display);
 	font-size: 1.25rem;
@@ -236,9 +270,261 @@
 }
 
 @media (max-width: 47.9375em) {
-	.shop-layout > .product {
+	.shop-layout > .product ,
+.shop-layout > .audience-panel.merged-reservation > .product {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
+
+/* --- Merged reservation + contact (booking products only) --------------- */
+
+/*
+ * .audience-panel#panel-particulier wraps the gallery + summary that
+ * WooCommerce renders natively (untouched, so WC Bookings' calendar JS keeps
+ * working against the DOM it expects) plus a contact-form column injected
+ * after the summary closes. Re-placing gallery/summary/contact-column on the
+ * existing two-column grid rather than replacing the grid keeps everything
+ * else (tabs, related products) working as before.
+ */
+.audience-panel#panel-particulier.merged-reservation {
+	display: contents;
+}
+
+/* display:contents above must lose to being hidden — its ID selector would
+   otherwise outrank the plain .audience-panel[hidden] rule below. */
+#panel-particulier.merged-reservation[hidden] {
+	display: none !important;
+}
+
+.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__col-heading {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.shop-layout > .audience-panel.merged-reservation > .product .woocommerce-product-gallery {
+	grid-column: 1;
+	grid-row: 2;
+}
+
+.shop-layout > .audience-panel.merged-reservation > .product .summary.entry-summary {
+	grid-column: 1;
+	grid-row: 3;
+}
+
+.shop-layout > .product .merged-reservation__contact ,
+.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__contact {
+	grid-column: 2;
+	grid-row: 1 / span 3;
+}
+
+.merged-reservation__col-heading {
+	padding: 1rem 1.5rem;
+	border: 1px solid var(--c-rule);
+	font-family: var(--font-display);
+	font-size: 0.9375rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	position: relative;
+}
+
+.merged-reservation__col-heading--left {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.75rem;
+}
+
+/* .merged-reservation__contact has its own 2rem padding; pulling the heading
+   flush to its edges keeps its top aligned with the left column's heading,
+   which sits directly on the grid row with no such offset. */
+.merged-reservation__contact .merged-reservation__col-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin: -2rem -2rem 1.5rem;
+}
+
+.merged-reservation__col-heading-note {
+	font-style: italic;
+	text-transform: none;
+	letter-spacing: normal;
+	color: var(--c-muted);
+	font-size: 0.8125rem;
+}
+
+.merged-reservation__contact .merged-reservation__col-heading-note {
+	white-space: nowrap;
+}
+
+/* Floats in the grid gutter between the two columns, at the height of the
+   left heading — "OR you can just fill in the form on the right instead". */
+.merged-reservation__or {
+	position: absolute;
+	top: 50%;
+	left: 100%;
+	margin-left: calc(clamp(2rem, 1rem + 4vw, 4rem) / 2);
+	transform: translate(-50%, -50%);
+	font-family: var(--font-display);
+	font-size: 0.8125rem;
+	letter-spacing: 0.08em;
+	color: var(--c-muted);
+}
+
+@media (max-width: 47.9375em) {
+	.merged-reservation__or {
+		display: none;
+	}
+}
+
+/* Tabs and related products fall outside the two-column reservation area. */
+.shop-layout > .product .woocommerce-tabs,
+.shop-layout > .audience-panel.merged-reservation > .product .woocommerce-tabs,
+.shop-layout > .product .related.products ,
+.shop-layout > .audience-panel.merged-reservation > .product .related.products {
+	grid-column: 1 / -1;
+}
+
+.merged-reservation__contact {
+	padding: 2rem;
+	border: 1px solid var(--c-rule);
+}
+
+.merged-reservation__scroll-prompt {
+	display: none;
+	margin-bottom: 1.5rem;
+	text-align: center;
+}
+
+.merged-reservation__scroll-prompt a {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	text-decoration: none;
+	font-family: var(--font-display);
+	font-size: 0.9375rem;
+	letter-spacing: 0.04em;
+}
+
+.merged-reservation__scroll-prompt svg {
+	width: 0.75rem;
+	height: 1.75rem;
+}
+
+@media (max-width: 47.9375em) {
+	.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__col-heading,
+	.shop-layout > .audience-panel.merged-reservation > .product .woocommerce-product-gallery,
+	.shop-layout > .audience-panel.merged-reservation > .product .summary.entry-summary,
+	.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__contact {
+		grid-column: 1;
+	}
+
+	/* Contact form first, reservation photo + booking form after — the
+	   scroll prompt at the top of the form is what gets you there. */
+	.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__contact {
+		grid-row: 1;
+	}
+
+	.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__col-heading {
+		grid-row: 2;
+	}
+
+	.shop-layout > .audience-panel.merged-reservation > .product .woocommerce-product-gallery {
+		grid-row: 3;
+	}
+
+	.shop-layout > .audience-panel.merged-reservation > .product .summary.entry-summary {
+		grid-row: 4;
+	}
+
+	.merged-reservation__scroll-prompt {
+		display: block;
+	}
+}
+
+/* --- Particulier / entreprise toggle ------------------------------------ */
+
+.audience-toggle {
+	display: flex;
+	border: 1px solid var(--c-rule);
+	margin-bottom: 2rem;
+}
+
+.audience-toggle__tab {
+	flex: 1 1 50%;
+	padding: 1rem 1.5rem;
+	border: 0;
+	background: none;
+	color: var(--c-muted);
+	font-family: var(--font-display);
+	font-size: 1rem;
+	cursor: pointer;
+	transition: background-color var(--dur-hover) var(--ease-hover), color var(--dur-hover) var(--ease-hover);
+}
+
+.audience-toggle__tab + .audience-toggle__tab {
+	border-left: 1px solid var(--c-rule);
+}
+
+.audience-toggle__tab.is-active {
+	background-color: var(--c-ink);
+	color: var(--c-on-dark);
+}
+
+.audience-panel[hidden] {
+	display: none;
+}
+
+/* --- Cancellation note + paid add-ons (booking products) ---------------- */
+
+.merged-reservation__deposit-note,
+.merged-reservation__cancellation-note {
+	margin-block: 0.75rem 1.5rem;
+	font-size: 0.8125rem;
+	color: var(--c-muted);
+}
+
+.merged-reservation__deposit-note + .merged-reservation__cancellation-note {
+	margin-top: -0.75rem;
+}
+
+.merged-reservation__addons {
+	margin-bottom: 1.5rem;
+	padding: 0;
+	border: 0;
+}
+
+.merged-reservation__addons legend {
+	margin-bottom: 0.75rem;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.merged-reservation__addon {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding-block: 0.5rem;
+	cursor: pointer;
+}
+
+.merged-reservation__addon-name {
+	flex: 1 1 auto;
+}
+
+.merged-reservation__addon-price {
+	color: var(--c-muted);
+}
+
+.merged-reservation__addons-total {
+	margin-top: 0.75rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--c-rule);
+	font-family: var(--font-display);
 }
 
 /* --- "Related products" / upsell card grid ------------------------------
@@ -311,6 +597,14 @@
 	display: block;
 	margin-bottom: 1rem;
 	font-family: var(--font-display);
+	color: var(--c-muted);
+}
+
+.booking-price__deposit-note {
+	display: block;
+	margin-top: 0.25rem;
+	font-family: var(--font-body);
+	font-size: 0.75rem;
 	color: var(--c-muted);
 }
 

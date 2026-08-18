@@ -43,6 +43,36 @@ if ( '' === trim( $enesdogan_title ) && empty( $enesdogan_images ) ) {
 
 // The reference shows exactly six.
 $enesdogan_images = array_slice( $enesdogan_images, 0, 6 );
+
+/*
+ * Each image links to the Portfolio page — straight to that same photo if
+ * it's also in the Portfolio gallery (matched by attachment ID against the
+ * anchors templates/page-portfolio.php sets on every gallery item), or just
+ * the page itself otherwise.
+ */
+$enesdogan_portfolio_url = enesdogan_page_url_by_template( 'templates/page-portfolio.php' );
+$enesdogan_portfolio_ids = array();
+
+if ( '' !== $enesdogan_portfolio_url ) {
+	$enesdogan_portfolio_page = get_posts(
+		array(
+			'post_type'      => 'page',
+			'posts_per_page' => 1,
+			'post_status'    => 'publish',
+			'meta_key'       => '_wp_page_template',
+			'meta_value'     => 'templates/page-portfolio.php',
+			'lang'           => function_exists( 'pll_current_language' ) ? pll_current_language() : '',
+			'fields'         => 'ids',
+		)
+	);
+
+	if ( $enesdogan_portfolio_page ) {
+		$enesdogan_gallery_ids = get_field( 'page_gallery', (int) $enesdogan_portfolio_page[0] );
+		if ( is_array( $enesdogan_gallery_ids ) ) {
+			$enesdogan_portfolio_ids = array_map( 'intval', $enesdogan_gallery_ids );
+		}
+	}
+}
 ?>
 <section class="closing-strip">
 	<div class="container">
@@ -56,17 +86,30 @@ $enesdogan_images = array_slice( $enesdogan_images, 0, 6 );
 		<?php if ( ! empty( $enesdogan_images ) ) : ?>
 			<ul class="closing-strip__list">
 				<?php foreach ( $enesdogan_images as $enesdogan_i => $enesdogan_image_id ) : ?>
+					<?php
+					$enesdogan_image_id = (int) $enesdogan_image_id;
+					$enesdogan_href     = $enesdogan_portfolio_url;
+					if ( in_array( $enesdogan_image_id, $enesdogan_portfolio_ids, true ) ) {
+						$enesdogan_href .= '#portfolio-img-' . $enesdogan_image_id;
+					}
+					?>
 					<li <?php enesdogan_reveal( 'scale-down', $enesdogan_i * 0.06 ); ?>>
-						<?php
-						echo enesdogan_image(
-							(int) $enesdogan_image_id,
-							'enesdogan-card',
-							array(
-								'sizes'        => '(max-width: 62em) 33vw, 15vw',
-								'fallback_alt' => $enesdogan_title,
-							)
-						); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						?>
+						<?php if ( '' !== $enesdogan_href ) : ?>
+						<a href="<?php echo esc_url( $enesdogan_href ); ?>">
+						<?php endif; ?>
+							<?php
+							echo enesdogan_image(
+								$enesdogan_image_id,
+								'enesdogan-card',
+								array(
+									'sizes'        => '(max-width: 62em) 33vw, 15vw',
+									'fallback_alt' => $enesdogan_title,
+								)
+							); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							?>
+						<?php if ( '' !== $enesdogan_href ) : ?>
+						</a>
+						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>
 			</ul>

@@ -280,6 +280,7 @@ function enesdogan_detail_page_fields(): array {
 			'sub_fields'   => array(
 				enesdogan_field_text( 'addon_name', __( 'Option', 'enesdogan' ) ),
 				enesdogan_field_text( 'addon_price', __( 'Tarif', 'enesdogan' ) ),
+				enesdogan_field_textarea( 'addon_note', __( 'Note (optionnel)', 'enesdogan' ), array( 'rows' => 2 ) ),
 			),
 		),
 		array(
@@ -807,6 +808,13 @@ function enesdogan_register_field_groups(): void {
 				enesdogan_field_text( 'contact_email', __( 'E-mail', 'enesdogan' ) ),
 				enesdogan_field_text( 'contact_phone', __( 'Téléphone', 'enesdogan' ) ),
 				enesdogan_field_text( 'contact_city', __( 'Ville', 'enesdogan' ), array( 'default_value' => 'Paris, France' ) ),
+				array(
+					'key'          => enesdogan_key( 'google_review_url' ),
+					'name'         => 'google_review_url',
+					'label'        => __( 'Lien avis Google', 'enesdogan' ),
+					'type'         => 'url',
+					'instructions' => __( 'Le lien court "Écrire un avis" depuis la fiche Google Business — étoiles et texte vides, à remplir par le client.', 'enesdogan' ),
+				),
 				array(
 					'key'          => enesdogan_key( 'social_links' ),
 					'name'         => 'social_links',

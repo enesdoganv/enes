@@ -14,9 +14,8 @@
 /* --- Booking band ------------------------------------------------------- */
 
 .footer-cta {
-	/* Same muted green as the announcement bar, so the two bookend the page. */
-	background-color: var(--c-announce-bg);
-	color: var(--c-announce-fg);
+	background-color: var(--c-ink);
+	color: var(--c-on-dark);
 }
 
 .footer-cta__inner {
@@ -48,7 +47,6 @@
 	font-family: var(--font-body);
 	font-size: 1rem;
 	line-height: 1.8;
-	/* 0.95 keeps it secondary to the title while clearing WCAG AA's 4.5:1 on the green (0.82 measured ~3.98:1). */
 	opacity: 0.95;
 }
 
@@ -122,6 +120,35 @@
 	color: var(--c-ink);
 	text-decoration: underline;
 	text-underline-offset: 0.35em;
+}
+
+/*
+ * Squared, on-brand like every other .btn on the site, but a size down and
+ * in WhatsApp's own green — the footer stays quiet everywhere else, so this
+ * is the one spot allowed a colour of its own.
+ */
+.btn--whatsapp {
+	min-height: 2.5rem;
+	margin-top: 0.75rem;
+	padding: 0.5rem 1.125rem;
+	gap: 0.5rem;
+	border-color: #25d366;
+	background-color: #25d366;
+	color: #fff;
+	font-size: 0.8125rem;
+	font-weight: 700;
+}
+
+.btn--whatsapp:hover,
+.btn--whatsapp:focus-visible {
+	background-color: transparent;
+	color: #25d366;
+}
+
+.btn--whatsapp svg {
+	width: 1.25rem;
+	height: 1.25rem;
+	flex-shrink: 0;
 }
 
 .footer-grid__social {

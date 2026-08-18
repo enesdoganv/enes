@@ -20,7 +20,7 @@ while ( have_posts() ) :
 	$enesdogan_terms      = get_the_category();
 	?>
 
-	<article <?php post_class(); ?>>
+	<article <?php post_class(); ?> data-view-track="<?php echo esc_attr( (string) get_the_ID() ); ?>">
 
 		<header class="article-header">
 			<div class="container">

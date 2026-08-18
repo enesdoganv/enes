@@ -7,6 +7,13 @@
  */
 
 :root {
+	/*
+	 * The site keeps a fixed light identity rather than following the OS
+	 * theme, so tell the UA that plainly — otherwise a forced dark mode can
+	 * repaint native controls (e.g. <select>) in a way that fights the design.
+	 */
+	color-scheme: light;
+
 	/* --- Colour ------------------------------------------------------- */
 	--c-ink: #1c1c1a;          /* headings          — ref rgb(28,28,26)  */
 	--c-body: #373737;         /* body copy         — ref rgb(55,55,55)  */
@@ -38,13 +45,17 @@
 
 	/*
 	 * --- Typography ------------------------------------------------------
-	 * Freight Big Pro and Cardo are the reference site's actual typefaces,
-	 * loaded from the client's Adobe Fonts kit (inc/assets.php). Georgia is
-	 * the fallback stack, not a substitute typeface — it only paints if the
-	 * Adobe stylesheet fails to load.
+	 * Cormorant Garamond (headings) and Cardo (body), self-hosted with full
+	 * Turkish glyph coverage (see assets/fonts/fonts.css). Previously the
+	 * client's Adobe Fonts kit served Freight Big Pro/Cardo instead, but that
+	 * kit — and its Cormorant Garamond option too — is missing several
+	 * Turkish capitals (İ, Ğ at minimum), silently substituting a mismatched
+	 * fallback font for just those glyphs. Georgia is the fallback stack,
+	 * not a substitute typeface — it only paints if the self-hosted files
+	 * fail to load.
 	 */
-	--font-display: "freight-big-pro", Georgia, "Times New Roman", serif;
-	--font-body: "cardo", Georgia, "Times New Roman", serif;
+	--font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+	--font-body: "Cardo", Georgia, "Times New Roman", serif;
 	--font-ui: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
 		Arial, "Noto Sans", "Liberation Sans", sans-serif;
 

@@ -22,6 +22,31 @@ $enesdogan_page_id = (int) get_option( 'page_for_posts' );
 $enesdogan_intro   = $enesdogan_page_id && function_exists( 'get_field' )
 	? (string) get_field( 'page_intro', $enesdogan_page_id )
 	: '';
+
+/*
+ * Search needs every article, not just the current page of the paginated
+ * feed below — a separate, uncapped-ish query for the client-side index.
+ */
+$enesdogan_search_index = array();
+
+foreach (
+	get_posts(
+		array(
+			'post_type'        => 'post',
+			'post_status'      => 'publish',
+			'posts_per_page'   => 200,
+			'orderby'          => 'date',
+			'order'            => 'DESC',
+			'suppress_filters' => false,
+		)
+	) as $enesdogan_search_post
+) {
+	$enesdogan_search_index[] = array(
+		'title'   => get_the_title( $enesdogan_search_post ),
+		'url'     => get_permalink( $enesdogan_search_post ),
+		'excerpt' => (string) get_field( 'article_standfirst', $enesdogan_search_post->ID ),
+	);
+}
 ?>
 
 <section class="container feed-intro" <?php enesdogan_reveal( 'fade' ); ?>>
@@ -34,9 +59,30 @@ $enesdogan_intro   = $enesdogan_page_id && function_exists( 'get_field' )
 	<?php endif; ?>
 </section>
 
-<?php if ( have_posts() ) : ?>
-	<section class="container">
-		<ul class="feed-list grid">
+<script type="application/json" id="journal-search-data"><?php echo wp_json_encode( $enesdogan_search_index ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></script>
+
+<div class="container">
+	<div class="page-with-sidebar">
+		<?php get_template_part( 'template-parts/journal/most-read' ); ?>
+
+		<div class="page-with-sidebar__main">
+			<div class="live-search" data-journal-search>
+				<label class="screen-reader-text" for="journal-search-input">
+					<?php esc_html_e( 'Rechercher un article', 'enesdogan' ); ?>
+				</label>
+				<input
+					type="search"
+					id="journal-search-input"
+					class="live-search__input"
+					autocomplete="off"
+					placeholder="<?php esc_attr_e( 'Rechercher un article…', 'enesdogan' ); ?>"
+					data-no-results="<?php esc_attr_e( 'Aucun article ne correspond à votre recherche.', 'enesdogan' ); ?>"
+				>
+				<ul class="live-search__results" hidden></ul>
+			</div>
+
+			<?php if ( have_posts() ) : ?>
+	<ul class="feed-list grid">
 			<?php
 			$enesdogan_i = 0;
 
@@ -92,23 +138,23 @@ $enesdogan_intro   = $enesdogan_page_id && function_exists( 'get_field' )
 			?>
 		</ul>
 
-		<?php
-		the_posts_pagination(
-			array(
-				'mid_size'  => 1,
-				'prev_text' => __( 'Précédent', 'enesdogan' ),
-				'next_text' => __( 'Suivant', 'enesdogan' ),
-			)
-		);
-		?>
-	</section>
-<?php else : ?>
-	<section class="container">
-		<div class="article-body">
-			<p><?php esc_html_e( 'Aucun article pour le moment.', 'enesdogan' ); ?></p>
+			<?php
+			the_posts_pagination(
+				array(
+					'mid_size'  => 1,
+					'prev_text' => __( 'Précédent', 'enesdogan' ),
+					'next_text' => __( 'Suivant', 'enesdogan' ),
+				)
+			);
+			?>
+			<?php else : ?>
+			<div class="article-body">
+				<p><?php esc_html_e( 'Aucun article pour le moment.', 'enesdogan' ); ?></p>
+			</div>
+			<?php endif; ?>
 		</div>
-	</section>
-<?php endif; ?>
+	</div>
+</div>
 
 <?php
 // The loop is finished; restore the main query before rendering page-level parts.

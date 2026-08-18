@@ -170,9 +170,10 @@ function enesdogan_schema_person(): array {
 		$node['url'] = (string) get_permalink( $about_page );
 	}
 
-	// Paris is where the work happens, not a postal address we can verify.
 	$node['address'] = array(
 		'@type'           => 'PostalAddress',
+		'streetAddress'   => '39 Av. de la Bourdonnais',
+		'postalCode'      => '75007',
 		'addressLocality' => 'Paris',
 		'addressCountry'  => 'FR',
 	);
@@ -185,10 +186,6 @@ function enesdogan_schema_person(): array {
  *
  * ProfessionalService is a LocalBusiness subtype, so it already carries the
  * local-search properties without inventing a second Organization node.
- *
- * No street address, no coordinates and no opening hours: there is no verified
- * premises behind them, and a local signal we cannot back up is worse than a
- * missing one — it contradicts the Business Profile the moment one exists.
  *
  * @return array<string,mixed>
  */
@@ -210,8 +207,16 @@ function enesdogan_schema_organization(): array {
 		),
 		'address'     => array(
 			'@type'           => 'PostalAddress',
+			'streetAddress'   => '39 Av. de la Bourdonnais',
+			'postalCode'      => '75007',
 			'addressLocality' => 'Paris',
 			'addressCountry'  => 'FR',
+		),
+		'openingHoursSpecification' => array(
+			'@type'     => 'OpeningHoursSpecification',
+			'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ),
+			'opens'     => '06:00',
+			'closes'    => '23:00',
 		),
 	);
 
@@ -224,6 +229,8 @@ function enesdogan_schema_organization(): array {
 		'geoRadius' => '50000',
 		'address'   => array(
 			'@type'           => 'PostalAddress',
+			'streetAddress'   => '39 Av. de la Bourdonnais',
+			'postalCode'      => '75007',
 			'addressLocality' => 'Paris',
 			'addressCountry'  => 'FR',
 		),

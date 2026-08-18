@@ -651,3 +651,359 @@ function enesdogan_filter_related_products_by_language( array $related_ids ): ar
 	);
 }
 add_filter( 'woocommerce_related_products', 'enesdogan_filter_related_products_by_language' );
+
+/**
+ * Merged reservation + contact view on every booking-type product page.
+ *
+ * Wraps the native gallery + summary (title, WC Bookings calendar, add-to-
+ * cart) in a "particulier" panel alongside a contact form, with a
+ * particulier/entreprise toggle above it (see template-parts/contact/toggle
+ * and business-panel). Scoped to `is_type('booking')` so it only touches the
+ * five service reservation products (couple, proposal, engagement, family,
+ * Pack Parisien) — quote-based services (wedding, elopement) and the gift
+ * card product are untouched.
+ *
+ * Deliberately hooks around the native gallery/summary markup instead of
+ * replacing it: WC Bookings' date/time picker JS binds to that exact DOM,
+ * and re-templating it risks breaking the calendar.
+ */
+function enesdogan_is_booking_product(): bool {
+	global $product;
+	return $product instanceof WC_Product && $product->is_type( 'booking' );
+}
+
+function enesdogan_merged_reservation_open(): void {
+	if ( ! enesdogan_is_booking_product() ) {
+		return;
+	}
+	get_template_part( 'template-parts/contact/toggle' );
+	echo '<div class="audience-panel merged-reservation" id="panel-particulier" role="tabpanel" aria-labelledby="tab-particulier">';
+}
+add_action( 'woocommerce_before_single_product', 'enesdogan_merged_reservation_open', 5 );
+
+/**
+ * Column heading for the left (booking) side — sits above the gallery,
+ * giving the two-column split a visible header instead of the gallery just
+ * starting cold. Mirrored on the right by the heading inside
+ * enesdogan_merged_reservation_contact_column() below.
+ */
+function enesdogan_merged_reservation_left_heading(): void {
+	if ( ! enesdogan_is_booking_product() ) {
+		return;
+	}
+	?>
+	<div class="merged-reservation__col-heading merged-reservation__col-heading--left">
+		<span><?php esc_html_e( 'Réservation', 'enesdogan' ); ?></span>
+		<span class="merged-reservation__col-heading-note"><?php esc_html_e( 'Réservez votre séance ci-dessous', 'enesdogan' ); ?></span>
+		<span class="merged-reservation__or" aria-hidden="true"><?php esc_html_e( 'OU', 'enesdogan' ); ?></span>
+	</div>
+	<?php
+}
+add_action( 'woocommerce_before_single_product_summary', 'enesdogan_merged_reservation_left_heading', 5 );
+
+function enesdogan_merged_reservation_contact_column(): void {
+	if ( ! enesdogan_is_booking_product() ) {
+		return;
+	}
+	?>
+	<div class="merged-reservation__contact">
+		<div class="merged-reservation__col-heading">
+			<?php esc_html_e( 'Formulaire de contact', 'enesdogan' ); ?>
+			<span class="merged-reservation__col-heading-note"><?php esc_html_e( 'Réponse sous 48h', 'enesdogan' ); ?></span>
+		</div>
+		<p class="merged-reservation__scroll-prompt">
+			<a href="#merged-reservation-form">
+				<?php esc_html_e( 'Réserver tout de suite : faites défiler la page', 'enesdogan' ); ?>
+				<svg viewBox="0 0 12 28" aria-hidden="true" focusable="false">
+					<path d="M6 1v26m0 0l-5.5-5.5M6 27l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1"/>
+				</svg>
+			</a>
+		</p>
+		<?php enesdogan_merged_reservation_extras(); ?>
+		<?php get_template_part( 'template-parts/contact/form' ); ?>
+	</div>
+	<?php
+}
+add_action( 'woocommerce_after_single_product_summary', 'enesdogan_merged_reservation_contact_column', 1 );
+
+function enesdogan_merged_reservation_close(): void {
+	if ( ! enesdogan_is_booking_product() ) {
+		return;
+	}
+	echo '</div>'; // .audience-panel#panel-particulier
+	echo '<div class="container">';
+	get_template_part( 'template-parts/contact/business-panel' );
+	echo '</div>';
+}
+add_action( 'woocommerce_after_single_product', 'enesdogan_merged_reservation_close', 5 );
+
+/**
+ * Anchor point for the mobile "scroll to reserve" prompt, and the grid slots
+ * for gallery / summary / contact column (see 13-shop.css).
+ */
+function enesdogan_merged_reservation_form_anchor(): void {
+	if ( ! enesdogan_is_booking_product() ) {
+		return;
+	}
+	echo '<span id="merged-reservation-form" class="merged-reservation__anchor" aria-hidden="true"></span>';
+}
+add_action( 'woocommerce_single_product_summary', 'enesdogan_merged_reservation_form_anchor', 4 );
+
+/**
+ * Cancellation-policy note and paid add-on checkboxes on every booking
+ * product page.
+ *
+ * The add-ons (extra outfit, film session, prints, express delivery — one set
+ * per service) already existed as marketing copy on each service's hub page
+ * (svc_addons_0-3 ACF fields), never as something a client could actually
+ * select at booking time. Reversed here via each hub page's own `booking_url`
+ * field, which already points at this exact product — no new field to keep
+ * in sync by hand.
+ */
+function enesdogan_find_hub_page_for_product( int $product_id ): int {
+	$permalink = get_permalink( $product_id );
+	if ( ! $permalink ) {
+		return 0;
+	}
+	$pages = get_posts(
+		array(
+			'post_type'      => 'page',
+			'posts_per_page' => 1,
+			'post_status'    => 'publish',
+			'meta_key'       => 'booking_url',
+			'meta_value'     => $permalink,
+			'fields'         => 'ids',
+		)
+	);
+	return $pages ? (int) $pages[0] : 0;
+}
+
+/**
+ * Booking products are priced at a flat €100 reservation deposit, not the
+ * real package price — shown alone (e.g. on the related-products grid,
+ * which has no room for the explanatory note the single product page
+ * carries), "100 €" reads as the full price of a wedding-proposal shoot,
+ * which is misleading. Show the real starting price from the linked
+ * service page instead, with the deposit spelled out alongside it.
+ */
+function enesdogan_booking_price_html( string $price_html, $product ): string {
+	if ( ! $product instanceof WC_Product || ! $product->is_type( 'booking' ) ) {
+		return $price_html;
+	}
+
+	$hub_id = enesdogan_find_hub_page_for_product( $product->get_id() );
+	if ( ! $hub_id ) {
+		return $price_html;
+	}
+
+	$starting_price = (float) get_field( 'starting_price', $hub_id );
+	if ( $starting_price <= 0 ) {
+		return $price_html;
+	}
+
+	return sprintf(
+		'<span class="booking-price__from">%s</span> <span class="booking-price__deposit-note">%s</span>',
+		sprintf(
+			/* translators: %s: formatted starting price, e.g. "390 €". */
+			__( 'À partir de %s', 'enesdogan' ),
+			wc_price( $starting_price )
+		),
+		sprintf(
+			/* translators: %s: formatted deposit amount, e.g. "100 €". */
+			__( '(acompte de %s à la réservation)', 'enesdogan' ),
+			wc_price( (float) $product->get_price() )
+		)
+	);
+}
+add_filter( 'woocommerce_get_price_html', 'enesdogan_booking_price_html', 10, 2 );
+
+/**
+ * @return array<int,array{key:string,name:string,price:float,label:string}>
+ */
+function enesdogan_get_addons_for_product( int $product_id ): array {
+	$hub_id = enesdogan_find_hub_page_for_product( $product_id );
+	if ( ! $hub_id ) {
+		return array();
+	}
+
+	$rows = get_field( 'svc_addons', $hub_id );
+	if ( ! is_array( $rows ) ) {
+		return array();
+	}
+
+	$out = array();
+	foreach ( $rows as $index => $row ) {
+		$name  = trim( (string) ( $row['addon_name'] ?? '' ) );
+		$label = trim( (string) ( $row['addon_price'] ?? '' ) );
+
+		if ( '' === $name || '' === $label ) {
+			continue;
+		}
+
+		preg_match( '/[\d]+(?:[.,]\d+)?/', $label, $matches );
+		$price = isset( $matches[0] ) ? (float) str_replace( ',', '.', $matches[0] ) : 0.0;
+
+		if ( $price <= 0 ) {
+			continue;
+		}
+
+		$out[] = array(
+			'key'   => 'addon_' . $index,
+			'name'  => $name,
+			'price' => $price,
+			'label' => $label,
+		);
+	}
+
+	return $out;
+}
+
+function enesdogan_merged_reservation_extras(): void {
+	if ( ! enesdogan_is_booking_product() ) {
+		return;
+	}
+
+	global $product;
+	$addons = enesdogan_get_addons_for_product( $product->get_id() );
+	?>
+	<p class="merged-reservation__deposit-note">
+		<?php esc_html_e( 'Le montant ci-dessus correspond à l’acompte de réservation (100 €). Le solde, options incluses, est réglé le jour de la séance par carte ou en espèces.', 'enesdogan' ); ?>
+	</p>
+
+	<p class="merged-reservation__cancellation-note">
+		* <?php esc_html_e( 'Annulation gratuite jusqu’à 14 jours avant la séance. Passé ce délai, l’acompte de 100 € reste acquis.', 'enesdogan' ); ?>
+	</p>
+
+	<?php if ( ! empty( $addons ) ) : ?>
+		<fieldset class="merged-reservation__addons">
+			<legend><?php esc_html_e( 'Options', 'enesdogan' ); ?></legend>
+			<?php foreach ( $addons as $addon ) : ?>
+				<label class="merged-reservation__addon">
+					<input
+						type="checkbox"
+						name="enesdogan_addons[]"
+						value="<?php echo esc_attr( $addon['key'] ); ?>"
+						data-price="<?php echo esc_attr( (string) $addon['price'] ); ?>"
+					>
+					<span class="merged-reservation__addon-name"><?php echo esc_html( $addon['name'] ); ?></span>
+					<span class="merged-reservation__addon-price"><?php echo esc_html( $addon['label'] ); ?></span>
+				</label>
+			<?php endforeach; ?>
+			<p class="merged-reservation__addons-total" data-addons-total-wrap hidden>
+				<?php esc_html_e( 'Options sélectionnées (réglées le jour de la séance)', 'enesdogan' ); ?>:
+				<span data-addons-total>0 €</span>
+			</p>
+		</fieldset>
+	<?php endif; ?>
+	<?php
+}
+/*
+ * Called directly from enesdogan_merged_reservation_contact_column() above,
+ * not hooked on its own. WC Bookings mounts a React app that owns the whole
+ * .summary column and re-renders it on every date/time selection — anything
+ * placed there via a WooCommerce hook (before_add_to_cart_button, even
+ * before_add_to_cart_form) gets wiped the moment a date is picked, checked
+ * state and all. The contact column is a plain PHP-rendered sibling React
+ * never touches, so the add-ons live there instead; nothing about them needs
+ * to be inside <form class="cart"> since selection travels to the server via
+ * a cookie (see enesdogan_add_addons_to_cart_item), not form fields.
+ */
+
+/**
+ * Capture the selected add-ons at add-to-cart time, priced against the
+ * server-side list (never trusting the client's data-price attributes), and
+ * apply the total to the cart item's price so it flows through cart, checkout
+ * and the order as normal WooCommerce line-item pricing.
+ */
+function enesdogan_add_addons_to_cart_item( array $cart_item_data, int $product_id ): array {
+	/*
+	 * WooCommerce Bookings adds to cart through its own `add_booking_to_cart`
+	 * AJAX endpoint (a GET request carrying only date/product_id/security),
+	 * not a normal form POST — so $_POST never carries these checkboxes for a
+	 * booking product. A cookie survives that request regardless (browsers
+	 * send it on every request to the origin), which a plain POST-based
+	 * fallback below also covers for any non-booking product that reaches
+	 * this filter through a standard add-to-cart form submit.
+	 */
+	$raw = '';
+	if ( ! empty( $_POST['enesdogan_addons'] ) && is_array( $_POST['enesdogan_addons'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- add-to-cart already goes through WooCommerce's own nonce.
+		$raw = implode( ',', wp_unslash( (array) $_POST['enesdogan_addons'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	} elseif ( ! empty( $_COOKIE['enesdogan_addons'] ) ) {
+		$raw = (string) wp_unslash( $_COOKIE['enesdogan_addons'] );
+	}
+
+	if ( '' === $raw ) {
+		return $cart_item_data;
+	}
+
+	$available   = enesdogan_get_addons_for_product( $product_id );
+	$available   = wp_list_pluck( $available, null, 'key' );
+	$selected    = array_map( 'sanitize_text_field', explode( ',', $raw ) );
+	$chosen      = array();
+	$extra_price = 0.0;
+
+	foreach ( $selected as $key ) {
+		if ( isset( $available[ $key ] ) ) {
+			$chosen[]     = $available[ $key ];
+			$extra_price += $available[ $key ]['price'];
+		}
+	}
+
+	if ( ! empty( $chosen ) ) {
+		$cart_item_data['enesdogan_addons']       = $chosen;
+		$cart_item_data['enesdogan_addons_price'] = $extra_price;
+	}
+
+	// Consumed — clear it so it can't leak onto an unrelated later purchase.
+	if ( ! empty( $_COOKIE['enesdogan_addons'] ) ) {
+		unset( $_COOKIE['enesdogan_addons'] );
+		setcookie( 'enesdogan_addons', '', time() - HOUR_IN_SECONDS, COOKIEPATH ?: '/', COOKIE_DOMAIN );
+	}
+
+	return $cart_item_data;
+}
+add_filter( 'woocommerce_add_cart_item_data', 'enesdogan_add_addons_to_cart_item', 10, 2 );
+
+/*
+ * Add-ons are never charged online: the product price is a flat €100
+ * booking deposit regardless of package or selected options, and everything
+ * else (base package + add-ons) is settled in person on the day of the
+ * session. Selection is still captured (see enesdogan_add_addons_to_cart_item
+ * above and enesdogan_display_addons_in_cart/enesdogan_save_addons_to_order_item
+ * below) purely so the photographer sees what was chosen, but it never
+ * touches the cart item's price.
+ */
+
+function enesdogan_display_addons_in_cart( array $item_data, array $cart_item ): array {
+	if ( ! empty( $cart_item['enesdogan_addons'] ) ) {
+		foreach ( $cart_item['enesdogan_addons'] as $addon ) {
+			$item_data[] = array(
+				'name'  => $addon['name'],
+				'value' => $addon['label'],
+			);
+		}
+	}
+	return $item_data;
+}
+add_filter( 'woocommerce_get_item_data', 'enesdogan_display_addons_in_cart', 10, 2 );
+
+/**
+ * Carry the same add-on line items onto the order at checkout, so they're
+ * still visible on the order confirmation and in admin after the cart empties.
+ */
+function enesdogan_save_addons_to_order_item( WC_Order_Item_Product $item, string $cart_item_key, array $values ): void {
+	if ( ! empty( $values['enesdogan_addons'] ) ) {
+		foreach ( $values['enesdogan_addons'] as $addon ) {
+			$item->add_meta_data( $addon['name'], $addon['label'] );
+		}
+	}
+}
+add_action( 'woocommerce_checkout_create_order_line_item', 'enesdogan_save_addons_to_order_item', 10, 3 );
+
+/**
+ * The "Description" and "Informations complémentaires" tab panels each print
+ * their own <h2> matching the tab's own label, directly under it — remove the
+ * redundant heading, the tab button already says the same thing.
+ */
+add_filter( 'woocommerce_product_description_heading', '__return_empty_string' );
+add_filter( 'woocommerce_product_additional_information_heading', '__return_empty_string' );

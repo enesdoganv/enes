@@ -32,7 +32,7 @@ $enesdogan_subjects = enesdogan_enquiry_subjects();
 	<input type="hidden" name="action" value="<?php echo esc_attr( ENESDOGAN_FORM_ACTION ); ?>">
 
 	<?php if ( '' !== $enesdogan_message ) : ?>
-		<p class="cform__notice cform__notice--<?php echo esc_attr( $enesdogan_state ); ?>" role="status">
+		<p class="cform__notice cform__notice--<?php echo esc_attr( $enesdogan_state ); ?>" role="status" aria-live="polite">
 			<?php echo esc_html( $enesdogan_message ); ?>
 		</p>
 	<?php endif; ?>
@@ -97,7 +97,7 @@ $enesdogan_subjects = enesdogan_enquiry_subjects();
 					continue;
 				}
 				?>
-				<label class="cform__choice">
+				<label class="cform__choice<?php echo 'autre' === $enesdogan_key ? ' cform__choice--wide' : ''; ?>">
 					<input
 						type="checkbox"
 						name="enesdogan_subject[]"
@@ -116,6 +116,6 @@ $enesdogan_subjects = enesdogan_enquiry_subjects();
 	</p>
 
 	<p class="cform__actions">
-		<button class="btn" type="submit"><?php esc_html_e( 'Envoyer', 'enesdogan' ); ?></button>
+		<button class="btn" type="submit" data-sending-label="<?php esc_attr_e( 'Envoi…', 'enesdogan' ); ?>"><?php esc_html_e( 'Envoyer', 'enesdogan' ); ?></button>
 	</p>
 </form>

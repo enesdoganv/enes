@@ -1,0 +1,191 @@
+/* --- Live search -----------------------------------------------------------
+ * Shared by the FAQ page and the Journal listing: a single input that opens
+ * a dropdown of matching results (matched text wrapped in <mark>) as you
+ * type. FAQ jump-scrolls to the matched answer (faq-search.js); Journal
+ * navigates to the matched article (journal-search.js).
+ */
+
+.live-search {
+	position: relative;
+	max-width: 32rem;
+	margin: 0 0 var(--space-section);
+}
+
+.live-search__input {
+	width: 100%;
+	padding: 0.875rem 1.25rem;
+	border: 1px solid var(--c-rule);
+	background-color: var(--c-bg);
+	font-family: var(--font-body);
+	font-size: 1rem;
+	color: var(--c-ink);
+	appearance: none;
+}
+
+.live-search__input::-webkit-search-cancel-button {
+	appearance: none;
+}
+
+.live-search__input:focus-visible {
+	outline: 2px solid var(--c-ink);
+	outline-offset: 2px;
+}
+
+.live-search__results {
+	position: absolute;
+	inset-inline: 0;
+	top: calc(100% + 0.25rem);
+	z-index: 5;
+	max-height: 20rem;
+	overflow-y: auto;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background-color: var(--c-bg);
+	border: 1px solid var(--c-rule);
+	box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.08);
+}
+
+.live-search__results button {
+	display: block;
+	width: 100%;
+	padding: 0.75rem 1.25rem;
+	border: none;
+	border-bottom: 1px solid var(--c-rule);
+	background: none;
+	font-family: var(--font-body);
+	font-size: 0.9375rem;
+	line-height: 1.4;
+	text-align: left;
+	color: var(--c-ink);
+	cursor: pointer;
+}
+
+.live-search__results li:last-child button {
+	border-bottom: none;
+}
+
+.live-search__results button:hover,
+.live-search__results button:focus-visible {
+	background-color: var(--c-rule-faint);
+}
+
+.live-search__results mark {
+	background-color: var(--c-rule-faint);
+	font-weight: 600;
+	font-style: normal;
+	color: inherit;
+}
+
+.live-search__result-excerpt {
+	display: block;
+	margin-top: 0.125rem;
+	font-size: 0.8125rem;
+	color: var(--c-muted);
+}
+
+.live-search__empty {
+	padding: 0.75rem 1.25rem;
+	font-size: 0.9375rem;
+	color: var(--c-muted);
+}
+
+/* Brief pulse when an FAQ search result scrolls a question into view. */
+.faq-list h2.is-highlighted {
+	animation: enesdogan-faq-pulse 1.6s ease-out;
+}
+
+@keyframes enesdogan-faq-pulse {
+	0% {
+		color: var(--c-muted);
+	}
+	20% {
+		color: var(--c-ink);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.faq-list h2.is-highlighted {
+		animation: none;
+	}
+}
+
+/* --- Sidebar + most-read widget -------------------------------------------
+ * Two-column layout for the FAQ and Journal pages: a slim sticky sidebar
+ * (most-read articles) beside the main content.
+ */
+
+.page-with-sidebar {
+	display: grid;
+	grid-template-columns: 15rem minmax(0, 1fr);
+	gap: clamp(2rem, 1rem + 4vw, 4rem);
+	align-items: start;
+	padding-block: var(--space-section);
+}
+
+.sidebar-widget {
+	position: sticky;
+	top: 6rem;
+	padding: 1.5rem;
+	border: 1px solid var(--c-rule);
+}
+
+.sidebar-widget__heading {
+	margin-bottom: 1rem;
+	font-family: var(--font-display);
+	font-size: 0.9375rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.most-read__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: most-read;
+}
+
+.most-read__list li {
+	counter-increment: most-read;
+	padding: 0.625rem 0;
+	border-top: 1px solid var(--c-rule-faint);
+}
+
+.most-read__list li:first-child {
+	border-top: none;
+	padding-top: 0;
+}
+
+.most-read__list a {
+	display: flex;
+	gap: 0.625rem;
+	font-size: 0.9375rem;
+	line-height: 1.4;
+	color: var(--c-body);
+	text-decoration: none;
+}
+
+.most-read__list a::before {
+	content: counter(most-read);
+	flex: 0 0 auto;
+	font-family: var(--font-display);
+	color: var(--c-muted);
+}
+
+.most-read__list a:hover,
+.most-read__list a:focus-visible {
+	color: var(--c-ink);
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
+@media (max-width: 61.9375em) {
+	.page-with-sidebar {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sidebar-widget {
+		position: static;
+		max-width: 24rem;
+	}
+}

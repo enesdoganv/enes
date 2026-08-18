@@ -108,6 +108,13 @@
 	list-style: none;
 }
 
+.svc-packages__deposit-note {
+	margin-top: 2.5rem;
+	font-size: 0.8125rem;
+	text-align: center;
+	color: var(--c-muted);
+}
+
 .svc-package {
 	display: flex;
 	flex-direction: column;
@@ -265,6 +272,13 @@
 	font-size: var(--fs-meta);
 	letter-spacing: var(--ls-meta);
 	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
+.svc-addon__note {
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+	line-height: 1.5;
 	color: var(--c-muted);
 }
 

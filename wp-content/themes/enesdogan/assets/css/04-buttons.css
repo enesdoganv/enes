@@ -56,6 +56,28 @@
 	color: var(--c-on-dark);
 }
 
+/* Transparent fill at rest, filling in on hover — inverse of the default .btn. */
+.btn--outline {
+	background-color: transparent;
+	color: var(--c-button-bg);
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+	background-color: var(--c-button-bg);
+	color: var(--c-button-fg);
+}
+
+.btn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+	background-color: var(--c-button-bg);
+	color: var(--c-button-fg);
+}
+
 /* Quiet inline link with an animated rule — used for "read the story" links. */
 .link-underline {
 	display: inline-block;

@@ -114,6 +114,9 @@ function enesdogan_image( int $attachment_id, string $size = 'large', array $arg
 		$attr['fetchpriority'] = $args['fetchpriority'];
 		// An eager, high-priority image must not also be lazy.
 		$attr['loading']       = 'eager';
+		// Smush's JS lazy-loader ignores loading="eager" and defers this
+		// image's real src anyway unless explicitly told to skip it.
+		$attr['class']          = trim( $attr['class'] . ' skip-lazy' );
 	}
 
 	$html = wp_get_attachment_image( $attachment_id, $size, false, $attr );

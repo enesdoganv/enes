@@ -64,7 +64,8 @@ function enesdogan_enquiry_subjects(): array {
 		'fiancailles'        => __( 'Fiançailles', 'enesdogan' ),
 		'mariage'            => __( 'Mariage', 'enesdogan' ),
 		'famille'            => __( 'Famille', 'enesdogan' ),
-		'vacances'           => __( 'Vacances à Paris', 'enesdogan' ),
+		'vacances'           => __( 'Pack Parisien', 'enesdogan' ),
+		'autre'              => __( 'Autre (merci de préciser la séance envisagée dans votre message)', 'enesdogan' ),
 		'professionnel'      => __( 'Projet professionnel', 'enesdogan' ),
 	);
 }

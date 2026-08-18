@@ -11,11 +11,18 @@ defined( 'ABSPATH' ) || exit;
 
 /*
  * Pages that lead with a full-height slideshow get the transparent, overlaid
- * header; every other page gets the solid static one.
+ * header; every other page gets the solid static one. A service page reached
+ * via ?ref=hero skips its own banner (see templates/page-service.php), so the
+ * header has no hero image to sit transparently over either — without this it
+ * rendered its white-on-white text against the plain page background.
  */
-$enesdogan_has_hero = is_page_template( 'templates/page-home.php' )
+$enesdogan_from_hero = isset( $_GET['ref'] ) && 'hero' === $_GET['ref']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display toggle, no state change.
+
+$enesdogan_has_hero = ! $enesdogan_from_hero && (
+	is_page_template( 'templates/page-home.php' )
 	|| is_page_template( 'templates/page-about.php' )
-	|| ( is_singular() && function_exists( 'get_field' ) && ! empty( get_field( 'page_slides' ) ) );
+	|| ( is_singular() && function_exists( 'get_field' ) && ! empty( get_field( 'page_slides' ) ) )
+);
 
 $enesdogan_header_classes = array( 'site-header' );
 
@@ -39,6 +46,7 @@ if ( '' === trim( $enesdogan_suffix ) ) {
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#131211">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php
 	/*

@@ -17,6 +17,30 @@
 	margin-top: 1.5rem;
 }
 
+.page-template-templatespage-service-php .page-intro__body,
+.page-template-templatespage-sector-php .page-intro__body,
+.page-template-templatespage-portfolio-php .page-intro__body {
+	margin-top: 0.5rem;
+}
+
+.page-intro__hero-cta {
+	margin-top: 2rem;
+}
+
+/*
+ * Service pages, Business sector pages (page-sector.php just includes
+ * page-service.php wholesale, same markup) and Portfolio. The banner image
+ * is untouched (still the reference's full 600px) — only the white
+ * section's top padding is trimmed, pulling the title and intro text up
+ * closer to the image so more of the copy lands in view on load without
+ * cropping or resizing the photo itself.
+ */
+.page-template-templatespage-service-php .page-intro,
+.page-template-templatespage-sector-php .page-intro,
+.page-template-templatespage-portfolio-php .page-intro {
+	padding-top: 0;
+}
+
 /* --- What's included ---------------------------------------------------- */
 
 .includes {
@@ -87,7 +111,7 @@
 
 .page-gallery {
 	--grid-cols: 3;
-	--grid-gap: 0.75rem;
+	--grid-gap: 2px;
 	padding-bottom: var(--space-section);
 }
 
@@ -270,6 +294,10 @@
 
 .hub-intro {
 	position: relative;
+	/* Isolates the intro's own z-index scale (0–5 on its children) so it can't
+	   outrank .site-header's dropdown panels, which sit in the same stacking
+	   context otherwise. */
+	z-index: 0;
 	width: 100%;
 	max-width: 1280px;
 	margin-inline: auto;

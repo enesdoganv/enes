@@ -51,6 +51,8 @@ $enesdogan_includes = array(
 	'security.php',        // Hardening: author enumeration, REST users, XML-RPC.
 	'contact-form.php',    // Contact form handling and enquiry storage.
 	'woocommerce.php',     // Gift card product and checkout fields.
+	'view-counter.php',    // Journal post view tracking and "most read" query.
+	'delivery.php',        // Private client photo delivery pages.
 );
 
 foreach ( $enesdogan_includes as $enesdogan_include ) {

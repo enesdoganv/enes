@@ -1456,3 +1456,103 @@ msgstr "Other places in Paris"
 #: templates/page-service.php:95
 msgid "Chaque prestation de ce type est construite sur mesure : parlons de votre projet pour établir une proposition juste."
 msgstr "Every session of this kind is built to fit: tell me about yours and I’ll put together a fair proposal."
+
+#: template-parts/contact/toggle.php
+msgid "Vous êtes particulier ?"
+msgstr "You're an individual?"
+
+#: template-parts/contact/toggle.php
+msgid "Vous êtes une entreprise ?"
+msgstr "You're a business?"
+
+#: template-parts/contact/toggle.php
+msgid "Vous êtes"
+msgstr "You are"
+
+#: inc/woocommerce.php
+msgid "Réserver tout de suite : faites défiler la page"
+msgstr "Book right now: scroll down"
+
+#: inc/woocommerce.php
+msgid "Le montant ci-dessus correspond à l’acompte de réservation (100 €). Le solde, options incluses, est réglé le jour de la séance par carte ou en espèces."
+msgstr "The amount above is the €100 booking deposit. The balance, including any selected options, is paid on the day of the session by card or cash."
+
+#: inc/woocommerce.php
+msgid "Annulation gratuite jusqu’à 14 jours avant la séance. Passé ce délai, l’acompte de 100 € reste acquis."
+msgstr "Free cancellation up to 14 days before the session. Beyond that, the €100 deposit is retained."
+
+#: inc/woocommerce.php
+msgid "Options"
+msgstr "Options"
+
+#: inc/woocommerce.php
+msgid "Options sélectionnées (réglées le jour de la séance)"
+msgstr "Selected options (paid on the day of the session)"
+
+#: template-parts/service/packages.php
+msgid "Un acompte de 100 € confirme la réservation. Le solde est réglé le jour de la séance, par carte ou en espèces."
+msgstr "A €100 deposit confirms the booking. The balance is paid on the day of the session, by card or cash."
+
+#: inc/woocommerce.php
+msgid "Réservation"
+msgstr "Booking"
+
+#: inc/woocommerce.php
+msgid "Formulaire de contact"
+msgstr "Contact form"
+
+#: inc/woocommerce.php
+msgid "Réponse sous 48h"
+msgstr "Reply within 48h"
+
+#: templates/page-faq.php
+msgid "Rechercher une question"
+msgstr "Search a question"
+
+#: templates/page-faq.php
+msgid "Rechercher une question…"
+msgstr "Search a question…"
+
+#: templates/page-faq.php
+msgid "Aucune question ne correspond à votre recherche."
+msgstr "No question matches your search."
+
+#: home.php
+msgid "Rechercher un article…"
+msgstr "Search an article…"
+
+#: home.php
+msgid "Aucun article ne correspond à votre recherche."
+msgstr "No article matches your search."
+
+#: template-parts/journal/most-read.php
+msgid "Les plus lus"
+msgstr "Most read"
+
+#: inc/woocommerce.php
+msgid "Réservez votre séance ci-dessous"
+msgstr "Book your session below"
+
+#: inc/woocommerce.php
+msgid "OU"
+msgstr "OR"
+
+#: inc/contact-form.php
+msgid "Autre (merci de préciser la séance envisagée dans votre message)"
+msgstr "Other (please specify the session you have in mind in your message)"
+
+#: template-parts/contact/service-picker.php
+msgid "Quelle séance vous intéresse ?"
+msgstr "Which session are you interested in?"
+
+#: template-parts/contact/service-picker.php
+msgid "← Revenir au formulaire général"
+msgstr "← Back to the general form"
+
+#: templates/page-contact.php
+msgid "On crée ça ensemble."
+msgstr "We get to create this together."
+
+#: inc/woocommerce.php
+msgid "(acompte de %s à la réservation)"
+msgstr "(%s deposit at booking)"
