@@ -832,6 +832,33 @@ function enesdogan_register_field_groups(): void {
 						),
 					),
 				),
+				/*
+				 * Google Business rating, republished as structured data.
+				 *
+				 * Kept in fields rather than hard-coded because the count moves every
+				 * time a client leaves a review, and a stale number here is a false
+				 * claim rather than a rounding error. Leave either empty and the
+				 * aggregateRating node is dropped entirely.
+				 */
+				array(
+					'key'          => enesdogan_key( 'gbp_rating_value' ),
+					'name'         => 'gbp_rating_value',
+					'label'        => __( 'Note Google (sur 5)', 'enesdogan' ),
+					'type'         => 'number',
+					'min'          => 1,
+					'max'          => 5,
+					'step'         => 0.1,
+					'instructions' => __( 'Note moyenne de la fiche Google Business. À mettre à jour quand elle change.', 'enesdogan' ),
+				),
+				array(
+					'key'          => enesdogan_key( 'gbp_review_count' ),
+					'name'         => 'gbp_review_count',
+					'label'        => __( 'Nombre d\'avis Google', 'enesdogan' ),
+					'type'         => 'number',
+					'min'          => 0,
+					'step'         => 1,
+					'instructions' => __( 'Nombre total d\'avis sur la fiche Google Business. À mettre à jour quand il change.', 'enesdogan' ),
+				),
 			),
 		)
 	);

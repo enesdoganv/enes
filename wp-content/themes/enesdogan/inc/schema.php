@@ -286,6 +286,26 @@ function enesdogan_schema_organization(): array {
 		}
 	}
 
+	/*
+	 * Google Business rating, restated as structured data.
+	 *
+	 * Both values come from the options screen so the count can be kept in step
+	 * with the live Google listing; if either is missing we emit nothing rather
+	 * than publish a rating we cannot stand behind.
+	 */
+	$rating_value = $field( 'gbp_rating_value' );
+	$review_count = $field( 'gbp_review_count' );
+
+	if ( '' !== $rating_value && '' !== $review_count && (float) $rating_value > 0 && (int) $review_count > 0 ) {
+		$node['aggregateRating'] = array(
+			'@type'       => 'AggregateRating',
+			'ratingValue' => (float) $rating_value,
+			'reviewCount' => (int) $review_count,
+			'bestRating'  => 5,
+			'worstRating' => 1,
+		);
+	}
+
 	$logo = enesdogan_schema_image( 0 );
 	$icon = ENESDOGAN_DIR . '/assets/icons/icon-512.png';
 
