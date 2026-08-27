@@ -1556,3 +1556,8 @@ msgstr "We get to create this together."
 #: inc/woocommerce.php
 msgid "(acompte de %s à la réservation)"
 msgstr "(%s deposit at booking)"
+
+#: template-parts/sections/service-preview.php:85
+msgctxt "kicker above the services heading"
+msgid "Prestations"
+msgstr "Sessions"

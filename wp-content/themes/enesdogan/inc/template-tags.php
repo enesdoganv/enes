@@ -241,7 +241,7 @@ function enesdogan_site_tagline(): string {
 
 	$translations = array(
 		'en' => 'Couple and family photographer in Paris',
-		'tr' => "Paris'te çift ve aile fotoğrafçısı",
+		'tr' => "Paris'te düğün, çift ve aile fotoğrafçısı",
 		'es' => 'Fotógrafo de pareja y familia en París',
 	);
 

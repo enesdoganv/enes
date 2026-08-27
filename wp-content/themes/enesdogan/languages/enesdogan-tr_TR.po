@@ -289,7 +289,7 @@ msgstr "Seyahat notu"
 #: inc/acf/fields.php:276
 #: template-parts/service/addons.php:21
 msgid "Options"
-msgstr "Seçenekler"
+msgstr "Ek hizmetler"
 
 #: inc/acf/fields.php:279
 msgid "Ajouter une option"
@@ -335,7 +335,7 @@ msgstr "Kapanış şeridi görselleri"
 #: inc/acf/fields.php:309
 #: templates/page-service.php:142
 msgid "Questions fréquentes"
-msgstr "Sık sorulanlar"
+msgstr "Sık sorulan sorular"
 
 #: inc/acf/fields.php:312
 msgid "Ajouter une question"
@@ -1386,7 +1386,7 @@ msgstr "Bize ulaşın"
 
 #: template-parts/service/experience.php:22
 msgid "Comment ça se passe"
-msgstr "Nasıl ilerliyor"
+msgstr "Nasıl ilerliyoruz"
 
 #: templates/page-about.php:60
 msgid "Je suis prêt — écrivons-nous"
@@ -1434,7 +1434,7 @@ msgstr "Doğru zaman"
 
 #: templates/page-location.php:81
 msgid "Sur place"
-msgstr "Yerinde"
+msgstr "Bilmeniz gerekenler"
 
 #: templates/page-location.php:98
 msgid "Séances réalisées ici"
@@ -1556,3 +1556,8 @@ msgstr "Bunu birlikte yaratıyoruz."
 #: inc/woocommerce.php
 msgid "(acompte de %s à la réservation)"
 msgstr "(rezervasyonda %s kapora)"
+
+#: template-parts/sections/service-preview.php:85
+msgctxt "kicker above the services heading"
+msgid "Prestations"
+msgstr "Hizmetler"

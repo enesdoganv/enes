@@ -175,6 +175,30 @@ function enesdogan_gettext_fallback( string $translated, string $text, string $d
 add_filter( 'gettext_enesdogan', 'enesdogan_gettext_fallback', 10, 3 );
 
 /**
+ * The same fallback, for strings that carry a gettext context.
+ *
+ * _x() runs through the gettext_with_context filter, not gettext, so the
+ * filter above never sees it and the raw French source came through instead.
+ * Context entries are keyed in the .mo the way WordPress keys them: the
+ * context, an EOT byte, then the singular.
+ *
+ * One string needs this today. The kicker above the services heading shares
+ * its French wording with the footer column, but in Turkish both were landing
+ * on the same word, right above a heading that repeated it again.
+ */
+function enesdogan_gettext_context_fallback( string $translated, string $text, string $context, string $domain ): string {
+	if ( 'enesdogan' !== $domain ) {
+		return $translated;
+	}
+
+	$keyed = $context . chr( 4 ) . $text;
+	$found = enesdogan_gettext_fallback( $keyed, $keyed, $domain );
+
+	return $found !== $keyed ? $found : $translated;
+}
+add_filter( 'gettext_with_context_enesdogan', 'enesdogan_gettext_context_fallback', 10, 4 );
+
+/**
  * Generate sub-sizes as WebP.
  *
  * A photography site is almost entirely image bytes, and WebP carries the same

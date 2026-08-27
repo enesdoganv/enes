@@ -163,3 +163,92 @@ function enesdogan_hreflang_tags(): void {
 	);
 }
 add_action( 'wp_head', 'enesdogan_hreflang_tags', 5 );
+
+/**
+ * Emit the x-default hreflang alternate. Polylang emits the four language
+ * alternates itself; this only adds the one value nothing else provides,
+ * pointing at the default-language (French) equivalent of the current page
+ * so browsers/crawlers with no matching language fall back sensibly.
+ */
+function enesdogan_hreflang_x_default(): void {
+	if ( ! enesdogan_has_polylang() ) {
+		return;
+	}
+
+	$url = function_exists( 'pll_home_url' ) ? pll_home_url( ENESDOGAN_DEFAULT_LANG ) : home_url( '/' );
+
+	if ( is_singular() && function_exists( 'pll_get_post' ) ) {
+		$default_post_id = pll_get_post( get_queried_object_id(), ENESDOGAN_DEFAULT_LANG );
+
+		if ( $default_post_id ) {
+			$url = get_permalink( $default_post_id );
+		}
+	}
+
+	if ( ! $url ) {
+		return;
+	}
+
+	printf(
+		'<link rel="alternate" hreflang="x-default" href="%s">' . PHP_EOL,
+		esc_url( $url )
+	);
+}
+add_action( 'wp_head', 'enesdogan_hreflang_x_default', 6 );
+
+/**
+ * Serve image alt text in the language of the page.
+ *
+ * Polylang's media translation is off, so every attachment exists once, in
+ * French, and its single alt string was read out on the Turkish, English and
+ * Spanish sites too. Turning media translation on would triple the attachment
+ * rows and leave every ACF image field still pointing at the French post, so
+ * instead the translated wording lives in one meta key per language and is
+ * swapped in at render time. French keeps reading the original field.
+ *
+ * Nothing is lost if a translation is missing: the French text still shows,
+ * exactly as it did before.
+ */
+function enesdogan_localised_alt( int $attachment_id ): string {
+	$lang = function_exists( 'pll_current_language' ) ? (string) pll_current_language() : '';
+
+	if ( '' === $lang || 'fr' === $lang ) {
+		return '';
+	}
+
+	return (string) get_post_meta( $attachment_id, '_alt_' . $lang, true );
+}
+
+/**
+ * wp_get_attachment_image() and the srcset helpers both build their markup
+ * through this filter, which is why it is the one place worth hooking.
+ */
+function enesdogan_filter_image_alt( array $attr, $attachment ): array {
+	if ( ! $attachment instanceof WP_Post ) {
+		return $attr;
+	}
+
+	$alt = enesdogan_localised_alt( (int) $attachment->ID );
+
+	if ( '' !== $alt ) {
+		$attr['alt'] = $alt;
+	}
+
+	return $attr;
+}
+add_filter( 'wp_get_attachment_image_attributes', 'enesdogan_filter_image_alt', 10, 2 );
+
+/**
+ * The_content and any direct get_post_meta() read go through this one.
+ */
+function enesdogan_filter_alt_meta( $value, $object_id, $meta_key ) {
+	if ( '_wp_attachment_image_alt' !== $meta_key ) {
+		return $value;
+	}
+
+	// Avoid recursing: enesdogan_localised_alt reads a different key.
+	$alt = enesdogan_localised_alt( (int) $object_id );
+
+	return '' !== $alt ? array( $alt ) : $value;
+}
+add_filter( 'get_post_metadata', 'enesdogan_filter_alt_meta', 10, 3 );

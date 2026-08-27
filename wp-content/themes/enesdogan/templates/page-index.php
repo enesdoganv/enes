@@ -40,6 +40,8 @@ while ( have_posts() ) :
 			'orderby'        => 'menu_order title',
 			'order'          => 'ASC',
 			'post_status'    => 'publish',
+			// Pack Parisien moves down into the mixed row below, next to Personal branding.
+			'post__not_in'   => array( 91, 1796, 1819, 1842 ),
 		)
 	);
 
@@ -148,6 +150,67 @@ while ( have_posts() ) :
 			<?php endif; ?>
 
 			<?php $enesdogan_render_row( $enesdogan_rows[1] ); ?>
+		<?php endif; ?>
+
+		<?php
+		// On the Prestations hub only, add a mixed row: Personal branding + Pack Parisien + the rest of Professionnels.
+		$enesdogan_prestations_to_professionnels = array(
+			79   => 80,   // fr
+			1785 => 1930, // tr
+			1808 => 1929, // en
+			1831 => 1931, // es
+		);
+		$enesdogan_pack_parisien_by_lang = array(
+			79   => 91,   // fr
+			1785 => 1796, // tr
+			1808 => 1819, // en
+			1831 => 1842, // es
+		);
+		$enesdogan_pro_children = array();
+
+		if ( isset( $enesdogan_prestations_to_professionnels[ $enesdogan_id ] ) ) {
+			$enesdogan_pro_children = get_posts(
+				array(
+					'post_type'      => 'page',
+					'post_parent'    => $enesdogan_prestations_to_professionnels[ $enesdogan_id ],
+					'posts_per_page' => -1,
+					'orderby'        => 'menu_order title',
+					'order'          => 'ASC',
+					'post_status'    => 'publish',
+					// Exclude "Marques en lumière" (case studies, not a bookable service) in every language.
+					'post__not_in'   => array( 1659, 1944, 1945, 1950 ),
+				)
+			);
+
+			// Insert Pack Parisien right after Personal branding (first item).
+			$enesdogan_pack_id   = $enesdogan_pack_parisien_by_lang[ $enesdogan_id ] ?? 0;
+			$enesdogan_pack_post = $enesdogan_pack_id ? get_post( $enesdogan_pack_id ) : null;
+
+			if ( $enesdogan_pack_post instanceof WP_Post ) {
+				array_splice( $enesdogan_pro_children, 1, 0, array( $enesdogan_pack_post ) );
+			}
+		}
+
+		if ( ! empty( $enesdogan_pro_children ) ) :
+			$enesdogan_pro_labels = array(
+				'fr' => 'Envie d’autre chose ?',
+				'en' => 'Looking for something else?',
+				'tr' => 'Kurumsal çekim mi arıyorsunuz?',
+				'es' => '¿Buscas algo más?',
+			);
+			$enesdogan_pro_lang  = function_exists( 'pll_current_language' ) ? (string) pll_current_language() : 'fr';
+			$enesdogan_pro_label = $enesdogan_pro_labels[ $enesdogan_pro_lang ] ?? $enesdogan_pro_labels['fr'];
+			$enesdogan_pro_rows  = array_chunk( $enesdogan_pro_children, 3 );
+			?>
+			<div class="hub-divider"><hr></div>
+
+			<div class="hub-label">
+				<p class="hub-label__text"><?php echo esc_html( $enesdogan_pro_label ); ?></p>
+			</div>
+
+			<?php foreach ( $enesdogan_pro_rows as $enesdogan_pro_row ) : ?>
+				<?php $enesdogan_render_row( $enesdogan_pro_row ); ?>
+			<?php endforeach; ?>
 		<?php endif; ?>
 
 		<?php foreach ( array_slice( $enesdogan_rows, 2 ) as $enesdogan_extra_row ) : ?>

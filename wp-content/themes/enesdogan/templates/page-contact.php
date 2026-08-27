@@ -28,7 +28,7 @@ while ( have_posts() ) :
 
 	$enesdogan_email = (string) get_field( 'contact_email', 'option' );
 	$enesdogan_phone = (string) get_field( 'contact_phone', 'option' );
-	$enesdogan_city  = (string) get_field( 'contact_city', 'option' );
+	$enesdogan_city  = enesdogan_pll( (string) get_field( 'contact_city', 'option' ) );
 
 	$enesdogan_dialogue_title = (string) get_field( 'contact_dialogue_title' );
 	$enesdogan_dialogue_text  = (string) get_field( 'contact_dialogue_text' );

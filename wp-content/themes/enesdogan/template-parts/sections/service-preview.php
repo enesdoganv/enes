@@ -50,6 +50,31 @@ $enesdogan_services = get_posts(
 	)
 );
 
+// Also show the Professionnels services, same set as the mixed row on the Prestations hub page.
+$enesdogan_prestations_to_professionnels = array(
+	79   => 80,   // fr
+	1785 => 1930, // tr
+	1808 => 1929, // en
+	1831 => 1931, // es
+);
+
+if ( isset( $enesdogan_prestations_to_professionnels[ $enesdogan_hub ] ) ) {
+	$enesdogan_pro_services = get_posts(
+		array(
+			'post_type'      => 'page',
+			'post_parent'    => $enesdogan_prestations_to_professionnels[ $enesdogan_hub ],
+			'posts_per_page' => -1,
+			'orderby'        => 'menu_order title',
+			'order'          => 'ASC',
+			'post_status'    => 'publish',
+			// Exclude "Marques en lumière" (case studies, not a bookable service) in every language.
+			'post__not_in'   => array( 1659, 1944, 1945, 1950 ),
+		)
+	);
+
+	$enesdogan_services = array_merge( $enesdogan_services, $enesdogan_pro_services );
+}
+
 if ( empty( $enesdogan_services ) ) {
 	return;
 }
@@ -57,7 +82,7 @@ if ( empty( $enesdogan_services ) ) {
 
 <section class="service-preview" aria-labelledby="service-preview-title">
 	<div class="container">
-		<p class="service-preview__kicker"><?php esc_html_e( 'Prestations', 'enesdogan' ); ?></p>
+		<p class="service-preview__kicker"><?php echo esc_html( _x( 'Prestations', 'kicker above the services heading', 'enesdogan' ) ); ?></p>
 
 		<h2 class="service-preview__title" id="service-preview-title">
 			<?php esc_html_e( 'Séances photo à Paris', 'enesdogan' ); ?>
