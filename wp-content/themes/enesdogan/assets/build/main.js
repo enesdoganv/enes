@@ -689,6 +689,7 @@
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let index = 0;
     let timer = null;
+    let hydrateAhead = false;
     function hydrate(slideIndex) {
       const slide = slides[(slideIndex + slides.length) % slides.length];
       const img = slide && slide.querySelector("img[data-src]");
@@ -707,7 +708,9 @@
       const previous = index;
       index = (nextIndex + slides.length) % slides.length;
       hydrate(index);
-      hydrate(index + 1);
+      if (hydrateAhead) {
+        hydrate(index + 1);
+      }
       slides.forEach((slide, i) => {
         const isActive = i === index;
         slide.classList.toggle("is-active", isActive);
@@ -765,6 +768,19 @@
     });
     reducedMotion.addEventListener?.("change", restart);
     render(0);
+    if (document.readyState === "complete") {
+      hydrateAhead = true;
+      hydrate(index + 1);
+    } else {
+      window.addEventListener(
+        "load",
+        () => {
+          hydrateAhead = true;
+          hydrate(index + 1);
+        },
+        { once: true }
+      );
+    }
     start();
   }
 

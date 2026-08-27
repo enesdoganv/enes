@@ -31,6 +31,9 @@ export default function initSlideshow(root) {
 
 	let index = 0;
 	let timer = null;
+	// Held false until load so the first render does not pull the next slide's
+	// hero image into the LCP window.
+	let hydrateAhead = false;
 
 	/**
 	 * Put a deferred slide's source back where the browser expects it.
@@ -62,9 +65,16 @@ export default function initSlideshow(root) {
 		const previous = index;
 		index = (nextIndex + slides.length) % slides.length;
 
-		// The one being shown, and the one after it, so advancing never waits.
+		// The one being shown always. The one after it too, so advancing never
+		// waits — but not before the page has loaded: on the first render that
+		// neighbour is a full-size hero image competing for bandwidth with the
+		// LCP image still painting behind it, and nobody can advance a carousel
+		// they have not seen yet.
 		hydrate(index);
-		hydrate(index + 1);
+
+		if (hydrateAhead) {
+			hydrate(index + 1);
+		}
 
 		slides.forEach((slide, i) => {
 			const isActive = i === index;
@@ -140,5 +150,21 @@ export default function initSlideshow(root) {
 	reducedMotion.addEventListener?.('change', restart);
 
 	render(0);
+
+	// From here on every render pre-fetches its neighbour; the first one did
+	// not, so catch that slide up once the critical work is done.
+	if (document.readyState === 'complete') {
+		hydrateAhead = true;
+		hydrate(index + 1);
+	} else {
+		window.addEventListener(
+			'load',
+			() => {
+				hydrateAhead = true;
+				hydrate(index + 1);
+			},
+			{ once: true }
+		);
+	}
 	start();
 }

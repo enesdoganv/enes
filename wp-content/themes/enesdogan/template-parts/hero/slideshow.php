@@ -44,7 +44,7 @@ $enesdogan_total = count( $enesdogan_slides );
 			$enesdogan_target   = is_array( $enesdogan_link ) ? (string) ( $enesdogan_link['target'] ?? '' ) : '';
 			?>
 			<div
-				class="hero__slide"
+				class="hero__slide<?php echo 0 === $enesdogan_i ? ' is-active' : ''; ?>"
 				role="group"
 				aria-roledescription="slide"
 				aria-label="<?php
@@ -55,16 +55,21 @@ $enesdogan_total = count( $enesdogan_slides );
 						(int) $enesdogan_total
 					);
 				?>"
-				aria-hidden="true"
+				aria-hidden="<?php echo 0 === $enesdogan_i ? 'false' : 'true'; ?>"
 			>
 				<div class="hero__media">
 					<?php
 					/*
 					 * Slide one is the LCP element: eager and high priority.
-					 * Slide two loads normally so the first advance is instant.
-					 * Everything after that is held back until it is needed —
-					 * see the note in enesdogan_image() on why `lazy` cannot do
-					 * this job for a stacked slideshow.
+					 * Every other slide is held back until it is needed — see
+					 * the note in enesdogan_image() on why `lazy` cannot do this
+					 * job for a stacked slideshow. Slide two used to be exempt
+					 * so the first advance would be instant, but leaving it to
+					 * Smush's lazy-loader dropped its srcset: every visitor,
+					 * phone included, pulled the full 2048px file (296 KB, six
+					 * times the LCP image) while the hero was still painting.
+					 * slideshow.js already hydrates index + 1, so the next slide
+					 * is still ready before the carousel reaches it.
 					 */
 					echo enesdogan_image(
 						$enesdogan_image_id,
@@ -74,7 +79,7 @@ $enesdogan_total = count( $enesdogan_slides );
 							'loading'       => 0 === $enesdogan_i ? 'eager' : 'lazy',
 							'fetchpriority' => 0 === $enesdogan_i ? 'high' : '',
 							'fallback_alt'  => $enesdogan_title,
-							'defer'         => $enesdogan_i > 1,
+							'defer'         => $enesdogan_i > 0,
 						)
 					); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() escapes.
 					?>
@@ -117,14 +122,14 @@ $enesdogan_total = count( $enesdogan_slides );
 	<?php if ( $enesdogan_total > 1 ) : ?>
 		<button class="hero__arrow hero__arrow--prev" type="button">
 			<span class="screen-reader-text"><?php esc_html_e( 'Image précédente', 'enesdogan' ); ?></span>
-			<svg viewBox="0 0 28 12" aria-hidden="true" focusable="false">
+			<svg width="28" height="12" viewBox="0 0 28 12" aria-hidden="true" focusable="false">
 				<path d="M27 6H1m0 0l5.5-5M1 6l5.5 5" fill="none" stroke="currentColor" stroke-width="1"/>
 			</svg>
 		</button>
 
 		<button class="hero__arrow hero__arrow--next" type="button">
 			<span class="screen-reader-text"><?php esc_html_e( 'Image suivante', 'enesdogan' ); ?></span>
-			<svg viewBox="0 0 28 12" aria-hidden="true" focusable="false">
+			<svg width="28" height="12" viewBox="0 0 28 12" aria-hidden="true" focusable="false">
 				<path d="M1 6h26m0 0l-5.5-5M27 6l-5.5 5" fill="none" stroke="currentColor" stroke-width="1"/>
 			</svg>
 		</button>
