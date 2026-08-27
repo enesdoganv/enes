@@ -92,10 +92,23 @@ function enesdogan_preload_fonts(): void {
 	$fonts = array(
 		'assets/fonts/jost-latin-normal-1.woff2',                 // Wordmark.
 		'assets/fonts/cormorant-garamond-latin-400.woff2',        // Headings.
-		'assets/fonts/cormorant-garamond-latin-ext-400.woff2',    // Headings (Turkish).
 		'assets/fonts/cardo-latin-400.woff2',                     // Body.
-		'assets/fonts/cardo-latin-ext-400.woff2',                 // Body (Turkish).
 	);
+
+	// The latin-ext cuts exist for Turkish (ğ, ş, İ, ı); French and Spanish
+	// accents all sit in the latin range. Preloading them on every language
+	// spent 53KB of high-priority bandwidth competing with the hero image on
+	// three sites out of four. They stay declared in fonts.css with their
+	// unicode-range, so a stray Turkish glyph elsewhere still resolves — the
+	// browser just fetches them on demand instead of ahead of everything else.
+	$is_turkish = function_exists( 'pll_current_language' )
+		? 'tr' === pll_current_language()
+		: 0 === strpos( (string) get_locale(), 'tr' );
+
+	if ( $is_turkish ) {
+		$fonts[] = 'assets/fonts/cormorant-garamond-latin-ext-400.woff2';   // Headings (Turkish).
+		$fonts[] = 'assets/fonts/cardo-latin-ext-400.woff2';                // Body (Turkish).
+	}
 
 	foreach ( $fonts as $font ) {
 		if ( ! is_readable( ENESDOGAN_DIR . '/' . $font ) ) {
@@ -109,6 +122,59 @@ function enesdogan_preload_fonts(): void {
 	}
 }
 add_action( 'wp_head', 'enesdogan_preload_fonts', 2 );
+
+/**
+ * Preload the first hero slide'''s image so the browser can start fetching
+ * it before the parser reaches the <body>. Only runs on templates that
+ * render the hero slideshow, and mirrors the exact attachment ID, image
+ * size, and sizes value template-parts/hero/slideshow.php uses for that
+ * slide — a mismatch here would make the browser fetch a second, wasted
+ * copy of the image instead of reusing this one.
+ */
+function enesdogan_preload_hero_image(): void {
+	if ( ! function_exists( 'get_field' ) ) {
+		return;
+	}
+
+	$field_by_template = array(
+		'templates/page-home.php'      => 'hero_slides',
+		'templates/page-location.php'  => 'page_slides',
+		'templates/page-portfolio.php' => 'page_slides',
+	);
+
+	$template = get_page_template_slug();
+
+	if ( ! isset( $field_by_template[ $template ] ) ) {
+		return;
+	}
+
+	$field  = $field_by_template[ $template ];
+	$slides = get_field( $field );
+
+	if ( ! is_array( $slides ) || empty( $slides ) ) {
+		return;
+	}
+
+	$image_id = (int) ( $slides[0][ $field . '_image' ] ?? 0 );
+
+	if ( ! $image_id ) {
+		return;
+	}
+
+	$src    = wp_get_attachment_image_url( $image_id, 'enesdogan-hero' );
+	$srcset = wp_get_attachment_image_srcset( $image_id, 'enesdogan-hero' );
+
+	if ( ! $src ) {
+		return;
+	}
+
+	printf(
+		'<link rel="preload" as="image" href="%s"%s imagesizes="100vw" fetchpriority="high">' . PHP_EOL,
+		esc_url( $src ),
+		$srcset ? ' imagesrcset="' . esc_attr( $srcset ) . '"' : ''
+	);
+}
+add_action( 'wp_head', 'enesdogan_preload_hero_image', 2 );
 
 /**
  * Site icons.
