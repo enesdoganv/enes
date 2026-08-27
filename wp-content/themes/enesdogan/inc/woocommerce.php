@@ -714,7 +714,7 @@ function enesdogan_merged_reservation_contact_column(): void {
 		<p class="merged-reservation__scroll-prompt">
 			<a href="#merged-reservation-form">
 				<?php esc_html_e( 'Réserver tout de suite : faites défiler la page', 'enesdogan' ); ?>
-				<svg viewBox="0 0 12 28" aria-hidden="true" focusable="false">
+				<svg width="12" height="28" viewBox="0 0 12 28" aria-hidden="true" focusable="false">
 					<path d="M6 1v26m0 0l-5.5-5.5M6 27l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1"/>
 				</svg>
 			</a>
@@ -1007,3 +1007,68 @@ add_action( 'woocommerce_checkout_create_order_line_item', 'enesdogan_save_addon
  */
 add_filter( 'woocommerce_product_description_heading', '__return_empty_string' );
 add_filter( 'woocommerce_product_additional_information_heading', '__return_empty_string' );
+
+/**
+ * WooCommerce enqueues its whole front-end stack (jQuery, blockui, js-cookie,
+ * add-to-cart, cart-fragments) on every page, including pure content pages
+ * that render no shop UI at all — no add-to-cart button, no mini cart, no
+ * product. On those pages jQuery is the site's only render-blocking script,
+ * and the theme's own bundle is vanilla, so nothing else needs it.
+ *
+ * Deferring jQuery instead was tried and reverted: LiteSpeed externalises
+ * inline scripts into optimised bundles that run before a deferred jQuery,
+ * which throws "jQuery is not defined". Dropping the scripts on pages that
+ * never use them sidesteps the ordering problem instead of fighting it.
+ *
+ * sourcebuster-js and wc-order-attribution stay: neither touches jQuery, and
+ * they have to run on landing pages to record where a customer came from
+ * before they ever reach the cart.
+ */
+function enesdogan_needs_woo_assets(): bool {
+	if ( ! function_exists( 'is_woocommerce' ) ) {
+		return false;
+	}
+
+	if ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) {
+		return true;
+	}
+
+	if ( function_exists( 'is_wc_endpoint_url' ) && is_wc_endpoint_url() ) {
+		return true;
+	}
+
+	$post = get_post();
+
+	if ( ! $post instanceof WP_Post ) {
+		return false;
+	}
+
+	$content = (string) $post->post_content;
+
+	foreach ( array( 'products', 'product', 'product_page', 'add_to_cart', 'woocommerce_cart', 'woocommerce_checkout', 'woocommerce_my_account' ) as $shortcode ) {
+		if ( has_shortcode( $content, $shortcode ) ) {
+			return true;
+		}
+	}
+
+	return false !== strpos( $content, 'wp:woocommerce/' );
+}
+
+/**
+ * Drop WooCommerce's jQuery-dependent scripts where no shop UI is rendered,
+ * then jQuery itself once nothing enqueued still depends on it.
+ */
+function enesdogan_dequeue_woo_assets(): void {
+	if ( is_admin() || enesdogan_needs_woo_assets() ) {
+		return;
+	}
+
+	foreach ( array( 'woocommerce', 'wc-add-to-cart', 'wc-cart-fragments', 'wc-jquery-blockui', 'wc-js-cookie', 'wc-gc-main', 'googlesitekit-events-provider-woocommerce' ) as $handle ) {
+		wp_dequeue_script( $handle );
+	}
+
+	wp_dequeue_script( 'jquery' );
+	wp_dequeue_script( 'jquery-core' );
+	wp_dequeue_script( 'jquery-migrate' );
+}
+add_action( 'wp_enqueue_scripts', 'enesdogan_dequeue_woo_assets', 9999 );
