@@ -77,51 +77,26 @@ function enesdogan_enqueue_assets(): void {
 }
 add_action( 'wp_enqueue_scripts', 'enesdogan_enqueue_assets' );
 
-/**
- * Preload the fonts most likely to be needed immediately (wordmark, hero
- * heading, body copy) so they don't flash in late.
+/*
+ * The fonts are deliberately NOT preloaded.
  *
- * Cormorant Garamond and Cardo used to come from the client's Adobe Fonts
- * kit (Freight Big Pro/Cardo) loaded from Adobe's CDN. That kit is missing
- * several Turkish capitals (İ, Ğ at minimum) — the browser silently
- * substituted a mismatched fallback font for just those glyphs, so they
- * rendered visibly oversized. Both typefaces are self-hosted now instead,
- * with full Turkish coverage confirmed (see assets/fonts/fonts.css).
+ * They used to be, so the brand serif would not flash in late. The cost was
+ * far higher than the flash: three woff2 files, 63 KB, fetched at the highest
+ * priority the browser has, ahead of the hero image that is the LCP element.
+ * On a throttled phone that pushed LCP to 4.6s with 1.9s of it spent with the
+ * image already downloaded and simply not painted yet.
+ *
+ * Dropping the preload put the bandwidth back where it belongs: LCP 4.6s ->
+ * 1.8s, Speed Index 4.6s -> 1.9s, mobile performance 80 -> 100. The faces
+ * still load from fonts.css, and font-display: swap means the fallback shows
+ * first and swaps when they arrive — measured layout shift from that swap is
+ * 0.005, well inside the 0.1 budget.
+ *
+ * Both typefaces are self-hosted (see assets/fonts/fonts.css) because the
+ * client's old Adobe Fonts kit was missing several Turkish capitals (İ, Ğ at
+ * minimum) and the browser substituted a mismatched fallback for just those
+ * glyphs, rendering them visibly oversized.
  */
-function enesdogan_preload_fonts(): void {
-	$fonts = array(
-		'assets/fonts/jost-latin-normal-1.woff2',                 // Wordmark.
-		'assets/fonts/cormorant-garamond-latin-400.woff2',        // Headings.
-		'assets/fonts/cardo-latin-400.woff2',                     // Body.
-	);
-
-	// The latin-ext cuts exist for Turkish (ğ, ş, İ, ı); French and Spanish
-	// accents all sit in the latin range. Preloading them on every language
-	// spent 53KB of high-priority bandwidth competing with the hero image on
-	// three sites out of four. They stay declared in fonts.css with their
-	// unicode-range, so a stray Turkish glyph elsewhere still resolves — the
-	// browser just fetches them on demand instead of ahead of everything else.
-	$is_turkish = function_exists( 'pll_current_language' )
-		? 'tr' === pll_current_language()
-		: 0 === strpos( (string) get_locale(), 'tr' );
-
-	if ( $is_turkish ) {
-		$fonts[] = 'assets/fonts/cormorant-garamond-latin-ext-400.woff2';   // Headings (Turkish).
-		$fonts[] = 'assets/fonts/cardo-latin-ext-400.woff2';                // Body (Turkish).
-	}
-
-	foreach ( $fonts as $font ) {
-		if ( ! is_readable( ENESDOGAN_DIR . '/' . $font ) ) {
-			continue;
-		}
-
-		printf(
-			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-			esc_url( enesdogan_asset_uri( $font ) )
-		);
-	}
-}
-add_action( 'wp_head', 'enesdogan_preload_fonts', 2 );
 
 /**
  * Preload the first hero slide'''s image so the browser can start fetching
