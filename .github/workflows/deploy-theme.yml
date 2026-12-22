@@ -1,0 +1,73 @@
+name: Deploy theme to production
+
+# Manual only. Production has no staging, so every run first takes a DB + theme backup on the server.
+# dry_run defaults to true: it shows what rsync WOULD change and uploads nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (list changes only, upload nothing)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  SSH_HOST: node66-eu.n0c.com
+  SSH_PORT: "5022"
+  SSH_USER: qzmhkmhw
+  WP_ROOT: public_html
+  THEME_DIR: wp-content/themes/enesdogan
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host prod
+            HostName ${SSH_HOST}
+            Port ${SSH_PORT}
+            User ${SSH_USER}
+            IdentityFile ~/.ssh/id_deploy
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+
+      - name: Check connection and WP-CLI
+        run: ssh prod "cd ~/${WP_ROOT} && wp core version && wp theme list --status=active --field=name"
+
+      - name: Backup database and theme on the server
+        if: ${{ !inputs.dry_run }}
+        run: |
+          ssh prod "set -e; TS=\$(date +%Y%m%d-%H%M%S); mkdir -p ~/backups; cd ~/${WP_ROOT}; \
+            wp db export ~/backups/gh-\$TS.sql; \
+            tar czf ~/backups/gh-theme-\$TS.tgz ${THEME_DIR}; \
+            echo \"backup: ~/backups/gh-\$TS.sql and gh-theme-\$TS.tgz\""
+
+      - name: Upload theme (no deletions on the server)
+        run: |
+          FLAGS="-rltz --itemize-changes --exclude=.git --exclude=node_modules --exclude=.DS_Store"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
+          rsync $FLAGS -e "ssh" "${THEME_DIR}/" "prod:${WP_ROOT}/${THEME_DIR}/"
+
+      - name: Smoke test
+        if: ${{ !inputs.dry_run }}
+        run: |
+          ssh prod "cd ~/${WP_ROOT} && wp cache flush || true"
+          for u in https://enesdoganphotography.com/ https://enesdoganphotography.com/en/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L "$u"); echo "$u -> $code"
+            [ "$code" = "200" ] || exit 1
+          done
