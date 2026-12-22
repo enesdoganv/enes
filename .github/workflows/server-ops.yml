@@ -1,0 +1,59 @@
+name: Server ops
+
+# Manual only. "inspect" is read-only. "fix-admin-post" backs up wp-admin/.htaccess first, then lets admin-post.php through the wp-admin password protection (contact form fix).
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "inspect = read only | fix-admin-post = backup + patch wp-admin/.htaccess"
+        type: choice
+        options:
+          - inspect
+          - fix-admin-post
+        default: inspect
+
+env:
+  SSH_HOST: node66-eu.n0c.com
+  SSH_PORT: "5022"
+  SSH_USER: qzmhkmhw
+
+jobs:
+  ops:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prepare SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host prod
+            HostName ${SSH_HOST}
+            Port ${SSH_PORT}
+            User ${SSH_USER}
+            IdentityFile ~/.ssh/id_deploy
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+
+      - name: Inspect (read only)
+        if: ${{ inputs.action == 'inspect' }}
+        run: |
+          ssh prod 'cd ~/public_html && echo "--- wp-admin/.htaccess ---" && cat wp-admin/.htaccess; echo; echo "--- root .htaccess (first 40 lines) ---"; head -40 .htaccess; echo; echo "--- home dir ---"; ls -la ~ | head -60; echo "--- log dirs ---"; ls -la ~/logs ~/access-logs ~/public_html/logs 2>&1 | head -60'
+          echo "--- status now ---"
+          curl -s -o /dev/null -w "admin-post POST -> %{http_code}\n" -X POST https://enesdoganphotography.com/wp-admin/admin-post.php
+          curl -s -o /dev/null -w "wp-admin/ GET -> %{http_code}\n" https://enesdoganphotography.com/wp-admin/
+
+      - name: Fix admin-post.php (backup first)
+        if: ${{ inputs.action == 'fix-admin-post' }}
+        run: |
+          ssh prod 'set -e; cd ~/public_html; TS=$(date +%Y%m%d-%H%M%S); mkdir -p ~/backups; cp wp-admin/.htaccess ~/backups/wp-admin-htaccess-$TS.bak; echo "backup: ~/backups/wp-admin-htaccess-$TS.bak"; if grep -q "admin-post.php" wp-admin/.htaccess; then echo "already patched, nothing changed"; else printf "\n<Files \"admin-post.php\">\n    Require all granted\n    Satisfy Any\n</Files>\n" >> wp-admin/.htaccess; echo "patched"; fi; echo "--- wp-admin/.htaccess now ---"; cat wp-admin/.htaccess'
+          sleep 3
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://enesdoganphotography.com/wp-admin/admin-post.php)
+          echo "admin-post POST -> $code"
+          curl -s -o /dev/null -w "wp-admin/ GET (should stay protected) -> %{http_code}\n" https://enesdoganphotography.com/wp-admin/
+          [ "$code" != "401" ] || { echo "still 401"; exit 1; }
