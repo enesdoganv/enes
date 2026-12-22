@@ -29,7 +29,7 @@ GEO skoru 59,4/100. Marka otoritesi 20/100 (en zayıf halka). Teknik 87, şema 8
 7. **Bilinen küçük riskler:** 360x800 telefonda ilk açılışta çerez penceresi CTA'yı kısmen örtüyor. WhatsApp düğmesi renk karşıtlığı 1,98:1 (bilinçli). Host WAF'ı python-requests gibi istemcilere 403 veriyor, Google engellenmiyor.
 
 ## Yeni ortamda dikkat
-- Eski Mac formatlandı. Sunucuya SSH için eski anahtar dosyası kayboldu, yeni SSH anahtarı gerekir. Şifre ve anahtarı Enes kendi ekler.
+- Eski Mac formatlandı ve eski SSH anahtarı kayboldu. Yeni Mac'te yeni anahtar kuruldu, SSH çalışıyor (22 Aralık'ta doğrulandı). IP ile değil `node66-eu.n0c.com` ile bağlan (port 5022); `known_hosts`'ta yalnız bu ad kayıtlı. Şifre ve anahtarı Enes kendi ekler.
 - Bulutta (claude.ai/code) shell dış sitelere genelde erişemez. SSH ve WP-CLI akışı Mac'te Claude Code ile ya da SSH erişimi olan bir ortamda çalışır.
 - `.seo-system/` (334 MB ham tarama verisi) ve `.claude/settings.local.json` depoda yok. Yalnız HDD'deki `Yedek/2026-12-21/enesphoto-ref-max/` içinde.
 - Eski yönetim konuşmasının kendisi (yerel Claude Code oturumu) geri getirilemez. Bu dosya ve `SEO-GEO-MASTER-PROJECT/` onun yerini tutar.
