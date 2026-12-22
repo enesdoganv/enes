@@ -23,8 +23,11 @@ defined( 'ABSPATH' ) || exit;
 const ENESDOGAN_DELIVERY_TYPE       = 'enesdogan_delivery';
 const ENESDOGAN_DELIVERY_TTL_DAYS   = 7;
 const ENESDOGAN_DELIVERY_UPLOAD_ACT = 'enesdogan_delivery_upload';
+const ENESDOGAN_DELIVERY_UPLOAD_RAW_ACT = 'enesdogan_delivery_upload_raw';
 const ENESDOGAN_DELIVERY_DELETE_ACT = 'enesdogan_delivery_delete_file';
 const ENESDOGAN_DELIVERY_ZIP_ACT    = 'enesdogan_delivery_zip';
+const ENESDOGAN_DELIVERY_ZIP_MAX    = 20;
+const ENESDOGAN_DELIVERY_REORDER_ACT = 'enesdogan_delivery_reorder';
 const ENESDOGAN_DELIVERY_CRON_HOOK  = 'enesdogan_delivery_cleanup';
 
 /**
@@ -132,6 +135,74 @@ function enesdogan_delivery_files( int $post_id ): array {
 }
 
 /**
+ * Pixel size of a stored preview, so the gallery can reserve its space.
+ *
+ * @return array{0:int,1:int}|null
+ */
+function enesdogan_delivery_preview_size( string $token, string $preview ): ?array {
+	$size = @getimagesize( enesdogan_delivery_dir( $token ) . '/previews/' . $preview ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+	return $size ? array( (int) $size[0], (int) $size[1] ) : null;
+}
+
+/**
+ * URL of the full-screen cover image for a delivery page.
+ *
+ * Uses the photo picked in wp-admin, else the first landscape photo, else
+ * the first photo. The 900px previews are too soft at full screen and the
+ * originals too heavy, so a 2400px copy is made from the original the first
+ * time the page is viewed and reused afterwards.
+ *
+ * @param array<int,array{file:string,preview:string}> $files
+ */
+function enesdogan_delivery_cover_url( int $post_id, string $token, array $files ): string {
+	$dir    = enesdogan_delivery_dir( $token );
+	$chosen = (string) get_post_meta( $post_id, 'delivery_cover', true );
+	$entry  = null;
+
+	foreach ( $files as $candidate ) {
+		if ( '' !== $chosen && $chosen === ( $candidate['file'] ?? '' ) ) {
+			$entry = $candidate;
+			break;
+		}
+	}
+
+	if ( null === $entry ) {
+		foreach ( $files as $candidate ) {
+			$size = enesdogan_delivery_preview_size( $token, (string) ( $candidate['preview'] ?? $candidate['file'] ?? '' ) );
+			if ( $size && $size[0] > $size[1] ) {
+				$entry = $candidate;
+				break;
+			}
+		}
+	}
+
+	$entry   = $entry ?? $files[0];
+	$file    = (string) ( $entry['file'] ?? '' );
+	$preview = (string) ( $entry['preview'] ?? $file );
+	$stem    = 'cover-' . pathinfo( $file, PATHINFO_FILENAME );
+	$cover   = $stem . '.jpg';
+
+	// The output-format filter may have saved it as .webp: match any extension.
+	$existing = glob( $dir . '/previews/' . $stem . '.*' );
+	if ( $existing ) {
+		$cover = basename( $existing[0] );
+	} elseif ( file_exists( $dir . '/originals/' . $file ) ) {
+		$editor = wp_get_image_editor( $dir . '/originals/' . $file );
+		if ( ! is_wp_error( $editor ) ) {
+			$editor->resize( 2400, 2400, false );
+			$editor->set_quality( 82 );
+			$saved = $editor->save( $dir . '/previews/' . $cover );
+			if ( ! is_wp_error( $saved ) ) {
+				$cover = basename( (string) $saved['file'] );
+			}
+		}
+	}
+
+	$name = file_exists( $dir . '/previews/' . $cover ) ? $cover : $preview;
+	return enesdogan_delivery_url( $token ) . '/previews/' . rawurlencode( $name );
+}
+
+/**
  * On first save: assign the token slug, expiry date, and referral coupon.
  *
  * All three are generated once and then left alone — re-saving the post in
@@ -166,6 +237,17 @@ function enesdogan_delivery_on_save( int $post_id, WP_Post $post ): void {
 	 * would store.
 	 */
 	update_post_meta( $post_id, 'rank_math_robots', array( 'noindex', 'nofollow' ) );
+
+	if ( isset( $_POST['enesdogan_delivery_lang_nonce'], $_POST['enesdogan_delivery_lang'] )
+		&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['enesdogan_delivery_lang_nonce'] ) ), 'enesdogan_delivery_lang' . $post_id )
+	) {
+		$enesdogan_lang = sanitize_text_field( wp_unslash( $_POST['enesdogan_delivery_lang'] ) );
+		update_post_meta( $post_id, 'delivery_lang', in_array( $enesdogan_lang, array( 'fr', 'en' ), true ) ? $enesdogan_lang : 'fr' );
+
+		if ( isset( $_POST['enesdogan_delivery_cover'] ) ) {
+			update_post_meta( $post_id, 'delivery_cover', sanitize_file_name( wp_unslash( $_POST['enesdogan_delivery_cover'] ) ) );
+		}
+	}
 
 	$token = get_post_meta( $post_id, 'delivery_token', true );
 
@@ -277,6 +359,13 @@ function enesdogan_delivery_render_meta_box( WP_Post $post ): void {
 		<strong><?php esc_html_e( 'Expire le :', 'enesdogan' ); ?></strong>
 		<?php echo esc_html( wp_date( 'd/m/Y à H:i', $expires ) ); ?>
 	</p>
+	<p>
+		<?php $enesdogan_current_lang = get_post_meta( $post->ID, 'delivery_lang', true ) ?: 'fr'; ?>
+		<?php wp_nonce_field( 'enesdogan_delivery_lang' . $post->ID, 'enesdogan_delivery_lang_nonce' ); ?>
+		<strong>Langue de la page client :</strong><br>
+		<label style="margin-right:16px;"><input type="radio" name="enesdogan_delivery_lang" value="fr" <?php checked( $enesdogan_current_lang, 'fr' ); ?>> FranÃ§ais</label>
+		<label><input type="radio" name="enesdogan_delivery_lang" value="en" <?php checked( $enesdogan_current_lang, 'en' ); ?>> English</label>
+	</p>
 	<?php if ( '' !== $coupon ) : ?>
 		<p><strong><?php esc_html_e( 'Code de parrainage :', 'enesdogan' ); ?></strong> <?php echo esc_html( $coupon ); ?> (-10 %, usage unique, valable 6 mois)</p>
 	<?php endif; ?>
@@ -288,7 +377,10 @@ function enesdogan_delivery_render_meta_box( WP_Post $post ): void {
 		<p><?php esc_html_e( 'Aucune photo pour l’instant.', 'enesdogan' ); ?></p>
 	<?php else : ?>
 		<p><?php echo esc_html( sprintf( /* translators: %d: number of photos. */ __( '%d photo(s) en ligne.', 'enesdogan' ), count( $files ) ) ); ?></p>
-		<ul style="display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;">
+		<?php wp_nonce_field( ENESDOGAN_DELIVERY_REORDER_ACT . $post->ID, 'enesdogan_delivery_reorder_nonce' ); ?>
+		<p style="color:#666;font-size:12px;">Glissez-déposez les photos pour changer l’ordre affiché au client. Cochez « Couverture » sous la photo à afficher en plein écran en haut de la page (sinon : la première photo horizontale), puis cliquez sur « Mettre à jour ».</p>
+		<?php $enesdogan_cover_choice = (string) get_post_meta( $post->ID, 'delivery_cover', true ); ?>
+		<ul id="enesdogan-delivery-sortable" data-post-id="<?php echo esc_attr( (string) $post->ID ); ?>" style="display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;">
 			<?php foreach ( $files as $enesdogan_entry ) : ?>
 				<?php
 				$enesdogan_file     = (string) ( $enesdogan_entry['file'] ?? '' );
@@ -305,19 +397,73 @@ function enesdogan_delivery_render_meta_box( WP_Post $post ): void {
 					ENESDOGAN_DELIVERY_DELETE_ACT . $enesdogan_file
 				);
 				?>
-				<li style="text-align:center;">
-					<img src="<?php echo esc_url( $enesdogan_preview ); ?>" alt="" style="width:90px;height:90px;object-fit:cover;display:block;">
+				<li draggable="true" data-file="<?php echo esc_attr( $enesdogan_file ); ?>" style="text-align:center;cursor:grab;">
+					<img src="<?php echo esc_url( $enesdogan_preview ); ?>" alt="" style="width:90px;height:90px;object-fit:cover;display:block;pointer-events:none;">
+					<label style="display:block;font-size:11px;"><input type="radio" name="enesdogan_delivery_cover" value="<?php echo esc_attr( $enesdogan_file ); ?>" <?php checked( $enesdogan_cover_choice, $enesdogan_file ); ?>> Couverture</label>
 					<a href="<?php echo esc_url( $enesdogan_delete ); ?>" onclick="return confirm('<?php echo esc_js( __( 'Supprimer cette photo ?', 'enesdogan' ) ); ?>');" style="font-size:11px;color:#a12b21;">
 						<?php esc_html_e( 'Supprimer', 'enesdogan' ); ?>
 					</a>
 				</li>
 			<?php endforeach; ?>
 		</ul>
-	<?php endif; ?>
 
-	<?php
-	/*
-	 * Deliberately not a <form>: this meta box renders inside WordPress's own
+<script>
+( function () {
+	var list = document.getElementById( 'enesdogan-delivery-sortable' );
+	if ( ! list ) {
+		return;
+	}
+	var dragged = null;
+
+	list.addEventListener( 'dragstart', function ( e ) {
+		dragged = e.target.closest( 'li' );
+		e.dataTransfer.effectAllowed = 'move';
+	} );
+
+	list.addEventListener( 'dragover', function ( e ) {
+		e.preventDefault();
+		var over = e.target.closest( 'li' );
+		if ( ! over || over === dragged || ! dragged ) {
+			return;
+		}
+		var rect = over.getBoundingClientRect();
+		var before = ( e.clientX - rect.left ) < rect.width / 2;
+		list.insertBefore( dragged, before ? over : over.nextSibling );
+	} );
+
+	list.addEventListener( 'dragend', function () {
+		if ( ! dragged ) {
+			return;
+		}
+		dragged = null;
+
+		var order = Array.prototype.map.call( list.querySelectorAll( 'li' ), function ( li ) {
+			return li.getAttribute( 'data-file' );
+		} );
+
+		var nonceField = document.getElementById( 'enesdogan_delivery_reorder_nonce' );
+		// URL-encoded, not FormData: the host firewall rejects multipart POSTs.
+		var body = new URLSearchParams();
+		body.append( 'action', 'enesdogan_delivery_reorder' );
+		body.append( 'post_id', list.getAttribute( 'data-post-id' ) );
+		body.append( 'enesdogan_delivery_reorder_nonce', nonceField ? nonceField.value : '' );
+		order.forEach( function ( file ) {
+			body.append( 'order[]', file );
+		} );
+
+		fetch( ajaxurl.replace( 'admin-ajax.php', 'admin-post.php' ), {
+			method: 'POST',
+			credentials: 'same-origin',
+			body: body,
+		} );
+	} );
+} )();
+</script>
+<?php endif; ?>
+
+<?php
+/*
+ * Deliberately not a <form>: this meta box renders inside WordPress's own
 	 * #post edit form, and HTML forms cannot nest. An inner <form> here gets
 	 * silently broken by the browser's parser — its submit button ends up
 	 * triggering the outer post-edit form instead, which is what was causing
@@ -351,22 +497,27 @@ function enesdogan_delivery_admin_assets( string $hook ): void {
 		return;
 	}
 
+	// File time, not ENESDOGAN_VERSION: the theme version never changes, so a
+	// fixed uploader would otherwise stay stuck behind the browser cache.
 	wp_enqueue_script(
 		'enesdogan-delivery-admin',
 		ENESDOGAN_URI . '/assets/js/admin/delivery-upload.js',
 		array(),
-		ENESDOGAN_VERSION,
+		(string) filemtime( ENESDOGAN_DIR . '/assets/js/admin/delivery-upload.js' ),
 		true
 	);
 	wp_localize_script(
 		'enesdogan-delivery-admin',
 		'enesdoganDeliveryUpload',
 		array(
-			'url'      => admin_url( 'admin-post.php' ),
-			'action'   => ENESDOGAN_DELIVERY_UPLOAD_ACT,
+			'url'      => admin_url( 'admin-ajax.php' ),
+			'action'   => ENESDOGAN_DELIVERY_UPLOAD_RAW_ACT,
 			'uploading' => __( 'Envoi en cours…', 'enesdogan' ),
+			'progress'  => 'Envoi %1$d / %2$d…',
 			'done'      => __( 'Ajouté.', 'enesdogan' ),
 			'error'     => __( 'Échec de l’envoi. Réessayez.', 'enesdogan' ),
+			'failed'    => 'Non envoyées (réessayez juste celles-ci) :',
+			'partial'   => '%1$d / %2$d photos ajoutées. Rechargez la page pour les voir.',
 		)
 	);
 }
@@ -483,6 +634,127 @@ function enesdogan_delivery_handle_upload(): void {
 add_action( 'admin_post_' . ENESDOGAN_DELIVERY_UPLOAD_ACT, 'enesdogan_delivery_handle_upload' );
 
 /**
+ * Receive one photo as the raw request body.
+ *
+ * Since at least 2026-10-22 the host's firewall answers 403 to every
+ * multipart/form-data POST on the site — even an empty one to the homepage —
+ * so enesdogan_delivery_handle_upload() above is never reached. A raw body
+ * goes through (tested up to 60 MB). The uploader therefore sends one photo
+ * per request, one after the other, with the post ID, nonce and file name in
+ * the query string. One file per request also removes the old failure when
+ * more than a handful of photos went up in a single POST.
+ */
+function enesdogan_delivery_handle_upload_raw(): void {
+	$post_id = isset( $_GET['post_id'] ) ? (int) $_GET['post_id'] : 0;
+	$nonce   = isset( $_GET['nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['nonce'] ) ) : '';
+
+	if ( ! $post_id || ! wp_verify_nonce( $nonce, ENESDOGAN_DELIVERY_UPLOAD_ACT . $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+		wp_send_json_error( array( 'message' => 'auth' ), 403 );
+	}
+
+	$token = (string) get_post_meta( $post_id, 'delivery_token', true );
+
+	if ( '' === $token ) {
+		wp_send_json_error( array( 'message' => 'token' ), 400 );
+	}
+
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+
+	$name = isset( $_GET['name'] ) ? sanitize_file_name( wp_unslash( $_GET['name'] ) ) : '';
+	$tmp  = wp_tempnam( $name );
+
+	// Streamed to disk, never held in memory: originals can be 30+ MB.
+	$in   = fopen( 'php://input', 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+	$out  = fopen( $tmp, 'wb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+	$size = ( $in && $out ) ? (int) stream_copy_to_stream( $in, $out ) : 0;
+
+	if ( $in ) {
+		fclose( $in ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+	}
+	if ( $out ) {
+		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+	}
+
+	if ( $size < 1 || '' === $name ) {
+		wp_delete_file( $tmp );
+		wp_send_json_error( array( 'message' => 'empty' ), 400 );
+	}
+
+	$dir           = enesdogan_delivery_dir( $token );
+	$originals_dir = $dir . '/originals';
+	$previews_dir  = $dir . '/previews';
+	wp_mkdir_p( $originals_dir );
+	wp_mkdir_p( $previews_dir );
+
+	foreach ( array( $originals_dir, $previews_dir ) as $enesdogan_sub ) {
+		if ( ! file_exists( $enesdogan_sub . '/.htaccess' ) ) {
+			file_put_contents( $enesdogan_sub . '/.htaccess', "Options -Indexes\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		}
+	}
+
+	$redirect_dir = static function ( array $dirs ) use ( $originals_dir ): array {
+		$dirs['path']   = $originals_dir;
+		$dirs['url']    = '';
+		$dirs['subdir'] = '';
+		return $dirs;
+	};
+	add_filter( 'upload_dir', $redirect_dir );
+
+	// Sideload, not upload: the file is a temp file we wrote, not a $_FILES entry.
+	// The real type is still checked against the content, not the name.
+	// A variable, not a literal: wp_handle_sideload() takes it by reference.
+	$file  = array(
+		'name'     => $name,
+		'tmp_name' => $tmp,
+		'size'     => $size,
+		'error'    => UPLOAD_ERR_OK,
+	);
+	$moved = wp_handle_sideload(
+		$file,
+		array(
+			'test_form' => false,
+			'mimes'     => array(
+				'jpg|jpeg' => 'image/jpeg',
+				'png'      => 'image/png',
+				'webp'     => 'image/webp',
+			),
+		)
+	);
+
+	remove_filter( 'upload_dir', $redirect_dir );
+
+	if ( isset( $moved['error'] ) ) {
+		wp_delete_file( $tmp );
+		wp_send_json_error( array( 'message' => (string) $moved['error'] ), 415 );
+	}
+
+	$filename = basename( (string) $moved['file'] );
+	$preview  = $filename;
+
+	$editor = wp_get_image_editor( $moved['file'] );
+	if ( ! is_wp_error( $editor ) ) {
+		$editor->resize( 900, 900, false );
+		$saved = $editor->save( $previews_dir . '/' . $filename );
+		if ( ! is_wp_error( $saved ) && ! empty( $saved['file'] ) ) {
+			$preview = basename( (string) $saved['file'] );
+		}
+	}
+
+	// Read just before writing: the uploader sends files one at a time, so
+	// no other request is appending to this list in between.
+	$existing   = enesdogan_delivery_files( $post_id );
+	$existing[] = array(
+		'file'    => $filename,
+		'preview' => $preview,
+	);
+	update_post_meta( $post_id, 'delivery_files', array_values( $existing ) );
+
+	wp_send_json_success( array( 'file' => $filename ) );
+}
+add_action( 'wp_ajax_' . ENESDOGAN_DELIVERY_UPLOAD_RAW_ACT, 'enesdogan_delivery_handle_upload_raw' );
+
+/**
  * Delete a single file (original + preview) from a delivery.
  */
 function enesdogan_delivery_handle_delete_file(): void {
@@ -520,6 +792,50 @@ function enesdogan_delivery_handle_delete_file(): void {
 	exit;
 }
 add_action( 'admin_post_' . ENESDOGAN_DELIVERY_DELETE_ACT, 'enesdogan_delivery_handle_delete_file' );
+
+/**
+ * Save the client-facing display order after a drag-and-drop reorder in
+ * the admin meta box. Called via fetch(), same as the upload handler.
+ */
+function enesdogan_delivery_handle_reorder(): void {
+	$post_id = isset( $_POST['post_id'] ) ? (int) $_POST['post_id'] : 0;
+
+	if (
+		! $post_id
+		|| ! isset( $_POST['enesdogan_delivery_reorder_nonce'] )
+		|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['enesdogan_delivery_reorder_nonce'] ) ), ENESDOGAN_DELIVERY_REORDER_ACT . $post_id )
+		|| ! current_user_can( 'edit_post', $post_id )
+	) {
+		wp_die( esc_html__( 'Action non autorisée.', 'enesdogan' ) );
+	}
+
+	$order = isset( $_POST['order'] ) && is_array( $_POST['order'] )
+		? array_map( 'sanitize_file_name', wp_unslash( $_POST['order'] ) )
+		: array();
+
+	$existing = enesdogan_delivery_files( $post_id );
+	$by_file  = array();
+	foreach ( $existing as $enesdogan_entry ) {
+		$by_file[ (string) ( $enesdogan_entry['file'] ?? '' ) ] = $enesdogan_entry;
+	}
+
+	$reordered = array();
+	foreach ( $order as $enesdogan_file ) {
+		if ( isset( $by_file[ $enesdogan_file ] ) ) {
+			$reordered[] = $by_file[ $enesdogan_file ];
+			unset( $by_file[ $enesdogan_file ] );
+		}
+	}
+	// Anything the submitted order left out (shouldn't happen) stays, appended at the end.
+	foreach ( $by_file as $enesdogan_leftover ) {
+		$reordered[] = $enesdogan_leftover;
+	}
+
+	update_post_meta( $post_id, 'delivery_files', $reordered );
+
+	wp_send_json_success();
+}
+add_action( 'admin_post_' . ENESDOGAN_DELIVERY_REORDER_ACT, 'enesdogan_delivery_handle_reorder' );
 
 /**
  * Stream a ZIP of the selected photos.
@@ -571,6 +887,34 @@ function enesdogan_delivery_handle_zip(): void {
 		wp_die( esc_html__( 'Aucune photo sélectionnée.', 'enesdogan' ) );
 	}
 
+	/*
+	 * The ZIP is built on disk before a byte is sent, and this host's disk is
+	 * capped at 12 MB/s: a 50-original selection (~500 MB) took long enough
+	 * that the request was cut off with a 500 (cracksontrack3, Sept 2026).
+	 * The page splits bigger selections into batches of this size, so this
+	 * only fires if someone posts more by hand.
+	 */
+	if ( count( $selected ) > ENESDOGAN_DELIVERY_ZIP_MAX ) {
+		wp_die(
+			esc_html(
+				sprintf(
+					/* translators: %d: maximum number of photos per ZIP. */
+					__( 'Merci de télécharger au maximum %d photos à la fois.', 'enesdogan' ),
+					ENESDOGAN_DELIVERY_ZIP_MAX
+				)
+			),
+			'',
+			array(
+				'back_link' => true,
+				'response'  => 400,
+			)
+		);
+	}
+
+	if ( function_exists( 'set_time_limit' ) ) {
+		set_time_limit( 300 );
+	}
+
 	if ( ! class_exists( 'ZipArchive' ) ) {
 		wp_die( esc_html__( 'Le serveur ne peut pas créer de ZIP.', 'enesdogan' ) );
 	}
@@ -588,6 +932,8 @@ function enesdogan_delivery_handle_zip(): void {
 		$path = $originals_dir . '/' . $enesdogan_filename;
 		if ( file_exists( $path ) ) {
 			$zip->addFile( $path, $enesdogan_filename );
+			// JPEGs are already compressed: deflating them saved 0.5% and doubled the build time.
+			$zip->setCompressionName( $enesdogan_filename, ZipArchive::CM_STORE );
 		}
 	}
 	$zip->close();

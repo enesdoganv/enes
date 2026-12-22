@@ -1,17 +1,11 @@
 /* Forms: contact, comments, search. */
 
-/*
- * Contact page only. The banner image is untouched (still the reference's
- * full 600px) — only the white section's top padding is trimmed, pulling
- * the eyebrow, title and intro text up closer to the image so more copy
- * lands in view on load without cropping the photo.
- */
-.page-template-templatespage-contact-php .page-intro {
-	padding-top: 0;
-}
-
-.page-template-templatespage-contact-php .page-intro__body {
-	margin-top: 0.5rem;
+/* Contact page only: the "Écrivez-moi" eyebrow reads better large here since
+   it's the page's own lead-in line, not a small label over a heading. */
+.page-template-templatespage-contact-php .page-intro .eyebrow {
+	font-size: var(--fs-section-title);
+	line-height: var(--lh-section-title);
+	letter-spacing: 0.02em;
 }
 
 .field {
@@ -141,6 +135,29 @@ textarea {
 	border-color: var(--c-ink);
 	background-color: var(--c-ink);
 	color: var(--c-on-dark);
+}
+
+.service-picker__packages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	width: 100%;
+	margin-top: 0.5rem;
+}
+
+.service-picker__package {
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--c-rule);
+	background-color: transparent;
+	font-family: var(--font-body);
+	font-size: 0.875rem;
+	color: var(--c-body);
+	cursor: pointer;
+	transition: border-color var(--dur-hover) var(--ease-hover);
+}
+
+.service-picker__package:hover {
+	border-color: var(--c-ink);
 }
 
 @media (max-width: 61.9375em) {

@@ -36,6 +36,32 @@ add_filter(
 );
 
 /**
+ * Rank Math 1.0.280's Polylang integration (fix_home_canonical) appends the
+ * language path to every is_home() canonical, so the translated posts pages
+ * pointed at /en/journal/en/, /tr/gunluk/page/2/tr/ and so on, all 404s.
+ * Strip that duplicated suffix. The French index has no language path and
+ * is left alone. (enesdogan-posts-page-canonical, 2026-11-02)
+ */
+add_filter(
+	'rank_math/frontend/canonical',
+	static function ( $canonical ) {
+		if ( ! is_home() || ! function_exists( 'pll_home_url' ) ) {
+			return $canonical;
+		}
+
+		$canonical = (string) $canonical;
+		$path      = ltrim( (string) wp_parse_url( pll_home_url( pll_current_language() ), PHP_URL_PATH ), '/' );
+
+		if ( '' !== $path && str_ends_with( $canonical, '/' . $path ) ) {
+			return substr( $canonical, 0, -strlen( $path ) );
+		}
+
+		return $canonical;
+	},
+	20
+);
+
+/**
  * The page behind an archive view.
  *
  * WordPress treats the shop and the posts page as archives, not singular
@@ -678,6 +704,10 @@ function enesdogan_product_schema( array $nodes, string $url ): array {
 		'description'      => wp_strip_all_tags( (string) $product->get_short_description() ?: (string) $product->get_description() ),
 		'url'              => (string) get_permalink(),
 		'mainEntityOfPage' => array( '@id' => enesdogan_schema_id( 'webpage', $url ) ),
+		'brand'            => array(
+			'@type' => 'Brand',
+			'name'  => 'Enes Dogan Photography',
+		),
 	);
 
 	if ( $image ) {
@@ -694,6 +724,15 @@ function enesdogan_product_schema( array $nodes, string $url ): array {
 			'url'           => (string) get_permalink(),
 			'availability'  => $product->is_in_stock() ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
 			'seller'        => array( '@id' => enesdogan_schema_id( 'organization' ) ),
+			// Photo sessions and e-mailed gift cards: nothing is ever shipped.
+			'shippingDetails' => array(
+				'@type'               => 'OfferShippingDetails',
+				'doesNotShip'         => true,
+				'shippingDestination' => array(
+					'@type'          => 'DefinedRegion',
+					'addressCountry' => 'FR',
+				),
+			),
 		);
 
 		// A booking product's price is the deposit, not the session price.
@@ -748,6 +787,8 @@ function enesdogan_faq_schema( array $nodes, string $url ): array {
 		// directly in post_content rather than the page_faq repeater, so
 		// read the same visible content the template renders via the_content().
 		$questions = enesdogan_faq_schema_from_content( get_post_field( 'post_content', get_the_ID() ) );
+	} elseif ( is_singular( 'post' ) ) {
+		$questions = enesdogan_faq_schema_from_post_content( get_post_field( 'post_content', get_the_ID() ) );
 	}
 
 	if ( empty( $questions ) ) {
@@ -792,6 +833,49 @@ function enesdogan_faq_schema_from_content( string $content ): array {
 			'name'           => $q,
 			'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $a ),
 		);
+	}
+
+	return $questions;
+}
+
+/**
+ * Question/Answer pairs from a journal post's own FAQ section: an H2 named
+ * as one ("Questions fréquentes", "Quick answers"…), then H3 question and
+ * paragraph answer pairs up to the next H2. Question-shaped H2s elsewhere in
+ * the post are article structure, not an FAQ, so they are left out.
+ *
+ * @return array<int,array<string,mixed>>
+ */
+function enesdogan_faq_schema_from_post_content( string $content ): array {
+	$titles = '(?:Questions fréquentes|Foire aux questions|Réponses rapides|Frequently asked questions|Quick answers|Sık sorulan sorular|Sıkça sorulan sorular|Sık sorulanlar|Hızlı cevaplar|Kısa cevaplar|Preguntas frecuentes|Respuestas rápidas)';
+
+	if ( ! preg_match_all( '/<h2[^>]*>\s*' . $titles . '\s*<\/h2>(.*?)(?=<h2|$)/isu', $content, $sections ) ) {
+		return array();
+	}
+
+	$clean = static fn( string $html ): string => trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
+
+	$questions = array();
+
+	foreach ( $sections[1] as $section ) {
+		preg_match_all( '/<h3[^>]*>(.*?)<\/h3>(.*?)(?=<h3|$)/is', $section, $pairs, PREG_SET_ORDER );
+
+		foreach ( $pairs as $pair ) {
+			preg_match_all( '/<p[^>]*>(.*?)<\/p>/is', $pair[2], $paragraphs );
+
+			$q = $clean( $pair[1] );
+			$a = $clean( implode( ' ', $paragraphs[1] ) );
+
+			if ( '' === $q || '' === $a ) {
+				continue;
+			}
+
+			$questions[] = array(
+				'@type'          => 'Question',
+				'name'           => $q,
+				'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $a ),
+			);
+		}
 	}
 
 	return $questions;

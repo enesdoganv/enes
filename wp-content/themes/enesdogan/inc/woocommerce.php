@@ -1608,3 +1608,16 @@ function enesdogan_gate_express_checkout(): void {
 	<?php
 }
 add_action( 'wp_footer', 'enesdogan_gate_express_checkout', 100 );
+
+/**
+ * The gift card amount attribute is stored once, in French, for all four
+ * languages; show its label in the visitor's language.
+ */
+add_filter(
+	'woocommerce_attribute_label',
+	static function ( $label, $name ) {
+		return 'pa_montant' === $name && ! is_admin() ? __( 'Montant', 'enesdogan' ) : $label;
+	},
+	10,
+	2
+);

@@ -47,6 +47,7 @@ if ( '' === trim( $enesdogan_suffix ) ) {
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="theme-color" content="#131211">
+	<meta name="p:domain_verify" content="19b97ecc112fc8cc960b11993be6750a"/>
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php
 	/*

@@ -138,5 +138,31 @@ if ( empty( $enesdogan_services ) ) {
 				</li>
 			<?php endforeach; ?>
 		</ul>
+
+		<?php
+		/*
+		 * One line under the cards pointing at the full pricing page. The cards
+		 * already show a starting price; this is the way to the page that lists
+		 * every session side by side. FR page 2685, translated per language.
+		 */
+		$enesdogan_pricing_lang = function_exists( 'enesdogan_current_language' ) ? enesdogan_current_language() : 'fr';
+		$enesdogan_pricing_id   = function_exists( 'pll_get_post' ) ? (int) pll_get_post( 2685, $enesdogan_pricing_lang ) : 2685;
+		$enesdogan_pricing_copy = array(
+			'fr' => array( 'Tous les prix, séance par séance, sur une seule page.', 'Voir les tarifs' ),
+			'en' => array( 'Every price, session by session, on one page.', 'See the pricing' ),
+			'tr' => array( 'Tüm çekimlerin fiyatları tek sayfada.', 'Fiyatları gör' ),
+			'es' => array( 'Todos los precios, sesión por sesión, en una sola página.', 'Ver las tarifas' ),
+		);
+		$enesdogan_pricing_text = $enesdogan_pricing_copy[ $enesdogan_pricing_lang ] ?? $enesdogan_pricing_copy['fr'];
+
+		if ( $enesdogan_pricing_id && 'publish' === get_post_status( $enesdogan_pricing_id ) ) :
+			?>
+			<p class="service-preview__pricing">
+				<span><?php echo esc_html( $enesdogan_pricing_text[0] ); ?></span>
+				<a class="btn" href="<?php echo esc_url( (string) get_permalink( $enesdogan_pricing_id ) ); ?>" onclick="window.gtag&amp;&amp;window.gtag('event','pricing_link_click',{link_location:'home_services',language:'<?php echo esc_js( $enesdogan_pricing_lang ); ?>'});">
+					<?php echo esc_html( $enesdogan_pricing_text[1] ); ?>
+				</a>
+			</p>
+		<?php endif; ?>
 	</div>
 </section>

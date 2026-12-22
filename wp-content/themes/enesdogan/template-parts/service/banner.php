@@ -60,7 +60,7 @@ if ( ! $enesdogan_image ) {
 			 */
 			?>
 			<p class="bio-banner__cta">
-				<a class="btn btn--ghost" href="<?php echo esc_url( enesdogan_page_url_by_template( 'templates/page-contact.php' ) ); ?>">
+				<a class="btn btn--ghost" href="<?php echo esc_url( enesdogan_audience_url( enesdogan_page_url_by_template( 'templates/page-contact.php' ) ) ); ?>">
 					<?php echo esc_html( '' !== trim( $enesdogan_label ) ? $enesdogan_label : __( 'Nous contacter', 'enesdogan' ) ); ?>
 				</a>
 			</p>

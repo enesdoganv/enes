@@ -54,6 +54,7 @@ $enesdogan_includes = array(
 	'woocommerce.php',     // Gift card product and checkout fields.
 	'view-counter.php',    // Journal post view tracking and "most read" query.
 	'delivery.php',        // Private client photo delivery pages.
+	'reviews.php',         // Client reviews: Avis clients page, homepage strip, service quotes.
 );
 
 foreach ( $enesdogan_includes as $enesdogan_include ) {

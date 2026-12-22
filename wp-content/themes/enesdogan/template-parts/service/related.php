@@ -80,7 +80,7 @@ if ( empty( $enesdogan_posts ) ) {
 					<?php endif; ?>
 
 					<span class="story-card__arrow" aria-hidden="true">
-						<svg viewBox="0 0 28 12" focusable="false">
+						<svg width="28" height="12" viewBox="0 0 28 12" focusable="false">
 							<path d="M1 6h26m0 0l-5.5-5M27 6l-5.5 5" fill="none" stroke="currentColor" stroke-width="1"/>
 						</svg>
 					</span>

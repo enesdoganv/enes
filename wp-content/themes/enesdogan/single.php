@@ -34,10 +34,14 @@ while ( have_posts() ) :
 					<p class="article-header__standfirst"><?php echo esc_html( $enesdogan_standfirst ); ?></p>
 				<?php endif; ?>
 
+				<?php $enesdogan_byline = enesdogan_author_byline(); ?>
 				<p class="article-header__meta">
 					<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
 					<?php if ( '' !== trim( $enesdogan_location ) ) : ?>
 						<span aria-hidden="true">·</span> <?php echo esc_html( $enesdogan_location ); ?>
+					<?php endif; ?>
+					<?php if ( '' !== $enesdogan_byline['url'] ) : ?>
+						<span aria-hidden="true">·</span> <a class="link-underline" href="<?php echo esc_url( $enesdogan_byline['url'] ); ?>" rel="author"><?php echo esc_html( $enesdogan_byline['label'] ); ?></a>
 					<?php endif; ?>
 				</p>
 			</div>

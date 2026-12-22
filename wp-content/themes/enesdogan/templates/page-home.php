@@ -7,7 +7,7 @@
  *
  *   hero → collage (with the statement row inside its canvas) → prestations
  *   → about (with the service tagline row inside its canvas)
- *   → testimonial spotlight → divider band → closing strip
+ *   → client reviews strip → divider band → closing strip
  *
  * @package EnesDogan
  */
@@ -33,16 +33,17 @@ get_template_part(
 	'template-parts/hero/slideshow',
 	null,
 	array(
-		'field'    => 'hero_slides',
-		'autoplay' => true,
-		'interval' => 5000,
+		'field'           => 'hero_slides',
+		'autoplay'        => true,
+		'interval'        => 5000,
+		'mobile_portrait' => true,
 	)
 );
 
 get_template_part( 'template-parts/sections/collage' ); // includes the statement row
 get_template_part( 'template-parts/sections/service-preview' );
 get_template_part( 'template-parts/sections/about' ); // includes the service tagline row
-get_template_part( 'template-parts/sections/testimonials' );
+enesdogan_reviews_home_strip(); // Real Google reviews, see inc/reviews.php.
 ?>
 
 	<div class="container band">

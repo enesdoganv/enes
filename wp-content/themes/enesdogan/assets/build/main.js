@@ -62,6 +62,12 @@
           });
         });
       });
+      const wanted = window.location.hash.replace("#", "");
+      const initial = tabs.find((t) => t.getAttribute("data-audience-tab") === wanted);
+      if (initial && !initial.classList.contains("is-active")) {
+        initial.click();
+        toggle.scrollIntoView({ block: "center" });
+      }
     });
   }
 
@@ -99,6 +105,35 @@
           formSection.scrollIntoView({ behavior: "smooth", block: "start" });
           return;
         }
+
+        if (option.dataset.packages && !option.dataset.packagesOpen) {
+          let packages = null;
+          try {
+            packages = JSON.parse(option.dataset.packages);
+          } catch (e) {
+            packages = null;
+          }
+          if (Array.isArray(packages) && packages.length > 1) {
+            option.dataset.packagesOpen = "1";
+            const list = document.createElement("div");
+            list.className = "service-picker__packages";
+            packages.forEach((pkg) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "service-picker__package";
+              btn.textContent = `${pkg.name} — ${pkg.label}`;
+              btn.addEventListener("click", (event) => {
+                event.stopPropagation();
+                const separator = option.dataset.url.includes("?") ? "&" : "?";
+                window.location.href = `${option.dataset.url}${separator}package=${pkg.index}`;
+              });
+              list.appendChild(btn);
+            });
+            option.insertAdjacentElement("afterend", list);
+            return;
+          }
+        }
+
         option.classList.add("is-active");
         window.location.href = option.dataset.url;
       });
@@ -584,7 +619,7 @@
         first.focus();
       }
     });
-    window.matchMedia("(min-width: 62em)").addEventListener?.("change", (event) => {
+    window.matchMedia("(min-width: 75em)").addEventListener?.("change", (event) => {
       if (event.matches) {
         setOverlay(false);
         closeAllSubmenus();
@@ -614,6 +649,27 @@
         writeAddonsCookie(selected.map((box) => box.value));
       };
       checkboxes.forEach((box) => box.addEventListener("change", update));
+      update();
+    });
+  }
+
+  // wp-content/themes/enesdogan/assets/js/modules/package-picker.js
+  function writePackageCookie(index) {
+    const maxAge = 15 * 60;
+    document.cookie = `enesdogan_package=${encodeURIComponent(index)}; path=/; max-age=${maxAge}; SameSite=Lax`;
+  }
+  function initPackagePicker() {
+    document.querySelectorAll(".merged-reservation__packages").forEach((fieldset) => {
+      const radios = Array.from(fieldset.querySelectorAll('input[type="radio"][data-price-label]'));
+      const priceEl = document.querySelector("[data-booking-price-from]");
+      if (radios.length === 0) return;
+      const update = () => {
+        const selected = radios.find((radio) => radio.checked);
+        if (!selected) return;
+        if (priceEl) priceEl.textContent = selected.dataset.priceLabel;
+        writePackageCookie(selected.value);
+      };
+      radios.forEach((radio) => radio.addEventListener("change", update));
       update();
     });
   }
@@ -692,6 +748,10 @@
     let hydrateAhead = false;
     function hydrate(slideIndex) {
       const slide = slides[(slideIndex + slides.length) % slides.length];
+      slide?.querySelectorAll("source[data-srcset]").forEach((source) => {
+        source.setAttribute("srcset", source.getAttribute("data-srcset"));
+        source.removeAttribute("data-srcset");
+      });
       const img = slide && slide.querySelector("img[data-src]");
       if (!img) {
         return;
@@ -800,6 +860,35 @@
     });
   }
 
+  // wp-content/themes/enesdogan/assets/js/modules/portfolio-filter.js
+  /**
+   * Portfolio category filter.
+   *
+   * Shows only the gallery items whose data-category matches the pressed
+   * button; "all" shows everything. Filters in place — never navigates.
+   */
+  function initPortfolioFilter() {
+    document.querySelectorAll('.portfolio-filter').forEach((bar) => {
+      const gallery = bar.nextElementSibling;
+      if (!gallery) return;
+
+      const buttons = Array.from(bar.querySelectorAll('[data-filter]'));
+      const items = Array.from(gallery.children);
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const filter = button.dataset.filter;
+
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+
+          items.forEach((item) => {
+            item.hidden = filter !== 'all' && item.dataset.category !== filter;
+          });
+        });
+      });
+    });
+  }
+
   // wp-content/themes/enesdogan/assets/js/main.js
   function initScrollTop() {
     document.querySelectorAll("[data-scroll-top]").forEach((button) => {
@@ -822,6 +911,8 @@
     initHeader(document.getElementById("site-header"));
     initJournalSearch();
     initNavigation();
+    initPackagePicker();
+    initPortfolioFilter();
     initReservationAddons();
     initReveal();
     initScrollTop();

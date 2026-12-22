@@ -16,6 +16,36 @@
 		return;
 	}
 
+	/*
+	 * Masonry: the grid has 4px rows and each photo spans as many rows as its
+	 * height needs, so photos keep their own shape while the order set in
+	 * wp-admin still reads left to right.
+	 */
+	var photos = grid.querySelectorAll( '.delivery__photo' );
+
+	function layout() {
+		var gap = parseFloat( getComputedStyle( photos[0] || grid ).marginBottom ) || 0;
+		photos.forEach( function ( photo ) {
+			var img = photo.querySelector( 'img' );
+			// The width/height attributes are the real preview size; a lazy-load
+			// placeholder would report its own natural size instead.
+			var w = parseFloat( img.getAttribute( 'width' ) ) || img.naturalWidth;
+			var h = parseFloat( img.getAttribute( 'height' ) ) || img.naturalHeight;
+			if ( ! w || ! h ) {
+				return;
+			}
+			var height = photo.clientWidth * h / w;
+			photo.style.gridRowEnd = 'span ' + Math.ceil( ( height + gap ) / 4 );
+		} );
+	}
+
+	layout();
+	window.addEventListener( 'resize', layout );
+	photos.forEach( function ( photo ) {
+		var img = photo.querySelector( 'img' );
+		img.addEventListener( 'load', layout );
+	} );
+
 	var selectAllBtn = document.querySelector( '[data-delivery-select-all]' );
 	var downloadBtn = document.querySelector( '[data-delivery-download-selected]' );
 	var zipForm = document.getElementById( 'enesdogan-delivery-zip-form' );
@@ -71,18 +101,76 @@
 				return;
 			}
 
-			zipForm.querySelectorAll( 'input[name="files[]"]' ).forEach( function ( input ) {
-				input.remove();
+			var files = selected.map( function ( box ) {
+				return box.value;
 			} );
 
-			selected.forEach( function ( box ) {
-				var input = document.createElement( 'input' );
-				input.type = 'hidden';
-				input.name = 'files[]';
-				input.value = box.value;
-				zipForm.appendChild( input );
-			} );
+			// Bigger selections become one button per batch: each download then
+			// starts from the client's own tap, which mobile browsers require.
+			if ( files.length > ZIP_MAX ) {
+				event.preventDefault();
+				showBatches( files );
+				return;
+			}
+
+			setFormFiles( files );
 		} );
+	}
+
+	/*
+	 * Must match ENESDOGAN_DELIVERY_ZIP_MAX in inc/delivery.php. The server
+	 * builds each ZIP on a disk capped at 12 MB/s, and a 50-photo ZIP took
+	 * long enough to be cut off with an error.
+	 */
+	var ZIP_MAX = 20;
+	var isEn = 0 === ( document.documentElement.lang || '' ).toLowerCase().indexOf( 'en' );
+
+	function setFormFiles( files ) {
+		zipForm.querySelectorAll( 'input[name="files[]"]' ).forEach( function ( input ) {
+			input.remove();
+		} );
+
+		files.forEach( function ( file ) {
+			var input = document.createElement( 'input' );
+			input.type = 'hidden';
+			input.name = 'files[]';
+			input.value = file;
+			zipForm.appendChild( input );
+		} );
+	}
+
+	function showBatches( files ) {
+		var old = zipForm.querySelector( '.delivery__batches' );
+		if ( old ) {
+			old.remove();
+		}
+
+		var box = document.createElement( 'div' );
+		box.className = 'delivery__batches';
+
+		var note = document.createElement( 'p' );
+		note.className = 'delivery__download-note';
+		note.textContent = isEn
+			? 'Your selection is downloaded in ZIP files of ' + ZIP_MAX + ' photos. Tap each one:'
+			: 'Votre sélection se télécharge en fichiers ZIP de ' + ZIP_MAX + ' photos. Touchez chacun :';
+		box.appendChild( note );
+
+		for ( var start = 0; start < files.length; start += ZIP_MAX ) {
+			var batch = files.slice( start, start + ZIP_MAX );
+			var btn = document.createElement( 'button' );
+			btn.type = 'button';
+			btn.className = 'btn btn--outline';
+			btn.textContent = 'ZIP ' + ( start / ZIP_MAX + 1 ) + ' (' + ( start + 1 ) + '–' + ( start + batch.length ) + ')';
+			btn.addEventListener( 'click', ( function ( batchFiles ) {
+				return function () {
+					setFormFiles( batchFiles );
+					zipForm.submit();
+				};
+			} )( batch ) );
+			box.appendChild( btn );
+		}
+
+		zipForm.appendChild( box );
 	}
 
 	var copyBtn = document.querySelector( '[data-delivery-copy]' );
@@ -93,7 +181,7 @@
 		copyBtn.addEventListener( 'click', function () {
 			navigator.clipboard.writeText( copyBtn.dataset.deliveryCopy ).then( function () {
 				if ( copyLabel ) {
-					copyLabel.textContent = 'Copié !';
+					copyLabel.textContent = copyBtn.dataset.copied || 'Copié !';
 					window.setTimeout( function () {
 						copyLabel.textContent = defaultLabel;
 					}, 2000 );

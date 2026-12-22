@@ -30,6 +30,10 @@ $enesdogan_coupon  = (string) get_post_meta( $enesdogan_post_id, 'delivery_coupo
 $enesdogan_files   = enesdogan_delivery_files( $enesdogan_post_id );
 $enesdogan_expired = $enesdogan_expires > 0 && time() > $enesdogan_expires;
 
+$enesdogan_lang = get_post_meta( $enesdogan_post_id, 'delivery_lang', true );
+$enesdogan_lang = in_array( $enesdogan_lang, array( 'fr', 'en' ), true ) ? $enesdogan_lang : 'fr';
+$enesdogan_is_en = ( 'en' === $enesdogan_lang );
+
 $enesdogan_instagram    = '';
 $enesdogan_google_review = '';
 if ( function_exists( 'get_field' ) ) {
@@ -48,8 +52,7 @@ $enesdogan_copyright = function_exists( 'get_field' ) && function_exists( 'enesd
 
 if ( '' === trim( $enesdogan_copyright ) ) {
 	$enesdogan_copyright = sprintf(
-		/* translators: 1: year, 2: site name. */
-		__( 'Tout le contenu © %1$s %2$s', 'enesdogan' ),
+		$enesdogan_is_en ? 'All content © %1$s %2$s' : 'Tout le contenu © %1$s %2$s',
 		gmdate( 'Y' ),
 		get_bloginfo( 'name' )
 	);
@@ -105,7 +108,7 @@ add_filter(
 	2
 );
 ?><!DOCTYPE html>
-<html <?php language_attributes(); ?>>
+<html lang="<?php echo esc_attr( $enesdogan_is_en ? 'en' : 'fr' ); ?>">
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -114,28 +117,51 @@ add_filter(
 </head>
 <body <?php body_class( 'delivery-page' ); ?>>
 
-<main class="delivery">
+<?php $enesdogan_cover = ( ! $enesdogan_expired && ! empty( $enesdogan_files ) ) ? enesdogan_delivery_cover_url( $enesdogan_post_id, $enesdogan_token, $enesdogan_files ) : ''; ?>
+<main class="delivery<?php echo '' !== $enesdogan_cover ? ' delivery--has-cover' : ''; ?>">
+
+	<?php if ( '' !== $enesdogan_cover ) : ?>
+		<?php
+		$enesdogan_cover_size = enesdogan_delivery_preview_size( $enesdogan_token, basename( rawurldecode( (string) wp_parse_url( $enesdogan_cover, PHP_URL_PATH ) ) ) );
+		$enesdogan_cover_wide = $enesdogan_cover_size && $enesdogan_cover_size[0] > $enesdogan_cover_size[1];
+		?>
+		<section class="delivery-cover<?php echo $enesdogan_cover_wide ? " delivery-cover--landscape" : ""; ?>" style="background-image: url('<?php echo esc_url( $enesdogan_cover ); ?>');<?php echo $enesdogan_cover_wide ? ' --cover-ratio: ' . (int) $enesdogan_cover_size[0] . ' / ' . (int) $enesdogan_cover_size[1] . ';' : ''; ?>">
+			<a class="delivery-cover__brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+				<?php echo esc_html( $enesdogan_wordmark_name . ' ' . $enesdogan_wordmark_suffix ); ?>
+			</a>
+			<div class="delivery-cover__inner">
+				<h1 class="delivery-cover__title"><?php the_title(); ?></h1>
+				<p class="delivery-cover__subtitle"><?php echo esc_html( $enesdogan_is_en ? 'Your gallery' : 'Votre galerie' ); ?></p>
+			</div>
+			<a class="delivery-cover__go" href="#delivery-gallery"><?php echo esc_html( $enesdogan_is_en ? 'View gallery' : 'Voir la galerie' ); ?></a>
+		</section>
+	<?php endif; ?>
+
 	<div class="container delivery__inner">
 
-		<a class="wordmark delivery__wordmark" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-			<span class="wordmark__name"><?php echo esc_html( $enesdogan_wordmark_name ); ?></span>
-			<span class="wordmark__suffix"><?php echo esc_html( $enesdogan_wordmark_suffix ); ?></span>
-		</a>
+		<?php if ( '' === $enesdogan_cover ) : ?>
+			<a class="wordmark delivery__wordmark" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+				<span class="wordmark__name"><?php echo esc_html( $enesdogan_wordmark_name ); ?></span>
+				<span class="wordmark__suffix"><?php echo esc_html( $enesdogan_wordmark_suffix ); ?></span>
+			</a>
+		<?php endif; ?>
 
 		<a class="delivery__home" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php esc_html_e( '← Retour vers la page d’accueil', 'enesdogan' ); ?>
+			<?php echo esc_html( $enesdogan_is_en ? '← Back to homepage' : '← Retour vers la page d’accueil' ); ?>
 		</a>
 
-		<h1 class="delivery__title"><?php the_title(); ?></h1>
+		<?php if ( '' === $enesdogan_cover ) : ?>
+			<h1 class="delivery__title"><?php the_title(); ?></h1>
+		<?php endif; ?>
 
 		<?php if ( $enesdogan_expired ) : ?>
 
 			<p class="delivery__expired">
-				<?php esc_html_e( 'Ce lien a expiré. Écrivez-moi et je vous renverrai vos photos.', 'enesdogan' ); ?>
+				<?php echo esc_html( $enesdogan_is_en ? 'This link has expired. Message me and I’ll resend your photos.' : 'Ce lien a expiré. Écrivez-moi et je vous renverrai vos photos.' ); ?>
 			</p>
 			<p>
 				<a class="btn" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
-					<?php esc_html_e( 'Me contacter', 'enesdogan' ); ?>
+					<?php echo esc_html( $enesdogan_is_en ? 'Contact me' : 'Me contacter' ); ?>
 				</a>
 			</p>
 
@@ -145,52 +171,39 @@ add_filter(
 				<?php
 				echo esc_html(
 					sprintf(
-						/* translators: %s: expiry date. */
-						__( 'Ce lien est valable jusqu’au %s. Téléchargez vos photos avant cette date.', 'enesdogan' ),
+						$enesdogan_is_en ? 'This link is valid until %s. Download your photos before that date.' : 'Ce lien est valable jusqu’au %s. Téléchargez vos photos avant cette date.',
 						wp_date( 'd/m/Y', $enesdogan_expires )
 					)
 				);
 				?>
 			</p>
 
-			<?php if ( '' !== $enesdogan_coupon ) : ?>
-				<div class="delivery__panel">
-					<p class="delivery__panel-label"><?php esc_html_e( 'Partagez ce code : -10 % sur n’importe quelle séance du site. Si quelqu’un l’utilise, je vous reverse 5 % de la remise par virement, pour vous remercier.', 'enesdogan' ); ?></p>
-					<div class="delivery__coupon-row">
-						<span class="delivery__coupon"><?php echo esc_html( $enesdogan_coupon ); ?></span>
-						<button type="button" class="delivery__coupon-copy" data-delivery-copy="<?php echo esc_attr( $enesdogan_coupon ); ?>" aria-label="<?php esc_attr_e( 'Copier le code', 'enesdogan' ); ?>">
-							<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M7 7V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5v7a1.5 1.5 0 0 1-1.5 1.5H13M4.5 7h7A1.5 1.5 0 0 1 13 8.5v7A1.5 1.5 0 0 1 11.5 17h-7A1.5 1.5 0 0 1 3 15.5v-7A1.5 1.5 0 0 1 4.5 7Z"/></svg>
-							<span class="delivery__coupon-copy-label"><?php esc_html_e( 'Copier', 'enesdogan' ); ?></span>
-						</button>
-					</div>
-				</div>
-			<?php endif; ?>
-
 			<?php if ( empty( $enesdogan_files ) ) : ?>
 
-				<p><?php esc_html_e( 'Vos photos arrivent bientôt.', 'enesdogan' ); ?></p>
+				<p><?php echo esc_html( $enesdogan_is_en ? 'Your photos are on their way.' : 'Vos photos arrivent bientôt.' ); ?></p>
 
 			<?php else : ?>
 
 				<div class="delivery__actions">
 					<button type="button" class="btn btn--outline" data-delivery-select-all>
-						<?php esc_html_e( 'Tout sélectionner', 'enesdogan' ); ?>
+						<?php echo esc_html( $enesdogan_is_en ? 'Select all' : 'Tout sélectionner' ); ?>
 					</button>
 				</div>
 
-				<p class="delivery__download-note"><?php esc_html_e( 'Téléchargez les photos une par une pour recevoir directement chaque image originale, ou sélectionnez l’ensemble des photos pour les télécharger en un seul fichier ZIP.', 'enesdogan' ); ?></p>
+				<p class="delivery__download-note"><?php echo esc_html( $enesdogan_is_en ? 'Download photos one by one to get each original image directly, or select them all to download as a single ZIP file.' : 'Téléchargez les photos une par une pour recevoir directement chaque image originale, ou sélectionnez l’ensemble des photos pour les télécharger en un seul fichier ZIP.' ); ?></p>
 
-				<ul class="delivery__grid grid">
+				<ul class="delivery__grid grid" id="delivery-gallery">
 					<?php foreach ( $enesdogan_files as $enesdogan_entry ) : ?>
 						<?php
 						$enesdogan_file      = (string) ( $enesdogan_entry['file'] ?? '' );
 						$enesdogan_preview   = enesdogan_delivery_url( $enesdogan_token ) . '/previews/' . rawurlencode( (string) ( $enesdogan_entry['preview'] ?? $enesdogan_file ) );
 						$enesdogan_original  = enesdogan_delivery_url( $enesdogan_token ) . '/originals/' . rawurlencode( $enesdogan_file );
 						?>
+						<?php $enesdogan_size = enesdogan_delivery_preview_size( $enesdogan_token, (string) ( $enesdogan_entry['preview'] ?? $enesdogan_file ) ); ?>
 						<li class="delivery__photo">
 							<label>
 								<input type="checkbox" class="delivery__checkbox" data-delivery-file value="<?php echo esc_attr( $enesdogan_file ); ?>">
-								<img src="<?php echo esc_url( $enesdogan_preview ); ?>" alt="" loading="lazy">
+								<img src="<?php echo esc_url( $enesdogan_preview ); ?>" alt="" loading="lazy"<?php echo $enesdogan_size ? ' width="' . (int) $enesdogan_size[0] . '" height="' . (int) $enesdogan_size[1] . '"' : ''; ?>>
 							</label>
 							<a class="delivery__download-one" href="<?php echo esc_url( $enesdogan_original ); ?>" download>
 								<?php esc_html_e( 'Télécharger', 'enesdogan' ); ?>
@@ -202,40 +215,61 @@ add_filter(
 				<form class="delivery__download-all" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="enesdogan-delivery-zip-form" data-originals-url="<?php echo esc_url( enesdogan_delivery_url( $enesdogan_token ) . '/originals/' ); ?>">
 					<input type="hidden" name="action" value="<?php echo esc_attr( ENESDOGAN_DELIVERY_ZIP_ACT ); ?>">
 					<input type="hidden" name="token" value="<?php echo esc_attr( $enesdogan_token ); ?>">
-					<button type="submit" class="btn" data-delivery-download-selected disabled data-label-one="<?php esc_attr_e( 'Télécharger la sélection', 'enesdogan' ); ?>" data-label-many="<?php esc_attr_e( 'Télécharger la sélection (ZIP)', 'enesdogan' ); ?>">
-						<?php esc_html_e( 'Télécharger la sélection', 'enesdogan' ); ?>
+					<button type="submit" class="btn" data-delivery-download-selected disabled data-label-one="<?php echo esc_attr( $enesdogan_is_en ? 'Download selection' : 'Télécharger la sélection' ); ?>" data-label-many="<?php echo esc_attr( $enesdogan_is_en ? 'Download selection (ZIP)' : 'Télécharger la sélection (ZIP)' ); ?>">
+						<?php echo esc_html( $enesdogan_is_en ? 'Download selection' : 'Télécharger la sélection' ); ?>
 					</button>
 				</form>
 
 			<?php endif; ?>
 
-			<?php if ( '' !== $enesdogan_google_review ) : ?>
-				<a class="delivery__review" href="<?php echo esc_url( $enesdogan_google_review ); ?>" rel="noopener" target="_blank">
-					<svg class="delivery__review-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-						<path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
-						<path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
-						<path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
-						<path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
-					</svg>
-					<span class="delivery__review-text">
-						<span class="delivery__review-title"><?php esc_html_e( 'Avis Google', 'enesdogan' ); ?></span>
-						<span class="delivery__review-stars" aria-hidden="true">
-							<?php for ( $enesdogan_star = 0; $enesdogan_star < 5; $enesdogan_star++ ) : ?>
-								<svg viewBox="0 0 20 20"><path fill="#FBBC04" d="M10 1l2.6 5.6 6.1.6-4.6 4.2 1.3 6L10 14.6 4.6 17.4l1.3-6L1.3 7.2l6.1-.6z"/></svg>
-							<?php endfor; ?>
-						</span>
-						<span class="delivery__review-cta"><?php esc_html_e( 'Un mot sur votre expérience nous aide énormément — laissez un avis s’il vous plaît 🫶', 'enesdogan' ); ?></span>
-					</span>
-				</a>
-			<?php endif; ?>
+			<?php if ( '' !== $enesdogan_coupon || '' !== $enesdogan_google_review || $enesdogan_instagram ) : ?>
+				<section class="delivery-closing">
+					<h2 class="delivery-closing__title"><?php echo esc_html( $enesdogan_is_en ? 'Thank you' : 'Merci' ); ?></h2>
+					<p class="delivery-closing__lead"><?php echo esc_html( $enesdogan_is_en ? 'It was a joy to photograph you. Three small ways to keep in touch:' : 'Ce fut un plaisir de vous photographier. Trois petites façons de rester en lien :' ); ?></p>
 
-			<?php if ( $enesdogan_instagram ) : ?>
-				<div class="delivery__panels">
-					<a class="btn btn--outline delivery__instagram" href="<?php echo esc_url( $enesdogan_instagram ); ?>" rel="noopener" target="_blank">
-						<?php enesdogan_social_icon( 'Instagram' ); ?>
-						<?php esc_html_e( 'Me suivre sur Instagram', 'enesdogan' ); ?>
-					</a>
-				</div>
+					<div class="delivery-closing__grid">
+						<?php if ( '' !== $enesdogan_coupon ) : ?>
+							<div class="delivery-closing__item">
+								<span class="delivery-closing__eyebrow"><?php echo esc_html( $enesdogan_is_en ? 'Gift a friend or for you' : 'Pour un proche ou pour vous' ); ?></span>
+								<span class="delivery-closing__value"><?php echo esc_html( $enesdogan_coupon ); ?></span>
+								<p class="delivery-closing__note"><?php echo esc_html( $enesdogan_is_en ? '10% off any session on the site.' : '-10 % sur n’importe quelle séance du site.' ); ?></p>
+								<button type="button" class="delivery-closing__link" data-delivery-copy="<?php echo esc_attr( $enesdogan_coupon ); ?>" data-copied="<?php echo esc_attr( $enesdogan_is_en ? 'Copied' : 'Copié' ); ?>">
+									<span class="delivery__coupon-copy-label"><?php echo esc_html( $enesdogan_is_en ? 'Copy the code' : 'Copier le code' ); ?></span>
+								</button>
+							</div>
+						<?php endif; ?>
+
+						<?php if ( '' !== $enesdogan_google_review ) : ?>
+							<div class="delivery-closing__item">
+								<span class="delivery-closing__eyebrow"><?php echo esc_html( $enesdogan_is_en ? 'Google review' : 'Avis Google' ); ?></span>
+								<span class="delivery-closing__google" aria-hidden="true">
+									<svg width="34" height="34" viewBox="0 0 48 48" focusable="false">
+										<path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+										<path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+										<path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+										<path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+									</svg>
+									<span class="delivery-closing__stars">
+										<?php for ( $enesdogan_star = 0; $enesdogan_star < 5; $enesdogan_star++ ) : ?>
+											<svg width="18" height="18" viewBox="0 0 20 20" focusable="false"><path fill="#FBBC04" d="M10 1l2.6 5.6 6.1.6-4.6 4.2 1.3 6L10 14.6 4.6 17.4l1.3-6L1.3 7.2l6.1-.6z"/></svg>
+										<?php endfor; ?>
+									</span>
+								</span>
+								<p class="delivery-closing__note"><?php echo esc_html( $enesdogan_is_en ? 'A note about your experience helps enormously.' : 'Un mot sur votre expérience nous aide énormément.' ); ?></p>
+								<a class="delivery-closing__link" href="<?php echo esc_url( $enesdogan_google_review ); ?>" rel="noopener" target="_blank"><?php echo esc_html( $enesdogan_is_en ? 'Leave a review' : 'Laisser un avis' ); ?></a>
+							</div>
+						<?php endif; ?>
+
+						<?php if ( $enesdogan_instagram ) : ?>
+							<div class="delivery-closing__item">
+								<span class="delivery-closing__eyebrow">Instagram</span>
+								<span class="delivery-closing__value">@<?php echo esc_html( trim( (string) wp_parse_url( $enesdogan_instagram, PHP_URL_PATH ), '/' ) ); ?></span>
+								<p class="delivery-closing__note"><?php echo esc_html( $enesdogan_is_en ? 'New sessions and behind the scenes in Paris.' : 'Nouvelles séances et coulisses à Paris.' ); ?></p>
+								<a class="delivery-closing__link" href="<?php echo esc_url( $enesdogan_instagram ); ?>" rel="noopener" target="_blank"><?php echo esc_html( $enesdogan_is_en ? 'Follow' : 'Suivre' ); ?></a>
+							</div>
+						<?php endif; ?>
+					</div>
+				</section>
 			<?php endif; ?>
 
 		<?php endif; ?>

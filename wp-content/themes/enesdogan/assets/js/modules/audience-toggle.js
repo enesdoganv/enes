@@ -25,5 +25,13 @@ export default function initAudienceToggle() {
 				});
 			});
 		});
+
+		// A link to /contact/#entreprise opens the business tab straight away.
+		const wanted = window.location.hash.replace('#', '');
+		const initial = tabs.find((t) => t.getAttribute('data-audience-tab') === wanted);
+		if (initial && !initial.classList.contains('is-active')) {
+			initial.click();
+			toggle.scrollIntoView({ block: 'center' });
+		}
 	});
 }

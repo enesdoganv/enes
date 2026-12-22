@@ -114,7 +114,7 @@
  * edge (not the invisible 44px box around it) is what actually sits flush
  * against "À propos".
  */
-@media (min-width: 62em) {
+@media (min-width: 75em) {
 	.site-header__instagram {
 		margin-right: -0.9rem;
 	}
@@ -185,7 +185,7 @@
  * "Prestations" instead of after the last menu item, and leaving a dead gap
  * before the Instagram icon that follows. Row layout keeps both in one line.
  */
-@media (min-width: 62em) {
+@media (min-width: 75em) {
 	.nav-primary {
 		display: flex;
 		align-items: center;
@@ -234,7 +234,6 @@
 	text-transform: uppercase;
 	transition:
 		background-color var(--dur-hover) var(--ease-hover),
-		border-color var(--dur-hover) var(--ease-hover),
 		color var(--dur-hover) var(--ease-hover);
 }
 
@@ -247,18 +246,9 @@
 	color: var(--c-on-dark);
 }
 
-/*
- * Each header state gets its own self-contained hover rule (background,
- * border and text colour together) rather than layering a state-specific
- * override on top of the generic hover rule below — that split used to
- * leave border-color unset on hover, so it kept whatever the resting state
- * had, which under the solid header still looked filled instead of the
- * outline-only look every other ghost button on the site has.
- */
 .nav-primary .nav-cta > a:hover,
 .nav-primary .nav-cta > a:focus-visible {
 	background-color: transparent;
-	border-color: var(--c-on-dark);
 	color: var(--c-on-dark);
 }
 
@@ -266,8 +256,6 @@
 .site-header.is-solid .nav-primary .nav-cta > a:focus-visible,
 .site-header--static .nav-primary .nav-cta > a:hover,
 .site-header--static .nav-primary .nav-cta > a:focus-visible {
-	background-color: transparent;
-	border-color: var(--c-ink);
 	color: var(--c-ink);
 }
 
@@ -424,7 +412,7 @@
 	transform: translateY(-6px) rotate(-45deg);
 }
 
-@media (max-width: 61.9375em) {
+@media (max-width: 74.9375em) {
 	.nav-toggle {
 		display: flex;
 	}

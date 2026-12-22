@@ -123,7 +123,7 @@ export default function initNavigation() {
 	});
 
 	// Leaving the mobile breakpoint must not strand the overlay open.
-	window.matchMedia('(min-width: 62em)').addEventListener?.('change', (event) => {
+	window.matchMedia('(min-width: 75em)').addEventListener?.('change', (event) => {
 		if (event.matches) {
 			setOverlay(false);
 			closeAllSubmenus();

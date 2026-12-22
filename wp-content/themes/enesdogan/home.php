@@ -91,16 +91,27 @@ foreach (
 
 				$enesdogan_lead  = (string) get_field( 'article_standfirst' );
 				$enesdogan_terms = get_the_category();
+
+				/*
+				 * Two card shapes, picked from the photo itself: landscape (and
+				 * square) photos keep the wide frame, portrait photos get a
+				 * 3:4 frame so the whole figure shows instead of a centre slice.
+				 */
+				$enesdogan_thumb    = has_post_thumbnail() ? (int) get_post_thumbnail_id() : 0;
+				$enesdogan_dims     = $enesdogan_thumb ? wp_get_attachment_metadata( $enesdogan_thumb ) : array();
+				$enesdogan_dim_w    = (int) ( $enesdogan_dims['width'] ?? 0 );
+				$enesdogan_dim_h    = (int) ( $enesdogan_dims['height'] ?? 0 );
+				$enesdogan_portrait = $enesdogan_dim_w > 0 && $enesdogan_dim_h >= $enesdogan_dim_w * 1.08;
 				?>
-				<li class="feed-card" <?php enesdogan_reveal( 'scale-down', ( $enesdogan_i % 2 ) * 0.1 ); ?>>
+				<li class="feed-card<?php echo $enesdogan_portrait ? ' feed-card--portrait' : ''; ?>" <?php enesdogan_reveal( 'scale-down', ( $enesdogan_i % 2 ) * 0.1 ); ?>>
 					<?php if ( has_post_thumbnail() ) : ?>
 						<div class="feed-card__media">
 							<?php
 							echo enesdogan_image(
 								(int) get_post_thumbnail_id(),
-								'enesdogan-wide',
+								$enesdogan_portrait ? 'enesdogan-card' : 'enesdogan-wide',
 								array(
-									'sizes'        => '(max-width: 62em) 100vw, 45vw',
+									'sizes'        => $enesdogan_portrait ? '(max-width: 62em) 26rem, 31vw' : '(max-width: 62em) 100vw, 45vw',
 									'fallback_alt' => get_the_title(),
 								)
 							); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

@@ -41,6 +41,46 @@
 	color: var(--c-ink);
 }
 
+.svc-spots {
+	max-width: var(--container);
+	margin: 0 auto;
+	padding: 0 var(--gutter) 48px;
+	text-align: center;
+}
+
+.svc-spots__label {
+	margin: 0 0 14px;
+	font-family: var(--font-ui);
+	font-size: .8125rem;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
+.svc-spots__list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: .5rem .75rem;
+	list-style: none;
+}
+
+.svc-spots__item a {
+	display: inline-block;
+	padding: .5rem 1rem;
+	border: 1px solid var(--c-rule);
+	font-family: var(--font-display);
+	font-size: 1rem;
+	text-decoration: none;
+	color: var(--c-ink);
+}
+
+.svc-spots__item a:hover {
+	background-color: var(--c-ink);
+	color: var(--c-on-dark);
+	border-color: var(--c-ink);
+}
+
 /* --- Full-bleed photo slider (ref block 700, flushed) ------------------ */
 
 .svc-slider {
@@ -367,5 +407,21 @@
 @media (max-width: 39.9375em) {
 	.svc-photogrid__list {
 		column-count: 1;
+	}
+}
+
+/*
+ * Four of the seven services offer two formulas rather than three (Elopement,
+ * Grossesse, Famille, Pack Parisien). The list is a three-column grid, so
+ * those pages left an empty third column and the pricing read as unfinished.
+ * With exactly two cards, drop to two columns and centre the pair; the
+ * calc keeps each card the same width it has on the three-formula pages
+ * instead of stretching it to half the row.
+ */
+@media (min-width: 62em) {
+	.svc-packages__list:has(> :nth-child(2):last-child) {
+		--grid-cols: 2;
+		max-width: calc((100% - 2 * var(--grid-gap)) / 3 * 2 + var(--grid-gap));
+		margin-inline: auto;
 	}
 }

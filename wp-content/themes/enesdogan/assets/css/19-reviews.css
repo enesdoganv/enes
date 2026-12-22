@@ -1,0 +1,327 @@
+/*
+ * Client reviews — Avis clients page, homepage strip, service-page quotes.
+ *
+ * Enqueued on its own by inc/reviews.php, only where reviews render; it is not
+ * part of the esbuild bundle in assets/build/main.css.
+ */
+
+/* Rating band ------------------------------------------------------------ */
+
+.reviews-score {
+	border-block: 1px solid var(--c-rule);
+}
+
+.reviews-score__inner {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: baseline;
+	gap: 1.5rem 3rem;
+	padding-block: 2rem;
+	text-align: center;
+}
+
+.reviews-score b {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 2.6rem;
+	font-weight: 400;
+	line-height: 1;
+	color: var(--c-ink);
+}
+
+.reviews-score span,
+.reviews-score a {
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
+.reviews-score a {
+	color: var(--c-ink);
+	text-underline-offset: 3px;
+}
+
+/* One review at full length --------------------------------------------- */
+
+.reviews-full {
+	margin: 0;
+}
+
+.reviews-full__kicker {
+	margin: 0 0 1.25rem;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	color: var(--c-muted);
+}
+
+.reviews-full__pull {
+	margin: 0 0 1.5rem;
+	font-family: var(--font-display);
+	font-size: clamp(1.9rem, 1.2rem + 2.2vw, 2.9rem);
+	font-style: italic;
+	line-height: 1.12;
+	color: var(--c-ink);
+}
+
+.reviews-full__text p {
+	margin: 0 0 1rem;
+	font-size: 1rem;
+	line-height: 1.65;
+}
+
+.reviews-full__text summary {
+	cursor: pointer;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.reviews-full__text details[open] summary {
+	margin-bottom: 1rem;
+}
+
+.reviews-byline {
+	margin-top: 1.5rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--c-rule);
+}
+
+.reviews-byline p {
+	margin: 0;
+}
+
+.reviews-byline__name {
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	font-style: italic;
+	color: var(--c-ink);
+}
+
+.reviews-byline__lang {
+	display: inline-block;
+	margin-left: 0.5rem;
+	padding: 0 0.4rem;
+	border: 1px solid var(--c-rule);
+	font-size: 0.7rem;
+	letter-spacing: 0.12em;
+	vertical-align: 0.2em;
+	color: var(--c-muted);
+}
+
+.reviews-byline__context {
+	font-size: 0.9375rem;
+	color: var(--c-muted);
+}
+
+.reviews-byline__source {
+	margin-top: 0.5rem !important;
+	font-size: 0.9375rem;
+}
+
+.reviews-byline__source a {
+	color: var(--c-ink);
+	text-underline-offset: 3px;
+}
+
+/* Opening quote and the text-only review -------------------------------- */
+
+.reviews-opening {
+	padding-block: var(--space-section);
+}
+
+.reviews-opening--tail {
+	padding-top: 0;
+}
+
+.reviews-opening__inner {
+	max-width: calc(46rem + var(--gutter) * 2);
+	text-align: center;
+}
+
+.reviews-opening .reviews-byline {
+	text-align: left;
+}
+
+/* Review beside a photo from that session ------------------------------- */
+
+.reviews-feature {
+	padding-bottom: var(--space-section);
+}
+
+.reviews-feature__inner {
+	display: grid;
+	grid-template-columns: 5fr 6fr;
+	gap: 6rem;
+	align-items: center;
+}
+
+.reviews-feature--flip .reviews-feature__media {
+	order: 2;
+}
+
+.reviews-feature__media {
+	margin: 0;
+}
+
+.reviews-feature__media img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 3 / 4;
+	height: auto;
+	object-fit: cover;
+}
+
+.reviews-feature__media figcaption {
+	margin-top: 0.6rem;
+	font-size: 0.8125rem;
+	color: var(--c-muted);
+}
+
+/* Short quotes: homepage, service pages, "D'autres voix" ---------------- */
+
+.reviews-quotes {
+	padding-block: var(--space-section);
+	background-color: var(--c-rule-faint);
+}
+
+.reviews-quotes__title {
+	margin: 0 0 3rem;
+	font-size: var(--fs-section-title);
+	line-height: var(--lh-section-title);
+	text-align: center;
+}
+
+.reviews-quotes__list {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 3.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.reviews-quotes__list--1 {
+	grid-template-columns: minmax(0, 36rem);
+	justify-content: center;
+}
+
+.reviews-quotes__list--2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.reviews-quotes__item {
+	padding-top: 1.4rem;
+	border-top: 1px solid var(--c-ink);
+}
+
+.reviews-quotes__quote {
+	margin: 0;
+}
+
+.reviews-quotes__quote > p {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	font-style: italic;
+	line-height: 1.3;
+	color: var(--c-ink);
+}
+
+.reviews-quotes .reviews-byline {
+	margin-top: 1rem;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.reviews-quotes__more {
+	margin: 2.5rem 0 0;
+	text-align: center;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+}
+
+.reviews-quotes__more a {
+	color: var(--c-ink);
+	text-underline-offset: 3px;
+}
+
+/* Selection notice (Code de la consommation L111-7-2) -------------------- */
+
+.reviews-note {
+	max-width: 46rem;
+	margin-inline: auto;
+	padding-block: var(--space-section);
+	text-align: center;
+	font-size: 0.9375rem;
+	color: var(--c-muted);
+}
+
+.reviews-note__actions {
+	margin-top: 1.5rem;
+}
+
+/* Phones ----------------------------------------------------------------- */
+
+@media (max-width: 56em) {
+	.reviews-feature__inner,
+	.reviews-feature--flip .reviews-feature__inner {
+		grid-template-columns: 1fr;
+		gap: 2rem;
+	}
+
+	.reviews-feature--flip .reviews-feature__media {
+		order: 0;
+	}
+
+	.reviews-score__inner {
+		gap: 1.25rem 2rem;
+	}
+}
+
+/*
+ * The quote rows swipe sideways instead of stacking: three stacked quotes
+ * add a screen and a half to an already long page. The next card peeks in
+ * from the right so the row reads as scrollable. CSS only, no autoplay —
+ * every quote is in the HTML whether or not it is on screen.
+ */
+@media (max-width: 47.99em) {
+	.reviews-quotes__list,
+	.reviews-quotes__list--2 {
+		display: flex;
+		gap: 1.25rem;
+		margin-inline: calc(var(--gutter) * -1);
+		padding-inline: var(--gutter);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding-inline: var(--gutter);
+		scrollbar-width: none;
+	}
+
+	.reviews-quotes__list::-webkit-scrollbar {
+		display: none;
+	}
+
+	.reviews-quotes__item {
+		flex: 0 0 85%;
+		scroll-snap-align: start;
+	}
+
+	.reviews-quotes__list--1 {
+		display: block;
+		margin-inline: 0;
+		padding-inline: 0;
+	}
+
+	.reviews-quotes__title {
+		margin-bottom: 2rem;
+	}
+}

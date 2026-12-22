@@ -1,14 +1,13 @@
 /**
- * Service picker on the Contact page.
+ * Service picker on the general Contact page.
  *
- * Picking a fixed-price service navigates to that service's own booking
- * product page. An earlier version loaded it in an iframe instead so the
- * visitor stayed on this page, but that meant loading a whole second page
- * (header, footer, WooCommerce Bookings' own scripts) on top of the one
- * already loaded — the wait after clicking was bad enough that visitors
- * were bouncing. A plain navigation is one page load instead of two.
- * Picking a quote-based service, or nothing, leaves the plain form as the
- * way in.
+ * Clicking a fixed-price service normally goes straight to its booking
+ * page. When that service has 2+ selectable package tiers (svc_packages on
+ * its hub page, e.g. "Bir saat" / "İki saat"), the first click instead
+ * reveals those tiers as buttons; picking one carries the choice to the
+ * booking page via a `?package=` query param, which the reservation page's
+ * package picker (see package-picker.js) reads to pre-select the matching
+ * radio.
  */
 export default function initContactServicePicker() {
 	const picker = document.querySelector('.service-picker');
@@ -27,6 +26,37 @@ export default function initContactServicePicker() {
 				formSection.hidden = false;
 				formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 				return;
+			}
+
+			if (option.dataset.packages && !option.dataset.packagesOpen) {
+				let packages = null;
+				try {
+					packages = JSON.parse(option.dataset.packages);
+				} catch (e) {
+					packages = null;
+				}
+
+				if (Array.isArray(packages) && packages.length > 1) {
+					option.dataset.packagesOpen = '1';
+					const list = document.createElement('div');
+					list.className = 'service-picker__packages';
+
+					packages.forEach((pkg) => {
+						const btn = document.createElement('button');
+						btn.type = 'button';
+						btn.className = 'service-picker__package';
+						btn.textContent = `${pkg.name} — ${pkg.label}`;
+						btn.addEventListener('click', (event) => {
+							event.stopPropagation();
+							const separator = option.dataset.url.includes('?') ? '&' : '?';
+							window.location.href = `${option.dataset.url}${separator}package=${pkg.index}`;
+						});
+						list.appendChild(btn);
+					});
+
+					option.insertAdjacentElement('afterend', list);
+					return;
+				}
 			}
 
 			option.classList.add('is-active');

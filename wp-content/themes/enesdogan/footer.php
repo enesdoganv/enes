@@ -109,7 +109,7 @@ $enesdogan_service_pages = $enesdogan_services_hub
 					<h2 class="footer-cta__title" id="footer-cta-title"><?php echo esc_html( $enesdogan_cta_title ); ?></h2>
 					<p class="footer-cta__lede"><?php echo esc_html( $enesdogan_cta_text ); ?></p>
 				</div>
-				<a class="btn btn--ghost footer-cta__button" href="<?php echo esc_url( $enesdogan_cta_url ); ?>">
+				<a class="btn btn--ghost footer-cta__button" href="<?php echo esc_url( enesdogan_audience_url( $enesdogan_cta_url ) ); ?>">
 					<?php echo esc_html( $enesdogan_cta_label ); ?>
 				</a>
 			</div>

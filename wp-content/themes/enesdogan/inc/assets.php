@@ -99,6 +99,60 @@ add_action( 'wp_enqueue_scripts', 'enesdogan_enqueue_assets' );
  */
 
 /**
+ * Portrait source for a hero slide, shown on portrait screens (phones).
+ *
+ * The slideshow is a 16:9 band, so on a 375x812 phone `object-fit: cover`
+ * keeps barely a quarter of the photograph and slices through faces. The
+ * unedited portrait file is already in the library; serve that instead.
+ *
+ * - `_enesdogan_mobile_hero` (on the slide's attachment): ID of a purpose-made
+ *   portrait crop, for the photographs whose full frame does not sit well
+ *   under the headline and button. Falls back to the attachment itself.
+ * - `_enesdogan_focal_mobile` (same place): "x y" in percent, the horizontal
+ *   position kept when the portrait photo is still wider than the screen.
+ *
+ * Candidates wider than 1400px are left out: on a 3x phone the 2560px original
+ * would be six times the size of the old LCP image.
+ *
+ * @param int $image_id Attachment ID of the slide.
+ * @return array{srcset:string,sizes:string,position:string}|null
+ */
+function enesdogan_hero_mobile_source( int $image_id ): ?array {
+	$source_id = (int) get_post_meta( $image_id, '_enesdogan_mobile_hero', true );
+	$source_id = $source_id ? $source_id : $image_id;
+	$srcset    = wp_get_attachment_image_srcset( $source_id, 'full' );
+
+	if ( ! $srcset ) {
+		return null;
+	}
+
+	$kept = array();
+
+	foreach ( explode( ',', $srcset ) as $candidate ) {
+		if ( preg_match( '/\s(\d+)w\s*$/', $candidate, $m ) && (int) $m[1] <= 1400 ) {
+			$kept[] = trim( $candidate );
+		}
+	}
+
+	if ( empty( $kept ) ) {
+		return null;
+	}
+
+	$focal    = trim( (string) get_post_meta( $image_id, '_enesdogan_focal_mobile', true ) );
+	$position = preg_match( '/^(\d{1,3}(?:\.\d+)?)\s+(\d{1,3}(?:\.\d+)?)$/', $focal, $m ) ? $m[1] . '% ' . $m[2] . '%' : '';
+
+	return array(
+		// The portrait photo is scaled to the screen's height, so on a 9:19.5
+		// phone it renders about 1.34x wider than the viewport. 150vw made a
+		// 412px / 1.75x phone pick the 1365px file (175 KB) where 1024px (96 KB)
+		// is sharp enough; the old landscape LCP image was 39 KB.
+		'srcset'   => implode( ', ', $kept ),
+		'sizes'    => '134vw',
+		'position' => $position,
+	);
+}
+
+/**
  * Preload the first hero slide'''s image so the browser can start fetching
  * it before the parser reaches the <body>. Only runs on templates that
  * render the hero slideshow, and mirrors the exact attachment ID, image
@@ -140,6 +194,27 @@ function enesdogan_preload_hero_image(): void {
 	$srcset = wp_get_attachment_image_srcset( $image_id, 'enesdogan-hero' );
 
 	if ( ! $src ) {
+		return;
+	}
+
+	$portrait = 'templates/page-home.php' === $template ? enesdogan_hero_mobile_source( $image_id ) : null;
+
+	if ( $portrait ) {
+		// Two preloads, one per orientation, so a phone fetches only the portrait
+		// photo and a desktop only the landscape one.
+		printf(
+			'<link rel="preload" as="image" media="(orientation: portrait)" href="%s" imagesrcset="%s" imagesizes="%s" fetchpriority="high">' . PHP_EOL,
+			esc_url( strtok( substr( $portrait['srcset'], (int) strrpos( $portrait['srcset'], ', ' ) + 2 ), ' ' ) ),
+			esc_attr( $portrait['srcset'] ),
+			esc_attr( $portrait['sizes'] )
+		);
+
+		printf(
+			'<link rel="preload" as="image" media="(orientation: landscape)" href="%s"%s imagesizes="100vw" fetchpriority="high">' . PHP_EOL,
+			esc_url( $src ),
+			$srcset ? ' imagesrcset="' . esc_attr( $srcset ) . '"' : ''
+		);
+
 		return;
 	}
 

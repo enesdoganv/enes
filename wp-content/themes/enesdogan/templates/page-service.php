@@ -61,7 +61,7 @@ while ( have_posts() ) :
 
 				<?php if ( $enesdogan_from_hero ) : ?>
 					<p class="page-intro__hero-cta">
-						<a class="btn" href="<?php echo esc_url( $enesdogan_cta['url'] ); ?>"><?php echo esc_html( $enesdogan_cta['label'] ); ?></a>
+						<a class="btn" href="<?php echo esc_url( enesdogan_audience_url( $enesdogan_cta['url'], $enesdogan_id ) ); ?>"><?php echo esc_html( $enesdogan_cta['label'] ); ?></a>
 					</p>
 				<?php endif; ?>
 			</div>
@@ -98,6 +98,8 @@ while ( have_posts() ) :
 		get_template_part( 'template-parts/service/experience' );
 		get_template_part( 'template-parts/service/travel' );
 		get_template_part( 'template-parts/service/addons' );
+
+		enesdogan_reviews_service_block( $enesdogan_id );
 		?>
 
 		<section class="container">
@@ -113,7 +115,7 @@ while ( have_posts() ) :
 				<?php endif; ?>
 
 				<p class="pricing__actions">
-					<a class="btn" href="<?php echo esc_url( $enesdogan_cta['url'] ); ?>">
+					<a class="btn" href="<?php echo esc_url( enesdogan_audience_url( $enesdogan_cta['url'], $enesdogan_id ) ); ?>">
 						<?php echo esc_html( $enesdogan_cta['label'] ); ?>
 					</a>
 				</p>

@@ -407,6 +407,20 @@
 	transition: transform 0.6s var(--ease-reveal);
 }
 
+/* Journal feed: portrait photos get a 3:4 frame (the whole figure), narrower
+	 so a portrait row stays close in height to its landscape neighbour. */
+.feed-card--portrait .feed-card__media {
+	width: 68%;
+	margin-inline: auto;
+}
+.feed-card--portrait .feed-card__media img {
+	aspect-ratio: 3 / 4;
+}
+@media (max-width: 61.9375em) {
+	.feed-card--portrait .feed-card__media {
+		width: min(100%, 26rem);
+	}
+}
 .feed-card:hover .feed-card__media img,
 .feed-card:focus-within .feed-card__media img {
 	transform: scale(1.04);

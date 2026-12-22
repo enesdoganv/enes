@@ -255,9 +255,7 @@
 .about__title {
 	left: 5.859%;              /* 75  */
 	top: 12.236%;              /* 168 */
-	width: 40%;                /* wider than the ref's 369px so Cormorant
-	                               Garamond's letterforms don't wrap onto more
-	                               lines than the box below has room for */
+	width: 28.828%;            /* 369 */
 	z-index: 3;
 	margin: 0;
 	font-size: var(--fs-hero-title);    /* ref 63.952px */
@@ -571,38 +569,10 @@
 	list-style: none;
 }
 
-.closing-strip__list li {
-	display: block;
-	overflow: hidden;
-}
-
-.closing-strip__list a {
-	display: block;
-}
-
-.closing-strip__list a img {
-	transition: transform var(--dur-hover) var(--ease-hover);
-}
-
-.closing-strip__list a:hover img,
-.closing-strip__list a:focus-visible img {
-	transform: scale(1.04);
-}
-
 .closing-strip__list img {
 	width: 100%;
 	aspect-ratio: 178 / 202;   /* ref ratio 0.883 */
 	object-fit: cover;
-	/*
-	 * Smush's lazy-load CSS sets `aspect-ratio` with !important, reading
-	 * --smush-image-aspect-ratio if set or else falling back to
-	 * --smush-placeholder-aspect-ratio (each image's own natural ratio,
-	 * inlined per-image by Smush's JS) — so without this, six images of
-	 * different natural proportions render at six different sizes in what's
-	 * meant to be a uniform grid, however evenly the columns are split.
-	 * Setting this variable is the sanctioned way to override it.
-	 */
-	--smush-image-aspect-ratio: 178 / 202;
 }
 
 @media (max-width: 61.9375em) {

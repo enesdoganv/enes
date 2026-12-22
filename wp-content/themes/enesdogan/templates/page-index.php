@@ -226,6 +226,29 @@ while ( have_posts() ) :
 		<?php endif; ?>
 
 		<?php
+		$enesdogan_hub_faq = get_field( 'page_faq' );
+
+		if ( is_array( $enesdogan_hub_faq ) && ! empty( $enesdogan_hub_faq ) ) :
+			?>
+			<section class="container hub-faq">
+				<?php foreach ( $enesdogan_hub_faq as $enesdogan_faq_row ) : ?>
+					<?php
+					$enesdogan_faq_q = trim( (string) ( $enesdogan_faq_row['faq_question'] ?? '' ) );
+					$enesdogan_faq_a = trim( (string) ( $enesdogan_faq_row['faq_answer'] ?? '' ) );
+
+					if ( '' === $enesdogan_faq_q || '' === $enesdogan_faq_a ) {
+						continue;
+					}
+					?>
+					<h2 class="hub-faq__question"><?php echo esc_html( $enesdogan_faq_q ); ?></h2>
+					<p class="hub-faq__answer"><?php echo esc_html( $enesdogan_faq_a ); ?></p>
+				<?php endforeach; ?>
+			</section>
+			<?php
+		endif;
+		?>
+
+		<?php
 		get_template_part( 'template-parts/about/kudos' );
 
 		get_template_part(

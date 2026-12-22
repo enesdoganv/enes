@@ -17,28 +17,8 @@
 	margin-top: 1.5rem;
 }
 
-.page-template-templatespage-service-php .page-intro__body,
-.page-template-templatespage-sector-php .page-intro__body,
-.page-template-templatespage-portfolio-php .page-intro__body {
-	margin-top: 0.5rem;
-}
-
 .page-intro__hero-cta {
 	margin-top: 2rem;
-}
-
-/*
- * Service pages, Business sector pages (page-sector.php just includes
- * page-service.php wholesale, same markup) and Portfolio. The banner image
- * is untouched (still the reference's full 600px) — only the white
- * section's top padding is trimmed, pulling the title and intro text up
- * closer to the image so more of the copy lands in view on load without
- * cropping or resizing the photo itself.
- */
-.page-template-templatespage-service-php .page-intro,
-.page-template-templatespage-sector-php .page-intro,
-.page-template-templatespage-portfolio-php .page-intro {
-	padding-top: 0;
 }
 
 /* --- What's included ---------------------------------------------------- */
@@ -111,7 +91,7 @@
 
 .page-gallery {
 	--grid-cols: 3;
-	--grid-gap: 2px;
+	--grid-gap: 0.75rem;
 	padding-bottom: var(--space-section);
 }
 
@@ -415,6 +395,28 @@
 	color: var(--c-muted);
 }
 
+/*
+ * The Turkish hub title ("Paris'te fotoğraf çekimleri") wraps to 3 lines
+ * inside the layout below, unlike the short French reference ("Prestations")
+ * this absolute-positioned grid was pixel-matched to — the fixed top offsets
+ * assume a one-line title, so the wrapped Turkish one crashes into the
+ * kicker under it. Reuse the same static/flex fallback already proven at
+ * mobile widths, scoped to this page only, at every viewport width.
+ */
+body.page-id-1785 .hub-intro {
+	aspect-ratio: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	padding: var(--space-section) var(--gutter);
+	text-align: center;
+}
+
+body.page-id-1785 .hub-intro > * {
+	position: static;
+	width: auto;
+}
+
 @media (max-width: 61.9375em) {
 	.hub-intro {
 		aspect-ratio: auto;
@@ -495,5 +497,95 @@
 
 	.service-preview .service-list {
 		gap: 2rem;
+	}
+}
+
+/* Pricing pointer under the homepage service cards. */
+.service-preview__pricing {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem 1.5rem;
+	margin: 3.5rem 0 0;
+	text-align: center;
+	color: var(--c-ink);
+}
+
+@media (max-width: 47.9375em) {
+	.service-preview__pricing {
+		margin-top: 2.25rem;
+	}
+}
+
+/* --- Portfolio filter --------------------------------------------------- */
+
+.portfolio-filter {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem 2.5rem;
+	margin: 0;
+	padding: 0 1.5rem clamp(2rem, 1.25rem + 2vw, 3rem);
+	list-style: none;
+}
+
+.portfolio-filter button {
+	position: relative;
+	padding: 0.35rem 0;
+	border: 0;
+	background: none;
+	color: var(--c-muted);
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: color var(--dur-hover) var(--ease-hover);
+}
+
+/* Same hairline as the current page in the main navigation. */
+.portfolio-filter button::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 1px;
+	background-color: currentColor;
+	transform: scaleX(0);
+	transition: transform var(--dur-hover) var(--ease-hover);
+}
+
+.portfolio-filter button:hover,
+.portfolio-filter button:focus-visible,
+.portfolio-filter button[aria-pressed="true"] {
+	color: var(--c-ink);
+}
+
+.portfolio-filter button[aria-pressed="true"]::after {
+	transform: scaleX(1);
+}
+
+.page-gallery > li[hidden] {
+	display: none;
+}
+
+@media (max-width: 40em) {
+	.portfolio-filter {
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		gap: 1.75rem;
+		overflow-x: auto;
+		padding-inline: 1.25rem;
+		scrollbar-width: none;
+	}
+
+	.portfolio-filter::-webkit-scrollbar {
+		display: none;
+	}
+
+	.portfolio-filter li {
+		flex: 0 0 auto;
 	}
 }

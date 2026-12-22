@@ -1456,3 +1456,8 @@ msgstr ""
 #: templates/page-service.php:95
 msgid "Chaque prestation de ce type est construite sur mesure : parlons de votre projet pour établir une proposition juste."
 msgstr ""
+
+#. translators: %s: last modified date.
+#: single.php:42
+msgid "Mis à jour le %s"
+msgstr ""

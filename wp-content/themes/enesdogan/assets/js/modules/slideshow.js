@@ -44,6 +44,13 @@ export default function initSlideshow(root) {
 	 */
 	function hydrate(slideIndex) {
 		const slide = slides[(slideIndex + slides.length) % slides.length];
+
+		// Portrait <source> first, so the <img> below resolves against it.
+		slide?.querySelectorAll('source[data-srcset]').forEach((source) => {
+			source.setAttribute('srcset', source.getAttribute('data-srcset'));
+			source.removeAttribute('data-srcset');
+		});
+
 		const img = slide && slide.querySelector('img[data-src]');
 
 		if (!img) {

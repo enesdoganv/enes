@@ -295,3 +295,363 @@
 		align-items: flex-start;
 	}
 }
+
+/* --- Full-screen cover + large gallery (24 Oct 2026) -------------------- */
+
+.delivery--has-cover {
+	padding-top: 0;
+}
+
+.delivery--has-cover .delivery__inner {
+	padding-top: var(--space-section);
+}
+
+.delivery-cover {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100vh;
+	height: 100svh;
+	min-height: 32rem;
+	background-color: var(--c-ink);
+	background-position: center;
+	background-size: cover;
+	background-repeat: no-repeat;
+	color: var(--c-on-dark);
+	text-align: center;
+}
+
+.delivery-cover::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: var(--c-hero-tint);
+}
+
+/* Hairline frame inset from the edges. */
+.delivery-cover::after {
+	content: "";
+	position: absolute;
+	inset: 1.25rem;
+	border: 1px solid rgba(255, 255, 255, 0.7);
+	pointer-events: none;
+}
+
+.delivery-cover__brand,
+.delivery-cover__inner,
+.delivery-cover__go {
+	position: relative;
+	z-index: 1;
+	color: var(--c-on-dark);
+}
+
+.delivery-cover__brand {
+	position: absolute;
+	top: 2.75rem;
+	left: 0;
+	right: 0;
+	font-family: var(--font-ui);
+	font-size: 0.75rem;
+	letter-spacing: 0.45em;
+	text-transform: uppercase;
+}
+
+.delivery-cover__inner {
+	padding-inline: 2rem;
+}
+
+.delivery-cover__title {
+	margin: 0 0 0.75rem;
+	color: var(--c-on-dark);
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: clamp(2.6rem, 1.5rem + 4vw, 5rem);
+	line-height: 1.05;
+	letter-spacing: 0.04em;
+	text-wrap: balance;
+}
+
+.delivery-cover__subtitle {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.delivery-cover__go {
+	position: absolute;
+	bottom: 2.75rem;
+	left: 50%;
+	padding-bottom: 0.2rem;
+	border-bottom: 1px solid currentColor;
+	font-family: var(--font-display);
+	font-size: 0.875rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	transform: translateX(-50%);
+}
+
+/* Gallery: full page width, photos uncropped. */
+.delivery__grid {
+	--grid-cols: 4;
+	--grid-gap: 0.5rem;
+	grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+	grid-auto-rows: 4px;
+	row-gap: 0;
+	width: calc(100vw - 2.5rem);
+	max-width: none;
+	margin-left: calc(50% - 50vw + 1.25rem);
+}
+
+/* Each item spans rows to its photo's height (delivery-download.js). */
+.delivery__photo {
+	margin-bottom: var(--grid-gap);
+}
+
+.delivery__photo img {
+	height: auto;
+	aspect-ratio: auto;
+	object-fit: contain;
+}
+
+.delivery__download-one {
+	position: absolute;
+	right: 0.6rem;
+	bottom: 0.6rem;
+	margin: 0;
+	padding: 0.35rem 0.7rem;
+	background-color: rgba(255, 255, 255, 0.92);
+	color: var(--c-ink);
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	opacity: 0;
+	transition: opacity var(--dur-hover) var(--ease-hover);
+}
+
+.delivery__photo:hover .delivery__download-one,
+.delivery__photo:focus-within .delivery__download-one {
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.delivery__download-one {
+		opacity: 1;
+	}
+}
+
+.delivery__checkbox {
+	top: 0.6rem;
+	left: 0.6rem;
+}
+
+@media (max-width: 61.9375em) {
+	.delivery__grid {
+		--grid-cols: 3;
+	}
+}
+
+@media (max-width: 47.9375em) {
+	.delivery__grid {
+		--grid-cols: 2;
+		--grid-gap: 0.35rem;
+		width: calc(100vw - 1rem);
+		margin-left: calc(50% - 50vw + 0.5rem);
+	}
+
+	.delivery-cover::after {
+		inset: 0.75rem;
+	}
+}
+
+/* --- Closing: thank-you, referral code, review, Instagram --------------- */
+
+.delivery__download-all {
+	display: flex;
+	justify-content: center;
+	margin-top: 1rem;
+}
+
+.delivery-closing {
+	max-width: 62rem;
+	margin: var(--space-section) auto 0;
+	padding-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+	border-top: 1px solid var(--c-rule);
+	text-align: center;
+}
+
+.delivery-closing__title {
+	margin: 0 0 0.5rem;
+	color: var(--c-ink);
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem);
+}
+
+.delivery-closing__lead {
+	max-width: 34rem;
+	margin: 0 auto clamp(2.5rem, 1.5rem + 3vw, 3.75rem);
+	color: var(--c-muted);
+	text-wrap: balance;
+}
+
+.delivery-closing__grid {
+	display: grid;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-auto-flow: column;
+}
+
+.delivery-closing__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.9rem;
+	padding-inline: 1.5rem;
+}
+
+.delivery-closing__item + .delivery-closing__item {
+	border-left: 1px solid var(--c-rule);
+}
+
+.delivery-closing__eyebrow {
+	color: var(--c-muted);
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+}
+
+.delivery-closing__value {
+	color: var(--c-ink);
+	font-family: var(--font-display);
+	font-size: 1.6rem;
+	letter-spacing: 0.02em;
+	overflow-wrap: anywhere;
+}
+
+.delivery-closing__stars {
+	color: var(--c-ink);
+	font-size: 1rem;
+	letter-spacing: 0.3em;
+}
+
+.delivery-closing__note {
+	max-width: 16rem;
+	margin: 0;
+	color: var(--c-muted);
+	font-size: 0.9375rem;
+	line-height: 1.55;
+}
+
+/* Same small-caps underline as the cover's "view gallery" link. */
+.delivery-closing__link {
+	padding: 0 0 0.2rem;
+	border: 0;
+	border-bottom: 1px solid currentColor;
+	background: none;
+	color: var(--c-ink);
+	font-family: var(--font-display);
+	font-size: 0.875rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: color var(--dur-hover) var(--ease-hover);
+}
+
+.delivery-closing__link:hover,
+.delivery-closing__link:focus-visible {
+	color: var(--c-muted);
+}
+
+.delivery--has-cover .delivery__copyright,
+.delivery-closing ~ .delivery__copyright {
+	margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+	border-top: 0;
+	text-align: center;
+}
+
+@media (max-width: 47.9375em) {
+	.delivery-closing__grid {
+		grid-auto-flow: row;
+		gap: 2.25rem;
+	}
+
+	.delivery-closing__item + .delivery-closing__item {
+		padding-top: 2.25rem;
+		border-left: 0;
+		border-top: 1px solid var(--c-rule);
+	}
+}
+
+.delivery-closing__google {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.delivery-closing__google > svg {
+	width: 2.125rem;
+	height: 2.125rem;
+	flex: 0 0 auto;
+}
+
+.delivery-closing__stars {
+	display: inline-flex;
+	gap: 0.1875rem;
+	letter-spacing: 0;
+}
+
+.delivery-closing__stars svg {
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+/* Keep the referral code on one line; shrink it rather than break it. */
+.delivery-closing__value {
+	font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.5rem);
+	white-space: nowrap;
+	overflow-wrap: normal;
+}
+
+.delivery-closing__eyebrow {
+	white-space: nowrap;
+}
+
+/* Landscape cover: as tall as the photo itself, so it is shown whole with no side bars. */
+.delivery-cover--landscape {
+	height: auto;
+	min-height: 0;
+	aspect-ratio: var(--cover-ratio);
+	background-size: cover;
+}
+
+/* Phone: a landscape cover is exactly as tall as the photo, titles stay on it. */
+@media (max-width: 47.9375em) {
+	.delivery-cover--landscape {
+		height: auto;
+		min-height: 0;
+		aspect-ratio: var(--cover-ratio);
+	}
+
+	.delivery-cover--landscape .delivery-cover__brand {
+		top: 1.75rem;
+		font-size: 0.6rem;
+		letter-spacing: 0.35em;
+	}
+
+	.delivery-cover--landscape .delivery-cover__title {
+		margin-bottom: 0.4rem;
+		font-size: 1.55rem;
+	}
+
+	.delivery-cover--landscape .delivery-cover__subtitle {
+		font-size: 0.6rem;
+	}
+
+	.delivery-cover--landscape .delivery-cover__go {
+		bottom: 1.75rem;
+		font-size: 0.65rem;
+	}
+}

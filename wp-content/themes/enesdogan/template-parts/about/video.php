@@ -42,7 +42,7 @@ if ( ! $enesdogan_image && '' === trim( $enesdogan_title ) ) {
 		<?php if ( '' !== trim( $enesdogan_url ) ) : ?>
 			<a class="bio-video__play" href="<?php echo esc_url( $enesdogan_url ); ?>" target="_blank" rel="noopener">
 				<span class="screen-reader-text"><?php esc_html_e( 'Lire la vidéo', 'enesdogan' ); ?></span>
-				<svg viewBox="0 0 14 16" aria-hidden="true" focusable="false"><path d="M1 1l12 7-12 7z" fill="currentColor"/></svg>
+				<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false"><path d="M1 1l12 7-12 7z" fill="currentColor"/></svg>
 			</a>
 		<?php endif; ?>
 	</div>

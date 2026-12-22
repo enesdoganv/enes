@@ -8,6 +8,8 @@ import initAnnouncement from './modules/announcement.js';
 import initAudienceToggle from './modules/audience-toggle.js';
 import initContactForms from './modules/contact-form.js';
 import initContactServicePicker from './modules/contact-service-picker.js';
+import initPackagePicker from './modules/package-picker.js';
+import initPortfolioFilter from './modules/portfolio-filter.js';
 import initFaqSearch from './modules/faq-search.js';
 import initHeader from './modules/header.js';
 import initJournalSearch from './modules/journal-search.js';
@@ -47,6 +49,8 @@ function boot() {
 	initHeader(document.getElementById('site-header'));
 	initJournalSearch();
 	initNavigation();
+	initPackagePicker();
+	initPortfolioFilter();
 	initReservationAddons();
 	initReveal();
 	initScrollTop();

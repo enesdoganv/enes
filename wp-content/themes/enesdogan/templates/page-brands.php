@@ -86,7 +86,7 @@ while ( have_posts() ) :
 		<?php endif; ?>
 
 		<div class="container band__actions">
-			<a class="btn" href="<?php echo esc_url( enesdogan_page_url_by_template( 'templates/page-contact.php' ) ); ?>">
+			<a class="btn" href="<?php echo esc_url( enesdogan_audience_url( enesdogan_page_url_by_template( 'templates/page-contact.php' ) ) ); ?>">
 				<?php esc_html_e( 'Travaillons ensemble', 'enesdogan' ); ?>
 			</a>
 		</div>

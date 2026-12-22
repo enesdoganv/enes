@@ -4,7 +4,7 @@
  *
  * @package EnesDogan
  *
- * @var array{field:string,autoplay:bool,interval:int} $args
+ * @var array{field:string,autoplay:bool,interval:int,mobile_portrait?:bool} $args
  */
 
 declare( strict_types = 1 );
@@ -16,6 +16,8 @@ $args = isset( $args ) && is_array( $args ) ? $args : array();
 $enesdogan_field    = (string) ( $args['field'] ?? 'hero_slides' );
 $enesdogan_autoplay = (bool) ( $args['autoplay'] ?? true );
 $enesdogan_interval = (int) ( $args['interval'] ?? 5000 );
+// Portrait screens get a portrait photo instead of a strip cut from the 16:9 one.
+$enesdogan_portrait = (bool) ( $args['mobile_portrait'] ?? false );
 
 $enesdogan_slides = function_exists( 'get_field' ) ? get_field( $enesdogan_field ) : array();
 
@@ -71,7 +73,7 @@ $enesdogan_total = count( $enesdogan_slides );
 					 * slideshow.js already hydrates index + 1, so the next slide
 					 * is still ready before the carousel reaches it.
 					 */
-					echo enesdogan_image(
+					$enesdogan_img = enesdogan_image(
 						$enesdogan_image_id,
 						'enesdogan-hero',
 						array(
@@ -81,7 +83,35 @@ $enesdogan_total = count( $enesdogan_slides );
 							'fallback_alt'  => $enesdogan_title,
 							'defer'         => $enesdogan_i > 0,
 						)
-					); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() escapes.
+					);
+
+					/*
+					 * Portrait screens: a <source> with the portrait photo. Held
+					 * back as data-srcset on every slide but the first, exactly
+					 * like the <img>, because a <picture> would otherwise fetch
+					 * it for all eight slides on first paint. slideshow.js moves
+					 * it into srcset together with the <img>.
+					 */
+					$enesdogan_mobile = ( $enesdogan_portrait && '' !== $enesdogan_img ) ? enesdogan_hero_mobile_source( $enesdogan_image_id ) : null;
+
+					if ( $enesdogan_mobile ) {
+						if ( '' !== $enesdogan_mobile['position'] ) {
+							$enesdogan_var = '--pos-m: ' . $enesdogan_mobile['position'] . ';';
+							$enesdogan_img = false !== strpos( $enesdogan_img, ' style="' )
+								? preg_replace( '/ style="/', ' style="' . $enesdogan_var . ' ', $enesdogan_img, 1 )
+								: preg_replace( '/<img /', '<img style="' . $enesdogan_var . '" ', $enesdogan_img, 1 );
+						}
+
+						$enesdogan_img = sprintf(
+							'<picture><source media="(orientation: portrait)" %1$s="%2$s" sizes="%3$s">%4$s</picture>',
+							$enesdogan_i > 0 ? 'data-srcset' : 'srcset',
+							esc_attr( $enesdogan_mobile['srcset'] ),
+							esc_attr( $enesdogan_mobile['sizes'] ),
+							$enesdogan_img
+						);
+					}
+
+					echo $enesdogan_img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() escapes.
 					?>
 					<div class="hero__tint" aria-hidden="true"></div>
 				</div>

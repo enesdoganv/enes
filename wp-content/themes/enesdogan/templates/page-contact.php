@@ -81,6 +81,8 @@ while ( have_posts() ) :
 					<?php if ( '' !== trim( $enesdogan_phone ) ) : ?>
 						<p><a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $enesdogan_phone ) ); ?>"><?php echo esc_html( $enesdogan_phone ); ?></a></p>
 					<?php endif; ?>
+
+					<p><a href="https://www.instagram.com/enesdoganv/" rel="me noopener" target="_blank">Instagram @enesdoganv</a></p>
 				</aside>
 			</section>
 

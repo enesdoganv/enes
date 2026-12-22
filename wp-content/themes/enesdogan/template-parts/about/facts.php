@@ -25,17 +25,26 @@ if ( '' === trim( $enesdogan_ftitle ) && '' === trim( $enesdogan_otitle ) ) {
 
 	<hr class="bio-rule bio-facts__rule">
 
-	<?php if ( $enesdogan_fimg ) : ?>
-		<figure class="bio-figure bio-facts__img" <?php enesdogan_reveal( 'scale-down' ); ?>>
-			<?php echo enesdogan_image( $enesdogan_fimg, 'enesdogan-card', array( 'sizes' => '(max-width: 62em) 50vw, 20vw', 'fallback_alt' => $enesdogan_ftitle ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-		</figure>
+	<?php
+	/*
+	 * Each half stands on its own title. The section used to render both
+	 * regardless, so emptying one left a bare heading and an empty prose block
+	 * behind it.
+	 */
+	if ( '' !== trim( $enesdogan_ftitle ) ) :
+		?>
+		<?php if ( $enesdogan_fimg ) : ?>
+			<figure class="bio-figure bio-facts__img" <?php enesdogan_reveal( 'scale-down' ); ?>>
+				<?php echo enesdogan_image( $enesdogan_fimg, 'enesdogan-card', array( 'sizes' => '(max-width: 62em) 50vw, 20vw', 'fallback_alt' => $enesdogan_ftitle ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</figure>
+		<?php endif; ?>
+
+		<h2 class="bio-heading bio-facts__title" <?php enesdogan_reveal( 'fade' ); ?>><?php echo esc_html( $enesdogan_ftitle ); ?></h2>
+
+		<div class="bio-prose bio-facts__text" <?php enesdogan_reveal( 'fade', 0.08 ); ?>>
+			<?php echo wp_kses_post( $enesdogan_ftext ); ?>
+		</div>
 	<?php endif; ?>
-
-	<h2 class="bio-heading bio-facts__title" <?php enesdogan_reveal( 'fade' ); ?>><?php echo esc_html( $enesdogan_ftitle ); ?></h2>
-
-	<div class="bio-prose bio-facts__text" <?php enesdogan_reveal( 'fade', 0.08 ); ?>>
-		<?php echo wp_kses_post( $enesdogan_ftext ); ?>
-	</div>
 
 	<h2 class="bio-heading bio-facts__title--2" <?php enesdogan_reveal( 'fade' ); ?>><?php echo esc_html( $enesdogan_otitle ); ?></h2>
 

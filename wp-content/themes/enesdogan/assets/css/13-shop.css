@@ -296,25 +296,59 @@
 	display: none !important;
 }
 
-.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__col-heading {
-	grid-column: 1;
+.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__options {
+	grid-column: 1 / -1;
 	grid-row: 1;
 }
 
-.shop-layout > .audience-panel.merged-reservation > .product .woocommerce-product-gallery {
+.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__col-heading {
 	grid-column: 1;
 	grid-row: 2;
 }
 
-.shop-layout > .audience-panel.merged-reservation > .product .summary.entry-summary {
+.shop-layout > .audience-panel.merged-reservation > .product .woocommerce-product-gallery {
 	grid-column: 1;
 	grid-row: 3;
+}
+
+.shop-layout > .audience-panel.merged-reservation > .product .summary.entry-summary {
+	grid-column: 1;
+	grid-row: 4;
 }
 
 .shop-layout > .product .merged-reservation__contact ,
 .shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__contact {
 	grid-column: 2;
-	grid-row: 1 / span 3;
+	grid-row: 2 / span 3;
+}
+
+/* Package tiers + paid add-ons: a full-width block shared by both the
+   calendar and the contact-form columns, since the same choice applies to
+   either path (see enesdogan_merged_reservation_options() in
+   inc/woocommerce.php). */
+.merged-reservation__options {
+	padding: 2rem;
+	border: 1px solid var(--c-rule);
+	margin-bottom: 2rem;
+}
+
+.merged-reservation__options .merged-reservation__col-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin: -2rem -2rem 1.5rem;
+}
+
+.merged-reservation__options .merged-reservation__packages,
+.merged-reservation__options .merged-reservation__addons {
+	margin-bottom: 0;
+}
+
+.merged-reservation__options .merged-reservation__packages + .merged-reservation__addons {
+	margin-top: 1.5rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--c-rule);
 }
 
 .merged-reservation__col-heading {
@@ -413,6 +447,7 @@
 }
 
 @media (max-width: 47.9375em) {
+	.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__options,
 	.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__col-heading,
 	.shop-layout > .audience-panel.merged-reservation > .product .woocommerce-product-gallery,
 	.shop-layout > .audience-panel.merged-reservation > .product .summary.entry-summary,
@@ -420,22 +455,26 @@
 		grid-column: 1;
 	}
 
-	/* Contact form first, reservation photo + booking form after — the
-	   scroll prompt at the top of the form is what gets you there. */
-	.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__contact {
+	.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__options {
 		grid-row: 1;
 	}
 
-	.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__col-heading {
+	/* Contact form next, reservation photo + booking form after — the
+	   scroll prompt at the top of the form is what gets you there. */
+	.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__contact {
 		grid-row: 2;
 	}
 
-	.shop-layout > .audience-panel.merged-reservation > .product .woocommerce-product-gallery {
+	.shop-layout > .audience-panel.merged-reservation > .product .merged-reservation__col-heading {
 		grid-row: 3;
 	}
 
-	.shop-layout > .audience-panel.merged-reservation > .product .summary.entry-summary {
+	.shop-layout > .audience-panel.merged-reservation > .product .woocommerce-product-gallery {
 		grid-row: 4;
+	}
+
+	.shop-layout > .audience-panel.merged-reservation > .product .summary.entry-summary {
+		grid-row: 5;
 	}
 
 	.merged-reservation__scroll-prompt {
@@ -525,6 +564,37 @@
 	padding-top: 0.75rem;
 	border-top: 1px solid var(--c-rule);
 	font-family: var(--font-display);
+}
+
+.merged-reservation__packages {
+	margin-bottom: 1.5rem;
+	padding: 0;
+	border: 0;
+}
+
+.merged-reservation__packages legend {
+	margin-bottom: 0.75rem;
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	color: var(--c-ink);
+}
+
+.merged-reservation__package {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding-block: 0.5rem;
+	cursor: pointer;
+}
+
+.merged-reservation__package-name {
+	flex: 1 1 auto;
+}
+
+.merged-reservation__package-price {
+	color: var(--c-muted);
 }
 
 /* --- "Related products" / upsell card grid ------------------------------
