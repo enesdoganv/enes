@@ -701,6 +701,94 @@ function enesdogan_merged_reservation_left_heading(): void {
 }
 add_action( 'woocommerce_before_single_product_summary', 'enesdogan_merged_reservation_left_heading', 5 );
 
+/**
+ * "Rezervasyon Seçenekleri" / "Options de réservation" — small label set,
+ * same rationale as enesdogan_package_picker_legend() below.
+ */
+function enesdogan_reservation_options_heading(): string {
+	$labels = array(
+		'fr' => 'Options de réservation',
+		'en' => 'Booking options',
+		'tr' => 'Rezervasyon seçenekleri',
+		'es' => 'Opciones de reserva',
+	);
+	$lang = function_exists( 'pll_current_language' ) ? (string) pll_current_language() : 'fr';
+	return $labels[ $lang ] ?? $labels['fr'];
+}
+
+/**
+ * Package tiers and paid add-ons apply equally whether the visitor books
+ * straight from the calendar or sends a message through the contact form
+ * (both read the same enesdogan_package / enesdogan_addons cookie — see
+ * enesdogan_merged_reservation_extras() below) so they live in a shared
+ * block above both columns, not tucked inside either one. Hooked one
+ * priority before enesdogan_merged_reservation_left_heading so it renders
+ * first, as the grid's own full-width row (see 13-shop.css).
+ */
+function enesdogan_merged_reservation_options(): void {
+	if ( ! enesdogan_is_booking_product() ) {
+		return;
+	}
+
+	global $product;
+	$packages               = enesdogan_get_packages_for_product( $product->get_id() );
+	$addons                 = enesdogan_get_addons_for_product( $product->get_id() );
+	$selected_package_index = isset( $_GET['package'] ) ? absint( $_GET['package'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only default selection, no state change.
+
+	if ( empty( $packages ) && empty( $addons ) ) {
+		return;
+	}
+	?>
+	<div class="merged-reservation__options">
+		<div class="merged-reservation__col-heading">
+			<?php echo esc_html( enesdogan_reservation_options_heading() ); ?>
+		</div>
+
+		<?php if ( ! empty( $packages ) ) : ?>
+			<fieldset class="merged-reservation__packages">
+				<legend><?php echo esc_html( enesdogan_package_picker_legend() ); ?></legend>
+				<?php foreach ( $packages as $package ) : ?>
+					<label class="merged-reservation__package">
+						<input
+							type="radio"
+							name="enesdogan_package"
+							value="<?php echo esc_attr( (string) $package['index'] ); ?>"
+							data-price-label="<?php echo esc_attr( $package['label'] ); ?>"
+							<?php checked( $selected_package_index, $package['index'] ); ?>
+						>
+						<span class="merged-reservation__package-name"><?php echo esc_html( $package['name'] ); ?></span>
+						<span class="merged-reservation__package-price"><?php echo esc_html( $package['label'] ); ?></span>
+					</label>
+				<?php endforeach; ?>
+			</fieldset>
+		<?php endif; ?>
+
+		<?php if ( ! empty( $addons ) ) : ?>
+			<fieldset class="merged-reservation__addons">
+				<legend><?php esc_html_e( 'Options', 'enesdogan' ); ?></legend>
+				<?php foreach ( $addons as $addon ) : ?>
+					<label class="merged-reservation__addon">
+						<input
+							type="checkbox"
+							name="enesdogan_addons[]"
+							value="<?php echo esc_attr( $addon['key'] ); ?>"
+							data-price="<?php echo esc_attr( (string) $addon['price'] ); ?>"
+						>
+						<span class="merged-reservation__addon-name"><?php echo esc_html( $addon['name'] ); ?></span>
+						<span class="merged-reservation__addon-price"><?php echo esc_html( $addon['label'] ); ?></span>
+					</label>
+				<?php endforeach; ?>
+				<p class="merged-reservation__addons-total" data-addons-total-wrap hidden>
+					<?php esc_html_e( 'Options sélectionnées (réglées après la séance)', 'enesdogan' ); ?>:
+					<span data-addons-total>0 €</span>
+				</p>
+			</fieldset>
+		<?php endif; ?>
+	</div>
+	<?php
+}
+add_action( 'woocommerce_before_single_product_summary', 'enesdogan_merged_reservation_options', 4 );
+
 function enesdogan_merged_reservation_contact_column(): void {
 	if ( ! enesdogan_is_booking_product() ) {
 		return;
@@ -709,7 +797,7 @@ function enesdogan_merged_reservation_contact_column(): void {
 	<div class="merged-reservation__contact">
 		<div class="merged-reservation__col-heading">
 			<?php esc_html_e( 'Formulaire de contact', 'enesdogan' ); ?>
-			<span class="merged-reservation__col-heading-note"><?php esc_html_e( 'Réponse sous 48h', 'enesdogan' ); ?></span>
+			<span class="merged-reservation__col-heading-note"><?php esc_html_e( 'Réponse sous 24h', 'enesdogan' ); ?></span>
 		</div>
 		<p class="merged-reservation__scroll-prompt">
 			<a href="#merged-reservation-form">
@@ -796,26 +884,99 @@ function enesdogan_booking_price_html( string $price_html, $product ): string {
 		return $price_html;
 	}
 
-	$starting_price = (float) get_field( 'starting_price', $hub_id );
-	if ( $starting_price <= 0 ) {
-		return $price_html;
-	}
+	$packages = enesdogan_get_packages_for_product( $product->get_id() );
 
-	return sprintf(
-		'<span class="booking-price__from">%s</span> <span class="booking-price__deposit-note">%s</span>',
-		sprintf(
+	if ( ! empty( $packages ) ) {
+		$by_index = array();
+		foreach ( $packages as $package_row ) {
+			$by_index[ $package_row['index'] ] = $package_row;
+		}
+		$selected_index = isset( $_GET['package'] ) ? absint( $_GET['package'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only display default, no state change.
+		$package        = $by_index[ $selected_index ] ?? $packages[0];
+		$from_html      = esc_html( $package['label'] );
+	} else {
+		$starting_price = (float) get_field( 'starting_price', $hub_id );
+		if ( $starting_price <= 0 ) {
+			return $price_html;
+		}
+		$from_html = sprintf(
 			/* translators: %s: formatted starting price, e.g. "390 €". */
 			__( 'À partir de %s', 'enesdogan' ),
 			wc_price( $starting_price )
-		),
+		);
+	}
+
+	return sprintf(
+		'<span class="booking-price__from" data-booking-price-from>%s</span> <span class="booking-price__deposit-note">%s</span>',
+		$from_html,
 		sprintf(
 			/* translators: %s: formatted deposit amount, e.g. "100 €". */
-			__( '(acompte de %s à la réservation)', 'enesdogan' ),
+			__( '(arrhes de %s à la réservation)', 'enesdogan' ),
 			wc_price( (float) $product->get_price() )
 		)
 	);
 }
 add_filter( 'woocommerce_get_price_html', 'enesdogan_booking_price_html', 10, 2 );
+
+/**
+ * Package tiers (e.g. "Bir saat / İki saat") already existed as marketing
+ * copy on the hub page (svc_packages_0-n ACF fields) but were never
+ * selectable at booking time. Mirrors enesdogan_get_addons_for_product()
+ * below. Only returns tiers when there are 2+ — a single tier is not a
+ * choice, so no picker is shown and the product behaves as before.
+ *
+ * @return array<int,array{index:int,name:string,label:string,price:float}>
+ */
+function enesdogan_get_packages_for_product( int $product_id ): array {
+	$hub_id = enesdogan_find_hub_page_for_product( $product_id );
+	if ( ! $hub_id ) {
+		return array();
+	}
+
+	$rows = get_field( 'svc_packages', $hub_id );
+	if ( ! is_array( $rows ) || count( $rows ) < 2 ) {
+		return array();
+	}
+
+	$out = array();
+	foreach ( $rows as $index => $row ) {
+		$name  = trim( (string) ( $row['package_name'] ?? '' ) );
+		$label = trim( (string) ( $row['package_price'] ?? '' ) );
+
+		if ( '' === $name || '' === $label ) {
+			continue;
+		}
+
+		preg_match( '/[\d]+(?:[.,]\d+)?/', $label, $matches );
+		$price = isset( $matches[0] ) ? (float) str_replace( ',', '.', $matches[0] ) : 0.0;
+
+		$out[] = array(
+			'index' => $index,
+			'name'  => $name,
+			'label' => $label,
+			'price' => $price,
+		);
+	}
+
+	return count( $out ) > 1 ? $out : array();
+}
+
+/**
+ * "Options" / "Ek hizmetler" / "Package" — small label set kept here rather
+ * than in .po files since those need a full theme rebuild to regenerate,
+ * which isn't available on this deploy path (see inc/woocommerce.php's
+ * other inline label arrays, e.g. the Express Checkout pay button).
+ */
+function enesdogan_package_picker_legend(): string {
+	$labels = array(
+		'fr' => 'Formule',
+		'en' => 'Package',
+		'tr' => 'Paket',
+		'es' => 'Paquete',
+	);
+	$lang = function_exists( 'pll_current_language' ) ? (string) pll_current_language() : 'fr';
+	return $labels[ $lang ] ?? $labels['fr'];
+}
 
 /**
  * @return array<int,array{key:string,name:string,price:float,label:string}>
@@ -862,39 +1023,14 @@ function enesdogan_merged_reservation_extras(): void {
 	if ( ! enesdogan_is_booking_product() ) {
 		return;
 	}
-
-	global $product;
-	$addons = enesdogan_get_addons_for_product( $product->get_id() );
 	?>
 	<p class="merged-reservation__deposit-note">
-		<?php esc_html_e( 'Le montant ci-dessus correspond à l’acompte de réservation (100 €). Le solde, options incluses, est réglé le jour de la séance par carte ou en espèces.', 'enesdogan' ); ?>
+		<?php esc_html_e( 'Le montant ci-dessus correspond aux arrhes de réservation (100 €). Le solde restant, options incluses, est réglé après la séance, en espèces ou par carte.', 'enesdogan' ); ?>
 	</p>
 
 	<p class="merged-reservation__cancellation-note">
-		* <?php esc_html_e( 'Annulation gratuite jusqu’à 14 jours avant la séance. Passé ce délai, l’acompte de 100 € reste acquis.', 'enesdogan' ); ?>
+		* <?php esc_html_e( 'Annulation gratuite jusqu’à 14 jours avant la séance. Passé ce délai, les arrhes de 100 € restent acquises.', 'enesdogan' ); ?>
 	</p>
-
-	<?php if ( ! empty( $addons ) ) : ?>
-		<fieldset class="merged-reservation__addons">
-			<legend><?php esc_html_e( 'Options', 'enesdogan' ); ?></legend>
-			<?php foreach ( $addons as $addon ) : ?>
-				<label class="merged-reservation__addon">
-					<input
-						type="checkbox"
-						name="enesdogan_addons[]"
-						value="<?php echo esc_attr( $addon['key'] ); ?>"
-						data-price="<?php echo esc_attr( (string) $addon['price'] ); ?>"
-					>
-					<span class="merged-reservation__addon-name"><?php echo esc_html( $addon['name'] ); ?></span>
-					<span class="merged-reservation__addon-price"><?php echo esc_html( $addon['label'] ); ?></span>
-				</label>
-			<?php endforeach; ?>
-			<p class="merged-reservation__addons-total" data-addons-total-wrap hidden>
-				<?php esc_html_e( 'Options sélectionnées (réglées le jour de la séance)', 'enesdogan' ); ?>:
-				<span data-addons-total>0 €</span>
-			</p>
-		</fieldset>
-	<?php endif; ?>
 	<?php
 }
 /*
@@ -936,8 +1072,10 @@ function enesdogan_add_addons_to_cart_item( array $cart_item_data, int $product_
 		return $cart_item_data;
 	}
 
-	$available   = enesdogan_get_addons_for_product( $product_id );
-	$available   = wp_list_pluck( $available, null, 'key' );
+	$available = array();
+	foreach ( enesdogan_get_addons_for_product( $product_id ) as $addon ) {
+		$available[ $addon['key'] ] = $addon;
+	}
 	$selected    = array_map( 'sanitize_text_field', explode( ',', $raw ) );
 	$chosen      = array();
 	$extra_price = 0.0;
@@ -964,6 +1102,41 @@ function enesdogan_add_addons_to_cart_item( array $cart_item_data, int $product_
 }
 add_filter( 'woocommerce_add_cart_item_data', 'enesdogan_add_addons_to_cart_item', 10, 2 );
 
+/**
+ * Same cookie/POST capture as enesdogan_add_addons_to_cart_item() above, for
+ * the single selected package tier (radio, not checkboxes).
+ */
+function enesdogan_add_package_to_cart_item( array $cart_item_data, int $product_id ): array {
+	$raw = '';
+	if ( isset( $_POST['enesdogan_package'] ) && '' !== $_POST['enesdogan_package'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- add-to-cart already goes through WooCommerce's own nonce.
+		$raw = sanitize_text_field( wp_unslash( $_POST['enesdogan_package'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	} elseif ( ! empty( $_COOKIE['enesdogan_package'] ) ) {
+		$raw = sanitize_text_field( wp_unslash( $_COOKIE['enesdogan_package'] ) );
+	}
+
+	if ( '' === $raw ) {
+		return $cart_item_data;
+	}
+
+	$packages_by_index = array();
+	foreach ( enesdogan_get_packages_for_product( $product_id ) as $package ) {
+		$packages_by_index[ $package['index'] ] = $package;
+	}
+	$index = absint( $raw );
+
+	if ( isset( $packages_by_index[ $index ] ) ) {
+		$cart_item_data['enesdogan_package'] = $packages_by_index[ $index ];
+	}
+
+	if ( ! empty( $_COOKIE['enesdogan_package'] ) ) {
+		unset( $_COOKIE['enesdogan_package'] );
+		setcookie( 'enesdogan_package', '', time() - HOUR_IN_SECONDS, COOKIEPATH ?: '/', COOKIE_DOMAIN );
+	}
+
+	return $cart_item_data;
+}
+add_filter( 'woocommerce_add_cart_item_data', 'enesdogan_add_package_to_cart_item', 10, 2 );
+
 /*
  * Add-ons are never charged online: the product price is a flat €100
  * booking deposit regardless of package or selected options, and everything
@@ -987,6 +1160,122 @@ function enesdogan_display_addons_in_cart( array $item_data, array $cart_item ):
 }
 add_filter( 'woocommerce_get_item_data', 'enesdogan_display_addons_in_cart', 10, 2 );
 
+function enesdogan_display_package_in_cart( array $item_data, array $cart_item ): array {
+	if ( ! empty( $cart_item['enesdogan_package'] ) ) {
+		$item_data[] = array(
+			'name'  => enesdogan_package_picker_legend(),
+			'value' => $cart_item['enesdogan_package']['name'],
+		);
+	}
+	return $item_data;
+}
+add_filter( 'woocommerce_get_item_data', 'enesdogan_display_package_in_cart', 10, 2 );
+
+/**
+ * The cart/checkout line for a booking product only ever shows the flat €100
+ * deposit — correct as the amount actually charged, but on its own it reads
+ * as the full price of the shoot. `enesdogan_booking_price_html()` above
+ * already spells out the real starting price and deposit on the product
+ * page itself; this carries the same information onto the cart, checkout,
+ * and order confirmation, where it was otherwise missing entirely.
+ *
+ * Three separate, plainly-labelled lines rather than one sentence — a first
+ * version tried to say all of this in a single line ("from X (package from
+ * Y, add-ons not included)") and Enes found it confusing in Turkish: "bu
+ * cümle çok anlamı karışık, sadeleştir." Balance, package total, and
+ * today's deposit, each on its own line, plus one line stating the deposit
+ * is deducted from the total — nothing left to parse.
+ *
+ * @return array<int,array{name:string,value:string}>
+ */
+function enesdogan_booking_balance_lines( WC_Product $product, ?array $cart_item = null ): array {
+	if ( ! $product->is_type( 'booking' ) ) {
+		return array();
+	}
+
+	$hub_id = enesdogan_find_hub_page_for_product( $product->get_id() );
+	if ( ! $hub_id ) {
+		return array();
+	}
+
+	$starting_price = ! empty( $cart_item['enesdogan_package']['price'] )
+		? (float) $cart_item['enesdogan_package']['price']
+		: (float) get_field( 'starting_price', $hub_id );
+
+	if ( $starting_price <= 0 ) {
+		return array();
+	}
+
+	$deposit = (float) $product->get_price();
+	$balance = max( 0, $starting_price - $deposit );
+
+	$lang = function_exists( 'pll_current_language' ) ? (string) pll_current_language() : 'fr';
+
+	$labels = array(
+		'fr' => array(
+			'balance' => 'Solde à régler après la séance',
+			'total'   => 'Prix total du forfait',
+			'deposit' => 'Arrhes réglées aujourd’hui',
+			'note'    => 'Les arrhes réglées seront déduites du prix total.',
+		),
+		'en' => array(
+			'balance' => 'Balance due after the session',
+			'total'   => 'Total package price',
+			'deposit' => 'Deposit paid today',
+			'note'    => 'The deposit paid will be deducted from the total price.',
+		),
+		'tr' => array(
+			'balance' => 'Çekimden sonra ödenecek bakiye',
+			'total'   => 'Paket toplam fiyatı',
+			'deposit' => 'Bugün ödenecek kapora',
+			'note'    => 'Ödenen kapora toplam fiyattan düşülecektir.',
+		),
+		'es' => array(
+			'balance' => 'Saldo a pagar después de la sesión',
+			'total'   => 'Precio total del paquete',
+			'deposit' => 'Depósito pagado hoy',
+			'note'    => 'El depósito pagado se descontará del precio total.',
+		),
+	);
+
+	$t = $labels[ $lang ] ?? $labels['fr'];
+
+	return array(
+		array( 'name' => $t['balance'], 'value' => wc_price( $balance ) ),
+		array( 'name' => $t['total'], 'value' => wc_price( $starting_price ) ),
+		array( 'name' => $t['deposit'], 'value' => wc_price( $deposit ) ),
+		array( 'name' => $t['note'], 'value' => '' ),
+	);
+}
+
+function enesdogan_display_booking_balance_in_cart( array $item_data, array $cart_item ): array {
+	$product = $cart_item['data'] ?? null;
+
+	if ( $product instanceof WC_Product ) {
+		$item_data = array_merge( $item_data, enesdogan_booking_balance_lines( $product, $cart_item ) );
+	}
+
+	return $item_data;
+}
+add_filter( 'woocommerce_get_item_data', 'enesdogan_display_booking_balance_in_cart', 10, 2 );
+
+/**
+ * Same balance line, saved onto the order item so it survives onto the
+ * order-confirmation page, admin order screen, and order emails.
+ */
+function enesdogan_save_booking_balance_to_order_item( WC_Order_Item_Product $item, string $cart_item_key, array $values ): void {
+	$product = $values['data'] ?? null;
+
+	if ( ! $product instanceof WC_Product ) {
+		return;
+	}
+
+	foreach ( enesdogan_booking_balance_lines( $product, $values ) as $line ) {
+		$item->add_meta_data( $line['name'], $line['value'] );
+	}
+}
+add_action( 'woocommerce_checkout_create_order_line_item', 'enesdogan_save_booking_balance_to_order_item', 10, 3 );
+
 /**
  * Carry the same add-on line items onto the order at checkout, so they're
  * still visible on the order confirmation and in admin after the cart empties.
@@ -999,6 +1288,13 @@ function enesdogan_save_addons_to_order_item( WC_Order_Item_Product $item, strin
 	}
 }
 add_action( 'woocommerce_checkout_create_order_line_item', 'enesdogan_save_addons_to_order_item', 10, 3 );
+
+function enesdogan_save_package_to_order_item( WC_Order_Item_Product $item, string $cart_item_key, array $values ): void {
+	if ( ! empty( $values['enesdogan_package'] ) ) {
+		$item->add_meta_data( enesdogan_package_picker_legend(), $values['enesdogan_package']['name'] );
+	}
+}
+add_action( 'woocommerce_checkout_create_order_line_item', 'enesdogan_save_package_to_order_item', 10, 3 );
 
 /**
  * The "Description" and "Informations complémentaires" tab panels each print
@@ -1072,3 +1368,243 @@ function enesdogan_dequeue_woo_assets(): void {
 	wp_dequeue_script( 'jquery-migrate' );
 }
 add_action( 'wp_enqueue_scripts', 'enesdogan_dequeue_woo_assets', 9999 );
+
+/**
+ * Phone and Instagram are how the photographer actually follows up on a
+ * booking (matches the contact form, which asks for both) — checkout left
+ * phone optional and never asked for Instagram at all. Both are required
+ * now, and Instagram is saved as `_billing_instagram` (the generic
+ * `billing_`-prefixed fallback in WC_Checkout::create_order() stores any
+ * such field with no matching setter automatically, no extra save hook
+ * needed).
+ */
+function enesdogan_checkout_fields( array $fields ): array {
+	if ( isset( $fields['billing']['billing_phone'] ) ) {
+		$fields['billing']['billing_phone']['required'] = true;
+	}
+
+	$fields['billing']['billing_instagram'] = array(
+		'type'        => 'text',
+		'label'       => __( 'Instagram', 'enesdogan' ),
+		'placeholder' => '@pseudo',
+		'required'    => true,
+		'class'       => array( 'form-row-wide' ),
+		'priority'    => 25,
+	);
+
+	return $fields;
+}
+add_filter( 'woocommerce_checkout_fields', 'enesdogan_checkout_fields' );
+
+/**
+ * Show the Instagram handle wherever the rest of the billing details show:
+ * the admin order screen and the customer-facing order-received/emails.
+ */
+function enesdogan_display_instagram_field( WC_Order $order ): void {
+	$instagram = $order->get_meta( '_billing_instagram' );
+
+	if ( '' !== $instagram ) {
+		printf( '<p><strong>%s:</strong> %s</p>', esc_html__( 'Instagram', 'enesdogan' ), esc_html( $instagram ) );
+	}
+}
+add_action( 'woocommerce_admin_order_data_after_billing_address', 'enesdogan_display_instagram_field' );
+add_action( 'woocommerce_order_details_after_customer_details', 'enesdogan_display_instagram_field' );
+
+/**
+ * Same spam-folder reminder as the contact form (see
+ * enesdogan_email_reassurance_note() in inc/contact-form.php), repeated on
+ * the order-received page — the moment right after checkout is exactly when
+ * a customer is waiting on a reply and won't think to check spam.
+ */
+function enesdogan_thankyou_reassurance_note( int $order_id ): void {
+	if ( ! $order_id || ! function_exists( 'enesdogan_email_reassurance_note' ) ) {
+		return;
+	}
+
+	printf( '<p class="woocommerce-thankyou-reassurance">%s</p>', esc_html( enesdogan_email_reassurance_note() ) );
+}
+add_action( 'woocommerce_thankyou', 'enesdogan_thankyou_reassurance_note', 20 );
+
+/**
+ * The entire Stripe payment box (card fields AND the Express Checkout
+ * Apple Pay/Google Pay/Link button) must never appear until the customer
+ * has filled in every required billing field. Print the hiding CSS in
+ * <head> so there's no flash of the payment box before JS can act, then
+ * reveal a "Pay" button once the required fields are filled; only clicking
+ * that button reveals the payment box itself.
+ */
+function enesdogan_hide_payment_box_css(): void {
+	if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || is_wc_endpoint_url() ) {
+		return;
+	}
+	echo '<style>
+		form.checkout{display:flex;flex-direction:column;}
+		form.checkout>.col2-set{order:1;}
+		form.checkout>#enesdogan-reveal-payment{order:2;}
+		form.checkout>#order_review_heading{order:3;}
+		form.checkout>#order_review{order:4;}
+		form.checkout>#wc-stripe-express-checkout-element,
+		form.checkout>#wc-stripe-express-checkout-button-separator{order:5;}
+		#payment{display:none;}
+	</style>';
+}
+add_action( 'wp_head', 'enesdogan_hide_payment_box_css' );
+
+/**
+ * Gate the payment box behind required fields + an explicit "Pay" click.
+ * Applies to card fields and the Stripe Express Checkout (Apple Pay/Google
+ * Pay/Link) button alike, since both live inside the same #payment box.
+ */
+function enesdogan_gate_express_checkout(): void {
+	if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || is_wc_endpoint_url() ) {
+		return;
+	}
+
+	$pay_button_label = 'Ödeme Yap';
+	if ( function_exists( 'pll_current_language' ) ) {
+		$labels = array(
+			'en' => 'Proceed to Payment',
+			'fr' => 'Procéder au paiement',
+			'es' => 'Proceder al pago',
+			'tr' => 'Ödeme Yap',
+		);
+		$lang = pll_current_language( 'slug' );
+		if ( isset( $labels[ $lang ] ) ) {
+			$pay_button_label = $labels[ $lang ];
+		}
+	}
+	?>
+	<script>
+	( function( $ ) {
+		var requiredFieldIds = [ 'billing_email', 'billing_first_name', 'billing_last_name', 'billing_phone', 'billing_instagram' ];
+		var revealed = false;
+
+		function allRequiredFieldsFilled() {
+			return requiredFieldIds.every( function( id ) {
+				var el = document.getElementById( id );
+				return !! ( el && el.value && el.value.trim().length > 0 );
+			} );
+		}
+
+		function hidePaymentArea() {
+			var payment = document.getElementById( 'payment' );
+			if ( payment ) {
+				payment.style.display = 'none';
+			}
+			var ece = document.getElementById( 'wc-stripe-express-checkout-element' );
+			if ( ece ) {
+				ece.style.display = 'none';
+			}
+			var separator = document.getElementById( 'wc-stripe-express-checkout-button-separator' );
+			if ( separator ) {
+				separator.style.display = 'none';
+			}
+		}
+
+		function showPaymentArea() {
+			var payment = document.getElementById( 'payment' );
+			if ( payment ) {
+				payment.style.display = 'block';
+			}
+			var ece = document.getElementById( 'wc-stripe-express-checkout-element' );
+			if ( ece ) {
+				ece.style.display = '';
+			}
+			var separator = document.getElementById( 'wc-stripe-express-checkout-button-separator' );
+			if ( separator ) {
+				separator.style.display = '';
+			}
+		}
+
+		function getPayButton() {
+			return document.getElementById( 'enesdogan-reveal-payment' );
+		}
+
+		function createPayButton() {
+			if ( getPayButton() ) {
+				return;
+			}
+			// #order_review_heading sits outside #order_review, so it survives
+			// WooCommerce's AJAX refresh of the order review / payment box.
+			var heading = document.getElementById( 'order_review_heading' );
+			if ( ! heading || ! heading.parentElement ) {
+				return;
+			}
+			var btn = document.createElement( 'button' );
+			btn.type = 'button';
+			btn.id = 'enesdogan-reveal-payment';
+			btn.className = 'button alt enesdogan-reveal-payment';
+			btn.textContent = <?php echo wp_json_encode( $pay_button_label ); ?>;
+			btn.style.display = 'none';
+			btn.addEventListener( 'click', function() {
+				revealed = true;
+				showPaymentArea();
+				btn.style.display = 'none';
+				var payment = document.getElementById( 'payment' );
+				if ( payment && payment.scrollIntoView ) {
+					payment.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+				}
+			} );
+			heading.parentElement.insertBefore( btn, heading );
+		}
+
+		function applyGate() {
+			createPayButton();
+			var btn = getPayButton();
+			if ( ! btn ) {
+				return;
+			}
+			if ( revealed ) {
+				showPaymentArea();
+				btn.style.display = 'none';
+				return;
+			}
+			hidePaymentArea();
+			btn.style.display = allRequiredFieldsFilled() ? '' : 'none';
+		}
+
+		function bindFieldListeners() {
+			requiredFieldIds.forEach( function( id ) {
+				var el = document.getElementById( id );
+				if ( el && ! el.dataset.enesdoganGateBound ) {
+					el.addEventListener( 'input', applyGate );
+					el.addEventListener( 'change', applyGate );
+					el.dataset.enesdoganGateBound = '1';
+				}
+			} );
+		}
+
+		function init() {
+			createPayButton();
+			bindFieldListeners();
+			applyGate();
+		}
+
+		init();
+
+		// The Express Checkout (Apple Pay/Google Pay/Link) button is inserted by
+		// Stripe's own JS asynchronously, sometime after #payment already exists,
+		// so a one-off check misses it. Watch the whole form and re-apply the
+		// gate whenever anything changes — this also covers WooCommerce's AJAX
+		// refresh of #order_review (address/coupon changes), which would
+		// otherwise silently re-show the payment box.
+		var form = document.querySelector( 'form.checkout' );
+		if ( form ) {
+			var observer = new MutationObserver( function() {
+				bindFieldListeners();
+				applyGate();
+			} );
+			observer.observe( form, { childList: true, subtree: true } );
+		}
+
+		$( document.body ).on( 'updated_checkout', function() {
+			setTimeout( function() {
+				bindFieldListeners();
+				applyGate();
+			}, 300 );
+		} );
+	} )( jQuery );
+	</script>
+	<?php
+}
+add_action( 'wp_footer', 'enesdogan_gate_express_checkout', 100 );

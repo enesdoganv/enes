@@ -14,3 +14,7 @@ plugins/advanced-custom-fields-pro/
 
 # Database snapshots taken before migrations. Data, not code.
 backups/
+
+# Local Claude settings (contain server host/user details) and 334 MB of SEO data snapshots.
+.claude/settings.local.json
+.seo-system/

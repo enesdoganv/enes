@@ -232,7 +232,7 @@ function enesdogan_delivery_create_coupon( string $client_name ): string {
 	$coupon->set_usage_limit( 1 );
 	$coupon->set_date_expires( time() + 6 * MONTH_IN_SECONDS );
 	/* translators: %s: client's name. */
-	$coupon->set_description( sprintf( __( 'Code de parrainage offert par %s. Si utilisé, penser à lui reverser 5%% de la remise par virement.', 'enesdogan' ), $client_name ) );
+	$coupon->set_description( sprintf( __( 'Code de parrainage offert par %s.', 'enesdogan' ), $client_name ) );
 	$coupon->save();
 
 	return $coupon->get_code();
@@ -278,7 +278,7 @@ function enesdogan_delivery_render_meta_box( WP_Post $post ): void {
 		<?php echo esc_html( wp_date( 'd/m/Y à H:i', $expires ) ); ?>
 	</p>
 	<?php if ( '' !== $coupon ) : ?>
-		<p><strong><?php esc_html_e( 'Code de parrainage :', 'enesdogan' ); ?></strong> <?php echo esc_html( $coupon ); ?> (-10 %, usage unique, valable 6 mois — si utilisé, reverser 5 % de la remise au client par virement)</p>
+		<p><strong><?php esc_html_e( 'Code de parrainage :', 'enesdogan' ); ?></strong> <?php echo esc_html( $coupon ); ?> (-10 %, usage unique, valable 6 mois)</p>
 	<?php endif; ?>
 
 	<hr>

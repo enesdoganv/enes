@@ -175,6 +175,12 @@ function enesdogan_hreflang_x_default(): void {
 		return;
 	}
 
+	// Paginated archives get no language alternates from Polylang, so a lone
+	// x-default would point at a page that never links back.
+	if ( is_paged() ) {
+		return;
+	}
+
 	$url = function_exists( 'pll_home_url' ) ? pll_home_url( ENESDOGAN_DEFAULT_LANG ) : home_url( '/' );
 
 	if ( is_singular() && function_exists( 'pll_get_post' ) ) {
@@ -183,6 +189,17 @@ function enesdogan_hreflang_x_default(): void {
 		if ( $default_post_id ) {
 			$url = get_permalink( $default_post_id );
 		}
+	} elseif ( ! is_front_page() && function_exists( 'pll_the_languages' ) ) {
+		// Archives (journal, shop, product categories): use the French
+		// equivalent Polylang already computed, not the home page.
+		$languages = pll_the_languages( array( 'raw' => 1, 'hide_if_no_translation' => 0 ) );
+		$default   = $languages[ ENESDOGAN_DEFAULT_LANG ] ?? array();
+
+		if ( empty( $default['url'] ) || ! empty( $default['no_translation'] ) ) {
+			return;
+		}
+
+		$url = $default['url'];
 	}
 
 	if ( ! $url ) {

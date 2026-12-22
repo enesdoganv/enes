@@ -1433,8 +1433,12 @@ msgid "Le bon moment"
 msgstr "The right time"
 
 #: templates/page-location.php:81
-msgid "Sur place"
-msgstr "On site"
+msgid "Que faut-il savoir avant la séance ?"
+msgstr "What should you know before the session?"
+
+#: templates/page-location.php:61
+msgid "Pourquoi faire une séance photo ici ?"
+msgstr "Why shoot a photo session here?"
 
 #: templates/page-location.php:98
 msgid "Séances réalisées ici"
@@ -1474,11 +1478,11 @@ msgid "Réserver tout de suite : faites défiler la page"
 msgstr "Book right now: scroll down"
 
 #: inc/woocommerce.php
-msgid "Le montant ci-dessus correspond à l’acompte de réservation (100 €). Le solde, options incluses, est réglé le jour de la séance par carte ou en espèces."
-msgstr "The amount above is the €100 booking deposit. The balance, including any selected options, is paid on the day of the session by card or cash."
+msgid "Le montant ci-dessus correspond aux arrhes de réservation (100 €). Le solde restant, options incluses, est réglé après la séance, en espèces ou par carte."
+msgstr "The amount above is the €100 booking deposit. The remaining balance, including any selected options, is paid after the session, in cash or by card."
 
 #: inc/woocommerce.php
-msgid "Annulation gratuite jusqu’à 14 jours avant la séance. Passé ce délai, l’acompte de 100 € reste acquis."
+msgid "Annulation gratuite jusqu’à 14 jours avant la séance. Passé ce délai, les arrhes de 100 € restent acquises."
 msgstr "Free cancellation up to 14 days before the session. Beyond that, the €100 deposit is retained."
 
 #: inc/woocommerce.php
@@ -1486,12 +1490,12 @@ msgid "Options"
 msgstr "Options"
 
 #: inc/woocommerce.php
-msgid "Options sélectionnées (réglées le jour de la séance)"
-msgstr "Selected options (paid on the day of the session)"
+msgid "Options sélectionnées (réglées après la séance)"
+msgstr "Selected options (paid after the session)"
 
 #: template-parts/service/packages.php
-msgid "Un acompte de 100 € confirme la réservation. Le solde est réglé le jour de la séance, par carte ou en espèces."
-msgstr "A €100 deposit confirms the booking. The balance is paid on the day of the session, by card or cash."
+msgid "Les arrhes de 100 € garantissent votre date. Le solde est réglé après la séance, en espèces ou par carte, sauf si un autre échéancier de paiement a été convenu par écrit."
+msgstr "The €100 arrhes secure your date. The remaining balance is paid after the session, in cash or by card, unless a different payment schedule has been agreed in writing."
 
 #: inc/woocommerce.php
 msgid "Réservation"
@@ -1502,8 +1506,8 @@ msgid "Formulaire de contact"
 msgstr "Contact form"
 
 #: inc/woocommerce.php
-msgid "Réponse sous 48h"
-msgstr "Reply within 48h"
+msgid "Réponse sous 24h"
+msgstr "Reply within 24h"
 
 #: templates/page-faq.php
 msgid "Rechercher une question"
@@ -1554,7 +1558,7 @@ msgid "On crée ça ensemble."
 msgstr "We get to create this together."
 
 #: inc/woocommerce.php
-msgid "(acompte de %s à la réservation)"
+msgid "(arrhes de %s à la réservation)"
 msgstr "(%s deposit at booking)"
 
 #: template-parts/sections/service-preview.php:85

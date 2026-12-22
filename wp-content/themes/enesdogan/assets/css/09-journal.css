@@ -172,6 +172,42 @@
 	object-fit: cover;
 }
 
+.article-body .price-table-wrap {
+	margin: 2.5rem 0;
+	overflow-x: auto;
+}
+
+.article-body table {
+	width: 100%;
+	border-collapse: collapse;
+	font-family: var(--font-body);
+	font-size: 1rem;
+}
+
+.article-body table th,
+.article-body table td {
+	padding: 0.75rem 1rem;
+	text-align: left;
+	border-bottom: 1px solid var(--c-rule);
+	vertical-align: top;
+}
+
+.article-body table th {
+	font-family: var(--font-display);
+	font-size: var(--fs-meta);
+	letter-spacing: var(--ls-meta);
+	text-transform: uppercase;
+	font-weight: 400;
+	color: var(--c-muted);
+	border-bottom: 1px solid var(--c-ink);
+}
+
+.article-body table td:last-child,
+.article-body table th:last-child {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
 /* =========================================================================
    Story-card variant — the homepage "Latest stories" section only.
    Reference (AUDIT-ROUND-2.md §3): image 357×464 (ratio 0.769) with nothing

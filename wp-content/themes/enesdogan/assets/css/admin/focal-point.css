@@ -1,0 +1,115 @@
+/**
+ * Focal point picker, media library.
+ *
+ * Sits in the attachment details sidebar, which is narrow — hence the stacked
+ * layout and the small side-by-side previews.
+ */
+
+.enesdogan-focal {
+	margin-top: 4px;
+}
+
+.enesdogan-focal__stage {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border-radius: 3px;
+	cursor: crosshair;
+	touch-action: none;
+	background: #1d2327;
+}
+
+.enesdogan-focal__stage:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.enesdogan-focal__stage img {
+	display: block;
+	width: 100%;
+	height: auto;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+.enesdogan-focal__dot {
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	margin: -9px 0 0 -9px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px rgba( 0, 0, 0, 0.55 ), 0 1px 4px rgba( 0, 0, 0, 0.5 );
+	background: rgba( 255, 255, 255, 0.18 );
+	pointer-events: none;
+}
+
+.enesdogan-focal__dot::after {
+	content: "";
+	position: absolute;
+	inset: 6px;
+	border-radius: 50%;
+	background: #fff;
+}
+
+.enesdogan-focal__hint {
+	margin: 6px 0 8px;
+	color: #646970;
+	font-size: 11px;
+	line-height: 1.4;
+}
+
+.enesdogan-focal__previews {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.enesdogan-focal__figure {
+	margin: 0;
+}
+
+.enesdogan-focal__figure:first-child {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.enesdogan-focal__figure:last-child {
+	flex: 0 0 64px;
+}
+
+.enesdogan-focal__figure figcaption {
+	margin-top: 3px;
+	color: #646970;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.enesdogan-focal__preview {
+	overflow: hidden;
+	border-radius: 2px;
+	background: #1d2327;
+}
+
+/* The widest banner the site renders: full width at 600px tall. */
+.enesdogan-focal__preview--desktop {
+	aspect-ratio: 1920 / 600;
+}
+
+/* The same hero on a phone, where it turns portrait. */
+.enesdogan-focal__preview--mobile {
+	aspect-ratio: 375 / 487;
+}
+
+.enesdogan-focal__preview img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.enesdogan-focal__reset {
+	margin-top: 8px;
+	font-size: 11px;
+}

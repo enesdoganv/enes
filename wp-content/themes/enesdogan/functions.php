@@ -37,6 +37,7 @@ function enesdogan_require( string $relative_path ): void {
 $enesdogan_includes = array(
 	'setup.php',           // Theme supports, menus, image sizes.
 	'assets.php',          // Stylesheet and script enqueuing.
+	'focal-point.php',     // Per-image focal point, honoured by every crop.
 	'template-tags.php',   // Shared rendering helpers.
 	'nav-walker.php',      // Dropdown-aware nav walker.
 	'acf/options.php',     // ACF options pages (theme settings).

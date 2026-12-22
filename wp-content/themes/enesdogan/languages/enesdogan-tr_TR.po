@@ -59,7 +59,7 @@ msgstr "Tüm içerik © %1$s %2$s"
 #: footer.php:115
 #: template-parts/sections/service-preview.php:60
 msgid "Prestations"
-msgstr "Çekimler"
+msgstr "Hizmetler"
 
 #: footer.php:130
 msgid "Explorer"
@@ -1433,8 +1433,12 @@ msgid "Le bon moment"
 msgstr "Doğru zaman"
 
 #: templates/page-location.php:81
-msgid "Sur place"
-msgstr "Bilmeniz gerekenler"
+msgid "Que faut-il savoir avant la séance ?"
+msgstr "Çekimden önce neler bilinmeli?"
+
+#: templates/page-location.php:61
+msgid "Pourquoi faire une séance photo ici ?"
+msgstr "Neden burada fotoğraf çekimi yapılır?"
 
 #: templates/page-location.php:98
 msgid "Séances réalisées ici"
@@ -1474,11 +1478,11 @@ msgid "Réserver tout de suite : faites défiler la page"
 msgstr "Hemen rezervasyon yapın: sayfayı aşağı kaydırın"
 
 #: inc/woocommerce.php
-msgid "Le montant ci-dessus correspond à l’acompte de réservation (100 €). Le solde, options incluses, est réglé le jour de la séance par carte ou en espèces."
-msgstr "Yukarıdaki tutar rezervasyon kaporasını (100 €) temsil eder. Bakiye, seçilen ek hizmetlerle birlikte, çekim günü kart veya nakit ile ödenir."
+msgid "Le montant ci-dessus correspond aux arrhes de réservation (100 €). Le solde restant, options incluses, est réglé après la séance, en espèces ou par carte."
+msgstr "Yukarıdaki tutar rezervasyon kaporasını (100 €) temsil eder. Kalan tutar, seçilen ek seçenekler dahil, çekimden sonra nakit veya kartla ödenir."
 
 #: inc/woocommerce.php
-msgid "Annulation gratuite jusqu’à 14 jours avant la séance. Passé ce délai, l’acompte de 100 € reste acquis."
+msgid "Annulation gratuite jusqu’à 14 jours avant la séance. Passé ce délai, les arrhes de 100 € restent acquises."
 msgstr "Çekimden 14 gün öncesine kadar ücretsiz iptal. Bu sürenin ardından 100 € kapora fotoğrafçıda kalır."
 
 #: inc/woocommerce.php
@@ -1486,12 +1490,12 @@ msgid "Options"
 msgstr "Ek Seçenekler"
 
 #: inc/woocommerce.php
-msgid "Options sélectionnées (réglées le jour de la séance)"
-msgstr "Seçilen ek seçenekler (çekim günü ödenir)"
+msgid "Options sélectionnées (réglées après la séance)"
+msgstr "Seçilen ek seçenekler (çekimden sonra ödenir)"
 
 #: template-parts/service/packages.php
-msgid "Un acompte de 100 € confirme la réservation. Le solde est réglé le jour de la séance, par carte ou en espèces."
-msgstr "100 € kapora rezervasyonu onaylar. Kalan tutar çekim günü kart veya nakit ile ödenir."
+msgid "Les arrhes de 100 € garantissent votre date. Le solde est réglé après la séance, en espèces ou par carte, sauf si un autre échéancier de paiement a été convenu par écrit."
+msgstr "100 € tutarındaki kapora (arrhes) tarihinizi güvence altına alır. Kalan tutar çekimden sonra nakit veya kartla ödenir; yazılı olarak farklı bir ödeme planı kararlaştırılmadığı sürece."
 
 #: inc/woocommerce.php
 msgid "Réservation"
@@ -1502,8 +1506,8 @@ msgid "Formulaire de contact"
 msgstr "İletişim formu"
 
 #: inc/woocommerce.php
-msgid "Réponse sous 48h"
-msgstr "48 saat içinde dönüş"
+msgid "Réponse sous 24h"
+msgstr "24 saat içinde dönüş"
 
 #: templates/page-faq.php
 msgid "Rechercher une question"
@@ -1554,7 +1558,7 @@ msgid "On crée ça ensemble."
 msgstr "Bunu birlikte yaratıyoruz."
 
 #: inc/woocommerce.php
-msgid "(acompte de %s à la réservation)"
+msgid "(arrhes de %s à la réservation)"
 msgstr "(rezervasyonda %s kapora)"
 
 #: template-parts/sections/service-preview.php:85

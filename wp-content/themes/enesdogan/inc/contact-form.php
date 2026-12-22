@@ -57,6 +57,85 @@ add_action( 'init', 'enesdogan_register_enquiries' );
  *
  * @return array<string,string>
  */
+/**
+ * "Personal Branding" label, per language.
+ *
+ * Added outside the .po/.mo translation set, matching the pattern used
+ * elsewhere in the theme for strings introduced after the last compiled
+ * translation catalogue.
+ */
+function enesdogan_personal_branding_label(): string {
+	$labels = array(
+		'fr' => 'Personal branding',
+		'en' => 'Personal branding',
+		'tr' => 'Kişisel marka',
+		'es' => 'Marca personal',
+	);
+
+	$lang = function_exists( 'pll_current_language' ) ? (string) pll_current_language() : 'fr';
+
+	return $labels[ $lang ] ?? $labels['fr'];
+}
+
+/**
+ * Labels for the three service pages added after the last compiled
+ * translation catalogue (pregnancy, elopement, pre/post-wedding session),
+ * same pattern as enesdogan_personal_branding_label() above. These were
+ * missing from the subject list entirely, not just untranslated.
+ */
+function enesdogan_extra_subject_label( string $anahtar ): string {
+	$labels = array(
+		'grossesse' => array(
+			'fr' => 'Séance grossesse',
+			'en' => 'Pregnancy session',
+			'tr' => 'Hamilelik çekimi',
+			'es' => 'Sesión de embarazo',
+		),
+		'elopement' => array(
+			'fr' => 'Elopement',
+			'en' => 'Elopement',
+			'tr' => 'Elopement',
+			'es' => 'Fuga romántica',
+		),
+		'avant-apres-mariage' => array(
+			'fr' => 'Séance avant/après mariage à Paris',
+			'en' => 'Pre/post-wedding session in Paris',
+			'tr' => 'Paris’te düğün öncesi/sonrası çekim',
+			'es' => 'Sesión pre/post boda en París',
+		),
+		'vacances' => array(
+			'fr' => 'Shooting photo solo à Paris',
+			'en' => 'Solo Paris photoshoot',
+			'tr' => 'Paris’te tek kişilik fotoğraf çekimi',
+			'es' => 'Sesión de fotos en París en solitario',
+		),
+	);
+
+	$lang = function_exists( 'pll_current_language' ) ? (string) pll_current_language() : 'fr';
+
+	return $labels[ $anahtar ][ $lang ] ?? $labels[ $anahtar ]['fr'];
+}
+
+/**
+ * Shown wherever a visitor is about to type their own e-mail address (the
+ * contact form, checkout) and after they've committed to it (the contact
+ * form's success notice, the order-received page) — a reply that lands in
+ * spam is indistinguishable from one that was never sent, from the
+ * visitor's side.
+ */
+function enesdogan_email_reassurance_note(): string {
+	$labels = array(
+		'fr' => 'Je réponds sous 24 heures. Il arrive que nos e-mails tombent dans les spams ou les courriers indésirables : pensez à vérifier ce dossier. ❤️',
+		'en' => 'I reply within 24 hours. Our e-mails sometimes end up in spam or junk mail, so please check that folder too. ❤️',
+		'tr' => '24 saat içinde mutlaka size geri dönüş yapılacaktır. Bazen e-postalarımız spam/gereksiz kutusuna düşüyor, lütfen kontrol etmeyi ihmal etmeyiniz. ❤️',
+		'es' => 'Te respondo en 24 horas. A veces nuestros correos caen en spam o correo no deseado, así que revisa también esa carpeta. ❤️',
+	);
+
+	$lang = function_exists( 'pll_current_language' ) ? (string) pll_current_language() : 'fr';
+
+	return $labels[ $lang ] ?? $labels['fr'];
+}
+
 function enesdogan_enquiry_subjects(): array {
 	return array(
 		'demande-en-mariage' => __( 'Demande en mariage', 'enesdogan' ),
@@ -64,7 +143,11 @@ function enesdogan_enquiry_subjects(): array {
 		'fiancailles'        => __( 'Fiançailles', 'enesdogan' ),
 		'mariage'            => __( 'Mariage', 'enesdogan' ),
 		'famille'            => __( 'Famille', 'enesdogan' ),
-		'vacances'           => __( 'Pack Parisien', 'enesdogan' ),
+		'vacances'           => enesdogan_extra_subject_label( 'vacances' ),
+		'grossesse'          => enesdogan_extra_subject_label( 'grossesse' ),
+		'elopement'          => enesdogan_extra_subject_label( 'elopement' ),
+		'avant-apres-mariage' => enesdogan_extra_subject_label( 'avant-apres-mariage' ),
+		'personal-branding'  => enesdogan_personal_branding_label(),
 		'autre'              => __( 'Autre (merci de préciser la séance envisagée dans votre message)', 'enesdogan' ),
 		'professionnel'      => __( 'Projet professionnel', 'enesdogan' ),
 	);
@@ -86,6 +169,14 @@ function enesdogan_handle_contact(): void {
 		$redirect = enesdogan_page_url_by_template( 'templates/page-contact.php' );
 	}
 
+	/*
+	 * Which of the two forms on the page (personal or business) this
+	 * submission came from, carried back through the redirect so the
+	 * template can tell the two apart — see the matching comment in
+	 * template-parts/contact/form.php.
+	 */
+	$form_id = isset( $_POST['enesdogan_form_id'] ) ? sanitize_key( wp_unslash( $_POST['enesdogan_form_id'] ) ) : 'contact-form';
+
 	// --- Origin and intent ------------------------------------------------
 	if (
 		! isset( $_POST['enesdogan_nonce'] )
@@ -94,7 +185,7 @@ function enesdogan_handle_contact(): void {
 			ENESDOGAN_FORM_ACTION
 		)
 	) {
-		enesdogan_contact_redirect( $redirect, 'nonce' );
+		enesdogan_contact_redirect( $redirect, 'nonce', $form_id );
 	}
 
 	/*
@@ -102,14 +193,14 @@ function enesdogan_handle_contact(): void {
 	 * with the success state so a bot cannot learn it was caught.
 	 */
 	if ( ! empty( $_POST['enesdogan_website'] ) ) {
-		enesdogan_contact_redirect( $redirect, 'ok' );
+		enesdogan_contact_redirect( $redirect, 'ok', $form_id );
 	}
 
 	// Simple per-IP throttle, so the form cannot be hammered.
 	$fingerprint = 'enesdogan_rl_' . md5( (string) ( $_SERVER['REMOTE_ADDR'] ?? '' ) );
 
 	if ( get_transient( $fingerprint ) ) {
-		enesdogan_contact_redirect( $redirect, 'slow' );
+		enesdogan_contact_redirect( $redirect, 'slow', $form_id );
 	}
 
 	// --- Fields -----------------------------------------------------------
@@ -126,7 +217,7 @@ function enesdogan_handle_contact(): void {
 	$subjects = array_values( array_intersect( array_map( 'sanitize_key', $raw ), array_keys( $allowed ) ) );
 
 	if ( '' === $name || ! is_email( $email ) || '' === $message ) {
-		enesdogan_contact_redirect( $redirect, 'invalid' );
+		enesdogan_contact_redirect( $redirect, 'invalid', $form_id );
 	}
 
 	// --- Store ------------------------------------------------------------
@@ -145,7 +236,7 @@ function enesdogan_handle_contact(): void {
 	);
 
 	if ( is_wp_error( $post_id ) ) {
-		enesdogan_contact_redirect( $redirect, 'error' );
+		enesdogan_contact_redirect( $redirect, 'error', $form_id );
 	}
 
 	$fields = compact( 'name', 'email', 'phone', 'social', 'date', 'company', 'message' );
@@ -208,16 +299,26 @@ function enesdogan_handle_contact(): void {
 		array( 'Reply-To: ' . $email )
 	);
 
-	enesdogan_contact_redirect( $redirect, 'ok' );
+	enesdogan_contact_redirect( $redirect, 'ok', $form_id );
 }
 add_action( 'admin_post_nopriv_' . ENESDOGAN_FORM_ACTION, 'enesdogan_handle_contact' );
 add_action( 'admin_post_' . ENESDOGAN_FORM_ACTION, 'enesdogan_handle_contact' );
 
 /**
  * Redirect back to the form with a status flag, then stop.
+ *
+ * $form_id is carried along so the template can tell which of the two forms
+ * on the page (personal or business) this submission belongs to — see
+ * template-parts/contact/form.php.
  */
-function enesdogan_contact_redirect( string $url, string $status ): void {
-	wp_safe_redirect( add_query_arg( 'contact', $status, remove_query_arg( 'contact', $url ) ) . '#contact-form' );
+function enesdogan_contact_redirect( string $url, string $status, string $form_id = '' ): void {
+	$args = array( 'contact' => $status );
+
+	if ( '' !== $form_id ) {
+		$args['form'] = $form_id;
+	}
+
+	wp_safe_redirect( add_query_arg( $args, remove_query_arg( array( 'contact', 'form' ), $url ) ) . '#contact-form' );
 	exit;
 }
 
@@ -228,7 +329,7 @@ function enesdogan_contact_notice(): array {
 	$status = isset( $_GET['contact'] ) ? sanitize_key( wp_unslash( $_GET['contact'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 	$map = array(
-		'ok'      => array( 'success', __( 'Merci — votre message est bien arrivé. Je réponds sous 48 heures.', 'enesdogan' ) ),
+		'ok'      => array( 'success', __( 'Merci — votre message est bien arrivé.', 'enesdogan' ) . ' ' . enesdogan_email_reassurance_note() ),
 		'invalid' => array( 'error', __( 'Il manque le nom, l’e-mail ou le message.', 'enesdogan' ) ),
 		'nonce'   => array( 'error', __( 'Votre session a expiré. Merci de renvoyer le formulaire.', 'enesdogan' ) ),
 		'slow'    => array( 'error', __( 'Un message vient d’être envoyé. Patientez une minute avant de réessayer.', 'enesdogan' ) ),

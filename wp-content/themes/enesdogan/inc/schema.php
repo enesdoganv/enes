@@ -39,9 +39,31 @@ defined( 'ABSPATH' ) || exit;
  * @param string $base     Optional base URL; defaults to the site root.
  */
 function enesdogan_schema_id( string $fragment, string $base = '' ): string {
-	$base = '' !== $base ? $base : home_url( '/' );
+	$base = '' !== $base ? $base : enesdogan_schema_root_url();
 
 	return $base . '#' . $fragment;
+}
+
+/**
+ * The site's canonical root URL, independent of the visitor's language.
+ *
+ * `home_url()` is filtered by Polylang to the current language's home page,
+ * so the site-wide singletons (organization, person, website) would each get
+ * a different `@id` per language — the same real-world entity declared under
+ * several identifiers, which fragments it for anything consuming the graph.
+ * Resolving through the default language keeps one `@id` regardless of which
+ * translation a page renders in.
+ */
+function enesdogan_schema_root_url(): string {
+	if ( function_exists( 'pll_home_url' ) && function_exists( 'pll_default_language' ) ) {
+		$default = pll_default_language();
+
+		if ( $default ) {
+			return pll_home_url( $default );
+		}
+	}
+
+	return home_url( '/' );
 }
 
 /**
@@ -55,7 +77,19 @@ function enesdogan_schema_id( string $fragment, string $base = '' ): string {
  */
 function enesdogan_schema_same_as(): array {
 	$links = function_exists( 'get_field' ) ? get_field( 'social_links', 'option' ) : array();
-	$out   = array();
+
+	/*
+	 * The Wikidata item is the one entry here that is not an editable social
+	 * link: it is the canonical entity record (Q141293948, sourced to the INSEE
+	 * Sirene registry), and it exists to separate this Paris business from the
+	 * identically named studio in Alasehir, Turkey that search engines and AI
+	 * assistants otherwise fold into one entity. Wikidata already points back at
+	 * this site through P856, so seeding the URL here makes the pair reciprocal,
+	 * which is what entity reconciliation actually reads. Kept out of the ACF
+	 * field on purpose: it is not a profile a visitor would click, and every
+	 * social_links row also renders a footer icon.
+	 */
+	$out = array( 'https://www.wikidata.org/entity/Q141293948' );
 
 	if ( ! is_array( $links ) ) {
 		return $out;
@@ -158,16 +192,37 @@ function enesdogan_schema_person(): array {
 		$node['image'] = $image;
 	}
 
-	$same_as = enesdogan_schema_same_as();
+	// The Wikidata item, the Maps place and the LinkedIn company page identify the business; on the Person they declare person and business one entity.
+	$same_as = array_values(
+		array_filter(
+			enesdogan_schema_same_as(),
+			static fn( string $url ): bool => ! preg_match( '#wikidata\.org/|google\.[a-z.]+/maps|linkedin\.com/company/#i', $url )
+		)
+	);
 
 	if ( ! empty( $same_as ) ) {
 		$node['sameAs'] = $same_as;
 	}
 
+	/*
+	 * get_page_by_path() finds the French page by slug and stops there, so all
+	 * four languages pointed at /a-propos/. Resolve the translation for the
+	 * language actually being rendered.
+	 */
 	$about_page = get_page_by_path( 'a-propos' );
 
 	if ( $about_page ) {
-		$node['url'] = (string) get_permalink( $about_page );
+		$about_id = (int) $about_page->ID;
+
+		if ( function_exists( 'pll_get_post' ) ) {
+			$translated = pll_get_post( $about_id, enesdogan_current_language() );
+
+			if ( $translated ) {
+				$about_id = (int) $translated;
+			}
+		}
+
+		$node['url'] = (string) get_permalink( $about_id );
 	}
 
 	$node['address'] = array(
@@ -197,7 +252,12 @@ function enesdogan_schema_organization(): array {
 		'@type'       => 'ProfessionalService',
 		'@id'         => enesdogan_schema_id( 'organization' ),
 		'name'        => get_bloginfo( 'name' ),
-		'description' => enesdogan_meta_description(),
+		// Not enesdogan_meta_description(): that answers for the current page, so
+		// the business entity was being described 211 different ways — on one
+		// page as "A dish photographs well in the ninety seconds after plating".
+		// The front page's own description is stable per language and actually
+		// describes the business.
+		'description' => enesdogan_organization_description(),
 		'url'         => home_url( '/' ),
 		'founder'     => array( '@id' => enesdogan_schema_id( 'person' ) ),
 		'employee'    => array( '@id' => enesdogan_schema_id( 'person' ) ),
@@ -224,8 +284,24 @@ function enesdogan_schema_organization(): array {
 	 * Service-area business: the radius describes where we travel, which is the
 	 * honest analogue of a shopfront's location.
 	 */
+	/*
+	 * Coordinates read from the business's own verified Google listing, not
+	 * estimated from the address. A GeoCircle without a geoMidpoint is
+	 * incomplete, and the business itself carried no geo at all.
+	 */
+	$node['geo'] = array(
+		'@type'     => 'GeoCoordinates',
+		'latitude'  => 48.8582815,
+		'longitude' => 2.2996132,
+	);
+
 	$node['serviceArea'] = array(
-		'@type'     => 'GeoCircle',
+		'@type'       => 'GeoCircle',
+		'geoMidpoint' => array(
+			'@type'     => 'GeoCoordinates',
+			'latitude'  => 48.8582815,
+			'longitude' => 2.2996132,
+		),
 		'geoRadius' => '50000',
 		'address'   => array(
 			'@type'           => 'PostalAddress',
@@ -287,24 +363,22 @@ function enesdogan_schema_organization(): array {
 	}
 
 	/*
-	 * Google Business rating, restated as structured data.
+	 * No aggregateRating here, deliberately. It was emitting 5 stars from 8
+	 * reviews on all 211 pages, hand-typed into two options fields, with no
+	 * Review node anywhere to source it and no way to keep it honest: the
+	 * Google listing had already moved to 10 reviews while the site still
+	 * said 8. Google does not surface a rating a business publishes about
+	 * itself, so the markup bought nothing and carried a policy risk.
 	 *
-	 * Both values come from the options screen so the count can be kept in step
-	 * with the live Google listing; if either is missing we emit nothing rather
-	 * than publish a rating we cannot stand behind.
+	 * enesdogan_schema_reviews() below already states this reasoning; that
+	 * function's comment and this block had been contradicting each other.
+	 * The rating still does its real work on the Google Business Profile,
+	 * where the reviews actually live.
+	 *
+	 * The gbp_rating_value / gbp_review_count option fields are left in
+	 * place: they are read by nothing else, and removing an ACF field
+	 * definition would take the stored values with it.
 	 */
-	$rating_value = $field( 'gbp_rating_value' );
-	$review_count = $field( 'gbp_review_count' );
-
-	if ( '' !== $rating_value && '' !== $review_count && (float) $rating_value > 0 && (int) $review_count > 0 ) {
-		$node['aggregateRating'] = array(
-			'@type'       => 'AggregateRating',
-			'ratingValue' => (float) $rating_value,
-			'reviewCount' => (int) $review_count,
-			'bestRating'  => 5,
-			'worstRating' => 1,
-		);
-	}
 
 	$logo = enesdogan_schema_image( 0 );
 	$icon = ENESDOGAN_DIR . '/assets/icons/icon-512.png';
@@ -355,13 +429,21 @@ function enesdogan_schema_organization(): array {
  */
 function enesdogan_schema_website(): array {
 	return array(
-		'@type'         => 'WebSite',
-		'@id'           => enesdogan_schema_id( 'website' ),
-		'url'           => home_url( '/' ),
-		'name'          => get_bloginfo( 'name' ),
-		'description'   => enesdogan_site_tagline(),
-		'publisher'     => array( '@id' => enesdogan_schema_id( 'organization' ) ),
-		'inLanguage'    => get_bloginfo( 'language' ),
+		'@type'          => 'WebSite',
+		'@id'            => enesdogan_schema_id( 'website' ),
+		'url'            => home_url( '/' ),
+		'name'           => get_bloginfo( 'name' ),
+		'description'    => enesdogan_site_tagline(),
+		'publisher'      => array( '@id' => enesdogan_schema_id( 'organization' ) ),
+		'inLanguage'     => get_bloginfo( 'language' ),
+		'potentialAction' => array(
+			'@type'       => 'SearchAction',
+			'target'      => array(
+				'@type'       => 'EntryPoint',
+				'urlTemplate' => home_url( '/?s={search_term_string}' ),
+			),
+			'query-input' => 'required name=search_term_string',
+		),
 	);
 }
 
@@ -400,9 +482,26 @@ function enesdogan_schema_webpage(): array {
 		$node['primaryImageOfPage'] = array( '@id' => $image['@id'] );
 	}
 
-	if ( ! is_front_page() ) {
+	/*
+	 * Only claim a breadcrumb when the graph will actually carry one. The
+	 * BreadcrumbList below is emitted on the same "more than one crumb" test;
+	 * referencing it unconditionally left Google resolving an @id to nothing
+	 * and reporting "missing itemListElement" against the page.
+	 */
+	if ( ! is_front_page() && count( enesdogan_breadcrumbs() ) > 1 ) {
 		$node['breadcrumb'] = array( '@id' => enesdogan_schema_id( 'breadcrumb', $url ) );
 	}
+
+	/*
+	 * Speakable: only the intro lede and FAQ answers are short, self-contained,
+	 * factual passages fit for a voice assistant to read aloud verbatim. Other
+	 * page regions (pricing cards, galleries) don't make sense spoken out of
+	 * context, so they're left out rather than over-declaring the whole page.
+	 */
+	$node['speakable'] = array(
+		'@type'      => 'SpeakableSpecification',
+		'cssSelector' => array( '.page-intro__body', '.faq__answer' ),
+	);
 
 	return $node;
 }
@@ -563,6 +662,107 @@ function enesdogan_location_schema( array $nodes, string $url ): array {
 	return $nodes;
 }
 add_filter( 'enesdogan_schema_nodes', 'enesdogan_location_schema', 10, 2 );
+
+/**
+ * Offer/PriceSpecification nodes for the canonical pricing hub (/tarifs/ and
+ * its translations).
+ *
+ * Reuses the same French service-page IDs the rest of the schema keys off,
+ * resolving each to the language actually being rendered so the name and URL
+ * in the offer match the page it sits on, while the price itself is read
+ * straight from the French copy's `starting_price` — the same field every
+ * language copy already shares (see enesdogan_service_catalogue()).
+ *
+ * @param array<int,array<string,mixed>> $nodes Extra graph nodes.
+ * @param string                         $url   Canonical URL of the view.
+ * @return array<int,array<string,mixed>>
+ */
+function enesdogan_pricing_hub_schema( array $nodes, string $url ): array {
+	if ( ! is_page( array( 2685, 2686, 2687, 2688 ) ) || ! function_exists( 'get_field' ) ) {
+		return $nodes;
+	}
+
+	$service_ids = array( 91, 87, 86, 90, 2526, 88, 1783, 89 );
+	$lang        = enesdogan_current_language();
+	$offers      = array();
+
+	foreach ( $service_ids as $fr_id ) {
+		$id = $fr_id;
+
+		if ( function_exists( 'pll_get_post' ) ) {
+			$translated = pll_get_post( $fr_id, $lang );
+
+			if ( $translated ) {
+				$id = (int) $translated;
+			}
+		}
+
+		$offer = array(
+			'@type'       => 'Offer',
+			'url'         => (string) get_permalink( $id ),
+			'itemOffered' => array(
+				'@type' => 'Service',
+				'name'  => get_the_title( $id ),
+			),
+		);
+
+		$has_price = (bool) get_field( 'has_price', $fr_id );
+		$price     = (float) get_field( 'starting_price', $fr_id );
+
+		if ( $has_price && $price > 0 ) {
+			$offer['price']              = (string) $price;
+			$offer['priceCurrency']      = 'EUR';
+			$offer['priceSpecification'] = array(
+				'@type'         => 'PriceSpecification',
+				'price'         => (string) $price,
+				'priceCurrency' => 'EUR',
+			);
+		}
+
+		$offers[] = $offer;
+	}
+
+	$nodes[] = array(
+		'@type'           => 'OfferCatalog',
+		'@id'             => enesdogan_schema_id( 'pricing-catalog', $url ),
+		'name'            => get_the_title(),
+		'url'             => $url,
+		'itemListElement' => $offers,
+	);
+
+	return $nodes;
+}
+add_filter( 'enesdogan_schema_nodes', 'enesdogan_pricing_hub_schema', 10, 2 );
+
+/**
+ * One description for the business, per language.
+ *
+ * The front page carries a hand-written description of the studio in each
+ * language, which is exactly what the organization node wants: stable across
+ * every page of that language, and about the business rather than about
+ * whatever page happens to be rendering.
+ */
+function enesdogan_organization_description(): string {
+	$front_id = (int) get_option( 'page_on_front' );
+
+	if ( $front_id && function_exists( 'pll_get_post' ) ) {
+		$translated = pll_get_post( $front_id, enesdogan_current_language() );
+
+		if ( $translated ) {
+			$front_id = (int) $translated;
+		}
+	}
+
+	if ( $front_id && function_exists( 'get_field' ) ) {
+		$text = trim( (string) get_field( 'seo_description', $front_id ) );
+
+		if ( '' !== $text ) {
+			return $text;
+		}
+	}
+
+	return enesdogan_meta_description();
+}
 
 /**
  * Assemble and print the graph.

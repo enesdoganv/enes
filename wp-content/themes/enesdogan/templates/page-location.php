@@ -58,6 +58,7 @@ while ( have_posts() ) :
 			<?php endif; ?>
 
 			<?php if ( '' !== trim( $enesdogan_intro ) ) : ?>
+				<h2 class="location__section-title"><?php esc_html_e( 'Pourquoi faire une séance photo ici ?', 'enesdogan' ); ?></h2>
 				<div class="location__intro"><?php echo wp_kses_post( $enesdogan_intro ); ?></div>
 			<?php endif; ?>
 		</header>
@@ -78,7 +79,7 @@ while ( have_posts() ) :
 		<?php if ( ! empty( $enesdogan_rows ) ) : ?>
 			<section class="container location__practical" aria-labelledby="location-practical">
 				<h2 class="location__section-title" id="location-practical">
-					<?php esc_html_e( 'Sur place', 'enesdogan' ); ?>
+					<?php esc_html_e( 'Que faut-il savoir avant la séance ?', 'enesdogan' ); ?>
 				</h2>
 
 				<dl class="location__facts">

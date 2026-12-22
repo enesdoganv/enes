@@ -14,6 +14,48 @@ declare( strict_types = 1 );
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Rank Math's canonical for the front page falls back to the raw site URL,
+ * which is always the default-language (French) homepage. On translated
+ * front pages (/en/, /tr/, /es/) that produces a canonical pointing at the
+ * French homepage instead of the page itself. The queried object is already
+ * resolved to the correct per-language front page by Polylang, so use that.
+ */
+add_filter(
+	'rank_math/frontend/canonical',
+	static function ( $canonical ) {
+		if ( is_front_page() ) {
+			$front_id = (int) get_queried_object_id();
+
+			if ( $front_id ) {
+				return get_permalink( $front_id );
+			}
+		}
+
+		return $canonical;
+	}
+);
+
+/**
+ * The page behind an archive view.
+ *
+ * WordPress treats the shop and the posts page as archives, not singular
+ * views, so anything reading the current post comes up empty on them — even
+ * though both are backed by a real page carrying real fields. Read twice now:
+ * once for the description, once for og:url.
+ */
+function enesdogan_archive_page_id(): int {
+	if ( function_exists( 'is_shop' ) && is_shop() ) {
+		return function_exists( 'wc_get_page_id' ) ? (int) wc_get_page_id( 'shop' ) : 0;
+	}
+
+	if ( is_home() ) {
+		return (int) get_option( 'page_for_posts' );
+	}
+
+	return 0;
+}
+
+/**
  * Resolve the meta description for the current view.
  */
 function enesdogan_meta_description(): string {
@@ -41,12 +83,22 @@ function enesdogan_meta_description(): string {
 		return trim( wp_strip_all_tags( (string) term_description() ) );
 	}
 
-	if ( is_home() ) {
-		$blog_id = (int) get_option( 'page_for_posts' );
+	/*
+	 * The shop and the posts page are archives, not singular views, so the
+	 * branch above never ran for them and they shipped with no description at
+	 * all — even though both have a page behind them carrying the field.
+	 * Resolve that page and read it the same way a singular view would.
+	 */
+	$archive_id = enesdogan_archive_page_id();
 
-		if ( $blog_id ) {
-			return trim( wp_html_excerpt( wp_strip_all_tags( (string) get_post_field( 'post_content', $blog_id ) ), 155, '…' ) );
+	if ( $archive_id > 0 ) {
+		$custom = function_exists( 'get_field' ) ? (string) get_field( 'seo_description', $archive_id ) : '';
+
+		if ( '' !== trim( $custom ) ) {
+			return $custom;
 		}
+
+		return trim( wp_html_excerpt( wp_strip_all_tags( (string) get_post_field( 'post_content', $archive_id ) ), 155, '…' ) );
 	}
 
 	return '';
@@ -56,37 +108,57 @@ function enesdogan_meta_description(): string {
  * Resolve the social share image ID.
  */
 function enesdogan_share_image_id(): int {
-	if ( ! is_singular() ) {
-		return 0;
-	}
+	if ( is_singular() ) {
+		$id = get_queried_object_id();
 
-	$id = get_queried_object_id();
+		if ( function_exists( 'get_field' ) ) {
+			$custom = (int) get_field( 'seo_image', $id );
 
-	if ( function_exists( 'get_field' ) ) {
-		$custom = (int) get_field( 'seo_image', $id );
+			if ( $custom ) {
+				return $custom;
+			}
+		}
 
-		if ( $custom ) {
-			return $custom;
+		if ( has_post_thumbnail( $id ) ) {
+			return (int) get_post_thumbnail_id( $id );
+		}
+
+		// Fall back to the first hero slide on pages that lead with a slideshow.
+		if ( function_exists( 'get_field' ) ) {
+			foreach ( array( 'hero_slides', 'page_slides' ) as $field ) {
+				$slides = get_field( $field, $id );
+
+				if ( is_array( $slides ) && ! empty( $slides ) ) {
+					$first = reset( $slides );
+					$key   = $field . '_image';
+
+					if ( ! empty( $first[ $key ] ) ) {
+						return (int) $first[ $key ];
+					}
+				}
+			}
 		}
 	}
 
-	if ( has_post_thumbnail( $id ) ) {
-		return (int) get_post_thumbnail_id( $id );
+	/*
+	 * Last resort: a site-wide default share image, only reached when none
+	 * of the page-specific sources above produced anything. This also
+	 * covers non-singular views (e.g. the Journal index) which have no
+	 * seo_image/featured image/hero slide of their own to check.
+	 *
+	 * Delivery pages (private, per-client links) get the studio logo
+	 * instead — a client-facing photo of the photographer had no
+	 * relevance there and confused a client who received a delivery link.
+	 */
+	if ( is_singular( 'enesdogan_delivery' ) ) {
+		return (int) get_field( 'og_logo_image', 'option' );
 	}
 
-	// Fall back to the first hero slide on pages that lead with a slideshow.
 	if ( function_exists( 'get_field' ) ) {
-		foreach ( array( 'hero_slides', 'page_slides' ) as $field ) {
-			$slides = get_field( $field, $id );
+		$default = (int) get_field( 'og_default_image', 'option' );
 
-			if ( is_array( $slides ) && ! empty( $slides ) ) {
-				$first = reset( $slides );
-				$key   = $field . '_image';
-
-				if ( ! empty( $first[ $key ] ) ) {
-					return (int) $first[ $key ];
-				}
-			}
+		if ( $default ) {
+			return $default;
 		}
 	}
 
@@ -138,6 +210,20 @@ function enesdogan_meta_tags(): void {
 
 	if ( is_singular() ) {
 		printf( '<meta property="og:url" content="%s">' . "\n", esc_url( (string) get_permalink() ) );
+	} else {
+		/*
+		 * The shop and the posts page are archives, so the branch above skipped
+		 * them and nine pages shipped with no og:url at all. Both are backed by
+		 * a real page with a real permalink — the same one the description
+		 * already reads from.
+		 */
+		$archive_id = enesdogan_archive_page_id();
+
+		if ( $archive_id > 0 ) {
+			// Page 2+ of an archive is its own canonical URL; og:url must match it.
+			$og_url = is_paged() ? get_pagenum_link( (int) get_query_var( 'paged' ) ) : get_permalink( $archive_id );
+			printf( '<meta property="og:url" content="%s">' . "\n", esc_url( (string) $og_url ) );
+		}
 	}
 
 	if ( $image_id ) {
@@ -231,7 +317,8 @@ function enesdogan_canonical(): void {
 
 	printf( '<link rel="canonical" href="%s">' . "\n", esc_url( $canonical ) );
 }
-add_action( 'wp_head', 'enesdogan_canonical', 3 );
+// DISABLED 2026-08-17: Rank Math's own canonical (Head::canonical(), rank_math/head prio 20) already covers is_home()/is_category()/is_post_type_archive() with byte-identical output (confirmed live). This duplicated it. Rollback: ~/backups/seo.php.pre-p1.5-canonical-dedup-*.bak
+// add_action( 'wp_head', 'enesdogan_canonical', 3 );
 
 /**
  * Robots directives.
@@ -361,6 +448,28 @@ function enesdogan_service_catalogue(): array {
 		$offers[] = $offer;
 	}
 
+	/*
+	 * priceRange spanned the entry prices alone, so it read "200 €–350 €" while
+	 * the couple page's own top package is 900 €. The floor is still the
+	 * cheapest way in; the ceiling now comes from the package tables the pages
+	 * actually publish, so the range describes what a client might really pay.
+	 */
+	foreach ( $pages as $page ) {
+		$count = (int) get_post_meta( $page->ID, 'svc_packages', true );
+
+		for ( $i = 0; $i < $count; $i++ ) {
+			$label = (string) get_post_meta( $page->ID, "svc_packages_{$i}_package_price", true );
+
+			if ( preg_match( '/([0-9][0-9\s\x{00A0}]*)/u', $label, $match ) ) {
+				$amount = (float) preg_replace( '/\D/', '', $match[1] );
+
+				if ( $amount > 0 ) {
+					$prices[] = $amount;
+				}
+			}
+		}
+	}
+
 	$range = '';
 
 	if ( ! empty( $prices ) ) {
@@ -463,6 +572,33 @@ function enesdogan_breadcrumbs(): array {
 		}
 	}
 
+	/*
+	 * WooCommerce products and the shop archive fall through every branch
+	 * above exactly the way the Journal archive did, so all 25 booking
+	 * products and the four shop pages were left on a one-item trail.
+	 * wc_get_page_id() answers in the default language, so translate it or
+	 * the Turkish product page points at the French boutique.
+	 */
+	if ( function_exists( 'is_shop' ) && ( is_shop() || is_singular( 'product' ) ) ) {
+		$shop = (int) wc_get_page_id( 'shop' );
+
+		if ( $shop > 0 && function_exists( 'pll_get_post' ) ) {
+			$translated = pll_get_post( $shop, enesdogan_current_language() );
+
+			if ( $translated ) {
+				$shop = (int) $translated;
+			}
+		}
+
+		if ( $shop > 0 ) {
+			$trail[] = array( 'name' => get_the_title( $shop ), 'url' => (string) get_permalink( $shop ) );
+		}
+
+		if ( is_singular( 'product' ) ) {
+			$trail[] = array( 'name' => get_the_title(), 'url' => (string) get_permalink() );
+		}
+	}
+
 	return $trail;
 }
 
@@ -514,6 +650,74 @@ function enesdogan_service_schema( array $nodes, string $url ): array {
 add_filter( 'enesdogan_schema_nodes', 'enesdogan_service_schema', 10, 2 );
 
 /**
+ * Product schema on WooCommerce product pages.
+ *
+ * The theme's schema graph replaces Rank Math's JSON-LD wholesale (see the
+ * `rank_math/json_ld` filter below), which took Rank Math's own WooCommerce
+ * Product schema down with it. Nothing had replaced it, so product pages
+ * carried no price/availability/image at the schema level at all.
+ */
+function enesdogan_product_schema( array $nodes, string $url ): array {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		return $nodes;
+	}
+
+	$product = function_exists( 'wc_get_product' ) ? wc_get_product( get_the_ID() ) : null;
+
+	if ( ! $product ) {
+		return $nodes;
+	}
+
+	$image_id = $product->get_image_id() ?: enesdogan_share_image_id();
+	$image    = $image_id ? enesdogan_schema_image( (int) $image_id ) : null;
+
+	$data = array(
+		'@type'            => 'Product',
+		'@id'              => enesdogan_schema_id( 'product', $url ),
+		'name'             => $product->get_name(),
+		'description'      => wp_strip_all_tags( (string) $product->get_short_description() ?: (string) $product->get_description() ),
+		'url'              => (string) get_permalink(),
+		'mainEntityOfPage' => array( '@id' => enesdogan_schema_id( 'webpage', $url ) ),
+	);
+
+	if ( $image ) {
+		$data['image'] = $image['url'] ?? $image;
+	}
+
+	$price = (float) $product->get_price();
+
+	if ( $price > 0 ) {
+		$data['offers'] = array(
+			'@type'         => 'Offer',
+			'price'         => $price,
+			'priceCurrency' => get_woocommerce_currency(),
+			'url'           => (string) get_permalink(),
+			'availability'  => $product->is_in_stock() ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+			'seller'        => array( '@id' => enesdogan_schema_id( 'organization' ) ),
+		);
+
+		// A booking product's price is the deposit, not the session price.
+		// Say so, so the Offer is not read as the full cost of the session.
+		$deposit_notes = array(
+			'fr' => 'Arrhes de %s € pour garantir votre date. Le solde est réglé après la séance.',
+			'en' => '€%s deposit to secure your date. The balance is paid after the session.',
+			'tr' => 'Tarihinizi garantilemek için %s € kapora. Bakiye çekimden sonra ödenir.',
+			'es' => 'Depósito de %s € para asegurar tu fecha. El saldo se paga después de la sesión.',
+		);
+		$deposit_lang = function_exists( 'enesdogan_current_language' ) ? enesdogan_current_language() : 'fr';
+
+		if ( has_term( array( 'reservations', 'bookings', 'rezervasyonlar', 'reservas' ), 'product_cat', $product->get_id() ) && isset( $deposit_notes[ $deposit_lang ] ) ) {
+			$data['offers']['description'] = sprintf( $deposit_notes[ $deposit_lang ], number_format_i18n( $price, 0 ) );
+		}
+	}
+
+	$nodes[] = $data;
+
+	return $nodes;
+}
+add_filter( 'enesdogan_schema_nodes', 'enesdogan_product_schema', 10, 2 );
+
+/**
  * FAQPage schema wherever a page carries real questions.
  */
 function enesdogan_faq_schema( array $nodes, string $url ): array {
@@ -521,27 +725,29 @@ function enesdogan_faq_schema( array $nodes, string $url ): array {
 		return $nodes;
 	}
 
-	$rows = get_field( 'page_faq', get_the_ID() );
-
-	if ( ! is_array( $rows ) || empty( $rows ) ) {
-		return $nodes;
-	}
-
+	$rows      = get_field( 'page_faq', get_the_ID() );
 	$questions = array();
 
-	foreach ( $rows as $row ) {
-		$q = trim( (string) ( $row['faq_question'] ?? '' ) );
-		$a = trim( wp_strip_all_tags( (string) ( $row['faq_answer'] ?? '' ) ) );
+	if ( is_array( $rows ) && ! empty( $rows ) ) {
+		foreach ( $rows as $row ) {
+			$q = trim( (string) ( $row['faq_question'] ?? '' ) );
+			$a = trim( wp_strip_all_tags( (string) ( $row['faq_answer'] ?? '' ) ) );
 
-		if ( '' === $q || '' === $a ) {
-			continue;
+			if ( '' === $q || '' === $a ) {
+				continue;
+			}
+
+			$questions[] = array(
+				'@type'          => 'Question',
+				'name'           => $q,
+				'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $a ),
+			);
 		}
-
-		$questions[] = array(
-			'@type'          => 'Question',
-			'name'           => $q,
-			'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $a ),
-		);
+	} elseif ( is_page_template( 'templates/page-faq.php' ) ) {
+		// The dedicated FAQ page keeps its questions as H2/paragraph pairs
+		// directly in post_content rather than the page_faq repeater, so
+		// read the same visible content the template renders via the_content().
+		$questions = enesdogan_faq_schema_from_content( get_post_field( 'post_content', get_the_ID() ) );
 	}
 
 	if ( empty( $questions ) ) {
@@ -559,6 +765,39 @@ function enesdogan_faq_schema( array $nodes, string $url ): array {
 add_filter( 'enesdogan_schema_nodes', 'enesdogan_faq_schema', 10, 2 );
 
 /**
+ * Extract Question/Answer pairs from raw <h2>question</h2><p>answer</p>
+ * content — the exact structure the FAQ page template already renders.
+ *
+ * @return array<int,array<string,mixed>>
+ */
+function enesdogan_faq_schema_from_content( string $content ): array {
+	if ( ! preg_match_all( '/<h2[^>]*>(.*?)<\/h2>(.*?)(?=<h2|$)/is', $content, $matches, PREG_SET_ORDER ) ) {
+		return array();
+	}
+
+	$questions = array();
+
+	foreach ( $matches as $match ) {
+		$q = trim( wp_strip_all_tags( $match[1] ) );
+
+		preg_match_all( '/<p[^>]*>(.*?)<\/p>/is', $match[2], $paragraphs );
+		$a = trim( implode( ' ', array_map( 'wp_strip_all_tags', $paragraphs[1] ) ) );
+
+		if ( '' === $q || '' === $a ) {
+			continue;
+		}
+
+		$questions[] = array(
+			'@type'          => 'Question',
+			'name'           => $q,
+			'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $a ),
+		);
+	}
+
+	return $questions;
+}
+
+/**
  * Article schema on journal posts.
  */
 function enesdogan_article_schema( array $nodes, string $url ): array {
@@ -572,11 +811,13 @@ function enesdogan_article_schema( array $nodes, string $url ): array {
 	$data = array(
 		'@type'            => 'Article',
 		'@id'              => enesdogan_schema_id( 'article', $url ),
-		'headline'         => wp_html_excerpt( get_the_title(), 110, '' ),
+		'headline'         => html_entity_decode( wp_html_excerpt( get_the_title(), 110, '' ), ENT_QUOTES, 'UTF-8' ),
 		'description'      => enesdogan_meta_description(),
 		'datePublished'    => get_the_date( 'c' ),
 		'dateModified'     => get_the_modified_date( 'c' ),
-		'inLanguage'       => get_locale(),
+		// get_locale() answers fr_FR, which is not valid BCP-47. WebSite and
+		// WebPage already use the language attribute; Article had been the odd one.
+		'inLanguage'       => get_bloginfo( 'language' ),
 		'mainEntityOfPage' => array( '@id' => enesdogan_schema_id( 'webpage', $url ) ),
 		'isPartOf'         => array( '@id' => enesdogan_schema_id( 'webpage', $url ) ),
 		// References, not inline copies — the person and studio live in the graph.
@@ -615,3 +856,161 @@ function enesdogan_sitemap_images( array $entry, $post ): array {
 	return $entry;
 }
 add_filter( 'wp_sitemaps_posts_entry', 'enesdogan_sitemap_images', 10, 2 );
+
+/**
+ * Remove Rank Math's frontend meta description and OpenGraph/Twitter output.
+ *
+ * The theme's own enesdogan_meta_tags() already prints description, OG and
+ * Twitter tags (with the correct ACF/featured-image fallback for og:image /
+ * twitter:image, which Rank Math's own output does not have). Both systems
+ * printing at once produced duplicate description/OG/Twitter tags on every
+ * page. Rank Math's canonical and robots output are deliberately left alone:
+ * Rank Math unhooks WP core's default rel_canonical() and clears all
+ * wp_robots filters unconditionally, and the theme's own canonical helper
+ * explicitly does not cover singular views (see enesdogan_canonical() above)
+ * — removing Rank Math's canonical/robots output here would delete those
+ * tags site-wide with no fallback.
+ */
+function enesdogan_remove_rankmath_duplicate_meta(): void {
+	if ( empty( $GLOBALS['wp_filter']['rank_math/head'] ) ) {
+		return;
+	}
+
+	foreach ( $GLOBALS['wp_filter']['rank_math/head']->callbacks as $priority => $callbacks ) {
+		foreach ( $callbacks as $cb ) {
+			$function = $cb['function'];
+
+			if ( ! is_array( $function ) || ! is_object( $function[0] ) ) {
+				continue;
+			}
+
+			$class  = get_class( $function[0] );
+			$method = $function[1];
+
+			if ( 'RankMath\Frontend\Head' === $class && 'metadesc' === $method ) {
+				remove_action( 'rank_math/head', $function, $priority );
+			}
+
+			if ( is_a( $function[0], 'RankMath\OpenGraph\OpenGraph' ) && 'output_tags' === $method ) {
+				remove_action( 'rank_math/head', $function, $priority );
+			}
+		}
+	}
+}
+add_action( 'wp_head', 'enesdogan_remove_rankmath_duplicate_meta', 0 );
+
+/**
+ * Exclude the WooCommerce cart/checkout/my-account pages (all languages)
+ * from Rank Math's XML sitemap. These pages are already noindex (cart,
+ * my-account) or redirect when the cart is empty (checkout) — see
+ * enesdogan_robots() above — but Rank Math's own sitemap generator checks
+ * its own indexability state, not the runtime wp_robots filter output, so
+ * it had no way to know these should be excluded. Post IDs are resolved
+ * dynamically via wc_get_page_id() + pll_get_post_translations() rather
+ * than hardcoded, so this keeps working if the pages are ever recreated.
+ */
+function enesdogan_exclude_woocommerce_pages_from_sitemap( $url, $type, $post ) {
+	static $excluded_ids = null;
+
+	if ( 'post' !== $type || ! is_object( $post ) || empty( $post->ID ) ) {
+		return $url;
+	}
+
+	if ( null === $excluded_ids ) {
+		$excluded_ids = array();
+		foreach ( array( 'cart', 'checkout', 'myaccount' ) as $page ) {
+			$id = function_exists( 'wc_get_page_id' ) ? wc_get_page_id( $page ) : 0;
+			if ( $id > 0 ) {
+				$excluded_ids[] = $id;
+				if ( function_exists( 'pll_get_post_translations' ) ) {
+					$excluded_ids = array_merge( $excluded_ids, array_values( pll_get_post_translations( $id ) ) );
+				}
+			}
+		}
+		$excluded_ids = array_unique( array_filter( $excluded_ids ) );
+	}
+
+	return in_array( (int) $post->ID, $excluded_ids, true ) ? false : $url;
+}
+add_filter( 'rank_math/sitemap/entry', 'enesdogan_exclude_woocommerce_pages_from_sitemap', 10, 3 );
+
+/**
+ * Enable Rank Math's Local SEO location sitemap (locations.kml / local-sitemap.xml).
+ *
+ * RankMath\Local_Seo\Local_Seo::location_sitemap() only instantiates the KML_File
+ * class — which registers the locations.kml rewrite rule and sitemap content —
+ * when this filter returns true, in addition to the sitemap module being active
+ * and titles.knowledgegraph_type being "company" (both already true here). No
+ * code anywhere added this filter, so the feature never actually routed; it only
+ * appeared to work because of a long-stale cached copy of the sitemap files.
+ */
+add_filter( 'rank_math/sitemap/locations', '__return_true' );
+
+/**
+ * Category archives whose only members are Media Library attachments have
+ * no real editorial content. This happens because admin-tools.php registers
+ * the `category` taxonomy for the `attachment` post type (to let placeholder
+ * images be tagged/filtered in the Media Library), and WordPress's default
+ * `category` taxonomy is public, so those tagging-only terms get their own
+ * public, indexable archive URL even though no post ever uses them.
+ *
+ * Noindex is applied via Rank Math's own `rank_math/frontend/robots` filter
+ * rather than the wp_robots filter enesdogan_robots() above uses, because
+ * Rank Math's Head class calls remove_all_filters('wp_robots') unconditionally
+ * on every request, so a wp_robots hook here would never actually run.
+ */
+function enesdogan_is_attachment_only_category(): bool {
+	if ( ! is_category() ) {
+		return false;
+	}
+
+	$term = get_queried_object();
+
+	if ( ! $term instanceof WP_Term ) {
+		return false;
+	}
+
+	static $cache = array();
+
+	if ( array_key_exists( $term->term_id, $cache ) ) {
+		return $cache[ $term->term_id ];
+	}
+
+	$real_posts = get_posts( array(
+		'category'       => $term->term_id,
+		'post_type'      => 'post',
+		'post_status'    => 'publish',
+		'posts_per_page' => 1,
+		'fields'         => 'ids',
+	) );
+
+	$cache[ $term->term_id ] = empty( $real_posts );
+
+	return $cache[ $term->term_id ];
+}
+
+function enesdogan_noindex_attachment_only_category( $robots ) {
+	if ( enesdogan_is_attachment_only_category() ) {
+		$robots['index'] = 'noindex';
+	}
+
+	return $robots;
+}
+add_filter( 'rank_math/frontend/robots', 'enesdogan_noindex_attachment_only_category' );
+
+function enesdogan_exclude_attachment_only_category_from_sitemap( $url, $type, $term ) {
+	if ( 'term' !== $type || ! $term instanceof WP_Term || 'category' !== $term->taxonomy ) {
+		return $url;
+	}
+
+	$real_posts = get_posts( array(
+		'category'       => $term->term_id,
+		'post_type'      => 'post',
+		'post_status'    => 'publish',
+		'posts_per_page' => 1,
+		'fields'         => 'ids',
+	) );
+
+	return empty( $real_posts ) ? false : $url;
+}
+add_filter( 'rank_math/sitemap/entry', 'enesdogan_exclude_attachment_only_category_from_sitemap', 10, 3 );

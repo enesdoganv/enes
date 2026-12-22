@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEO Denetimi ve Haftalık Rapor, 16 Kasım 2026</title>
+  <style>
+/* =====================================================
+   GEO Audit Report — Professional PDF Stylesheet
+   Rendered via pandoc → Chrome headless
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ---- Page layout ---- */
+@page {
+  size: A4;
+  margin: 18mm 18mm 22mm 18mm;
+}
+
+@page :first {
+  margin-top: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --navy:    #0f1f3d;
+  --blue:    #1a3a6b;
+  --accent:  #e8472a;
+  --teal:    #0891b2;
+  --success: #059669;
+  --warning: #d97706;
+  --danger:  #dc2626;
+  --info:    #2563eb;
+  --text:    #1e293b;
+  --muted:   #64748b;
+  --light:   #f8fafc;
+  --border:  #e2e8f0;
+  --white:   #ffffff;
+  --critical-bg: #fef2f2;
+  --critical-border: #dc2626;
+  --high-bg: #fff7ed;
+  --high-border: #ea580c;
+  --medium-bg: #fefce8;
+  --medium-border: #ca8a04;
+  --low-bg: #f0fdf4;
+  --low-border: #16a34a;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--white);
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Cover section (first H1) ---- */
+#cover-section {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #1e4d8c 100%);
+  color: var(--white);
+  padding: 52px 48px 44px;
+  margin: 0;
+  page-break-after: always;
+  position: relative;
+  min-height: 240px;
+}
+
+#cover-section .cover-eyebrow {
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin: 0 0 10px;
+}
+
+#cover-section h1 {
+  font-size: 26pt;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--white);
+  border: none;
+  padding: 0;
+  background: none;
+  letter-spacing: -0.5px;
+}
+
+#cover-section .cover-domain {
+  font-size: 11pt;
+  color: rgba(255,255,255,0.7);
+  margin: 0 0 32px;
+  font-weight: 400;
+}
+
+.cover-meta-grid {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.18);
+}
+
+.cover-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cover-meta-item .label {
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+.cover-meta-item .value {
+  font-size: 10pt;
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+}
+
+/* Score badge on cover */
+.geo-score-badge {
+  position: absolute;
+  top: 44px;
+  right: 48px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.1);
+  border: 3px solid rgba(255,255,255,0.25);
+}
+
+.geo-score-badge .score-number {
+  font-size: 30pt;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--white);
+}
+
+.geo-score-badge .score-denom {
+  font-size: 9pt;
+  color: rgba(255,255,255,0.6);
+  line-height: 1;
+}
+
+.geo-score-badge .score-label {
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  color: rgba(255,255,255,0.75);
+}
+
+/* ---- Content area ---- */
+#content {
+  padding: 0;
+}
+
+/* ---- Headings ---- */
+h1 {
+  font-size: 18pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 28px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2.5px solid var(--navy);
+  page-break-after: avoid;
+  letter-spacing: -0.3px;
+}
+
+h2 {
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--navy);
+  margin: 28px 0 14px;
+  padding: 9px 14px 8px;
+  border-radius: 4px;
+  page-break-after: avoid;
+  letter-spacing: -0.1px;
+}
+
+h3 {
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 22px 0 10px;
+  padding-left: 10px;
+  border-left: 3px solid var(--teal);
+  page-break-after: avoid;
+}
+
+h4 {
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 16px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  page-break-after: avoid;
+}
+
+/* ---- Score overview block (after main h1) ---- */
+blockquote {
+  background: var(--light);
+  border-left: 4px solid var(--teal);
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-radius: 0 6px 6px 0;
+  font-style: normal;
+  color: var(--text);
+}
+
+blockquote p {
+  margin: 0;
+}
+
+/* ---- Tables ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 20px;
+  font-size: 9pt;
+  page-break-inside: avoid;
+}
+
+thead tr {
+  background: var(--navy);
+  color: var(--white);
+}
+
+thead th {
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(odd) {
+  background: var(--white);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--light);
+}
+
+tbody tr:hover {
+  background: #eef2ff;
+}
+
+td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+/* Score color coding applied by JS */
+td.score-excellent { color: var(--success); font-weight: 600; }
+td.score-good      { color: #0369a1;        font-weight: 600; }
+td.score-fair      { color: var(--warning); font-weight: 600; }
+td.score-poor      { color: #ea580c;        font-weight: 600; }
+td.score-critical  { color: var(--danger);  font-weight: 600; }
+
+tr.score-excellent td:first-child { border-left: 3px solid var(--success); }
+tr.score-good      td:first-child { border-left: 3px solid #0369a1; }
+tr.score-fair      td:first-child { border-left: 3px solid var(--warning); }
+tr.score-poor      td:first-child { border-left: 3px solid #ea580c; }
+tr.score-critical  td:first-child { border-left: 3px solid var(--danger); }
+
+/* Last row (total) styling */
+tbody tr:last-child td {
+  font-weight: 700;
+  background: #eff6ff;
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+}
+
+/* ---- Paragraphs ---- */
+p {
+  margin: 0 0 10px;
+  orphans: 3;
+  widows: 3;
+}
+
+/* ---- Lists ---- */
+ul, ol {
+  margin: 8px 0 12px;
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+
+/* ---- Severity-tagged headings (### 1. Critical Issue...) ---- */
+h3 .severity-critical {
+  display: inline-block;
+  background: var(--critical-border);
+  color: var(--white);
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Finding blocks — styled paragraphs after h3s that contain severity keywords */
+.finding-critical {
+  border-left: 4px solid var(--critical-border);
+  background: var(--critical-bg);
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+  border-radius: 0 4px 4px 0;
+}
+
+.finding-high {
+  border-left: 4px solid var(--high-border);
+  background: var(--high-bg);
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+  border-radius: 0 4px 4px 0;
+}
+
+.finding-medium {
+  border-left: 4px solid var(--medium-border);
+  background: var(--medium-bg);
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+  border-radius: 0 4px 4px 0;
+}
+
+.finding-low {
+  border-left: 4px solid var(--low-border);
+  background: var(--low-bg);
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+  border-radius: 0 4px 4px 0;
+}
+
+/* ---- Code blocks ---- */
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 8pt;
+  line-height: 1.6;
+  overflow-x: auto;
+  page-break-inside: avoid;
+  margin: 12px 0;
+}
+
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 8.5pt;
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: #be185d;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* ---- Horizontal rule ---- */
+hr {
+  border: none;
+  border-top: 1.5px solid var(--border);
+  margin: 24px 0;
+}
+
+/* ---- Strong / Em ---- */
+strong { font-weight: 600; color: var(--text); }
+em     { color: var(--muted); }
+
+/* ---- Page breaks ---- */
+h2 { page-break-before: auto; }
+h2.section-break { page-break-before: always; }
+
+/* ---- Quick wins section special styling ---- */
+.quick-wins-table td:first-child {
+  font-weight: 500;
+  max-width: 340px;
+}
+
+/* ---- Footer ---- */
+@page {
+  @bottom-center {
+    content: "Enes Dogan Photography · GEO Denetimi + Haftalık Rapor · 16 Kasım 2026";
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    color: #94a3b8;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    color: #94a3b8;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- COVER SECTION -->
+<div id="cover-section">
+  <p class="cover-eyebrow">GEO Denetimi + Haftalık SEO/GEO Raporu</p>
+  <h1>Enes Dogan Photography</h1>
+  <p class="cover-domain">www.enesdoganphotography.com</p>
+
+  <div class="geo-score-badge">
+    <span class="score-number">59</span>
+    <span class="score-denom">/100</span>
+    <span class="score-label">Zayıf</span>
+  </div>
+
+  <div class="cover-meta-grid">
+    <div class="cover-meta-item">
+      <span class="label">Denetim tarihi</span>
+      <span class="value">16 Kasım 2026</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="label">İşletme türü</span>
+      <span class="value">Hizmet ve yerel işletme (Paris fotoğrafçısı)</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="label">Konum</span>
+      <span class="value">Paris</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="label">Platform</span>
+      <span class="value">WordPress · LiteSpeed · Polylang (FR/EN/TR/ES)</span>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT BODY -->
+<div id="content">
+<h1>GEO Denetim Raporu: Enes Dogan Photography</h1>
+<p><strong>Denetim tarihi:</strong> 16 Kasım 2026
+<strong>URL:</strong> https://www.enesdoganphotography.com/
+<strong>İşletme türü:</strong> Hizmet ve yerel işletme karması (Paris'te fotoğrafçı; B2C çekimler, B2B ticari işler)
+<strong>İncelenen sayfa:</strong> 23 Eki ile aynı 50 sayfalık örneklem (AI alıntılanabilirlik, içerik) + tüm site haritası, 336 sayfa (şema, hreflang, canonical, teknik)
+<strong>Önceki raporlar:</strong> 9 Eyl 62 · 17 Eyl 54 · 7 Eki 55 · 23 Eki 57 (<code>GEO-AUDIT-REPORT-2026-10-23.md</code>)
+<strong>Ham ajan raporları:</strong> <code>.seo-system/geo-2026-11-16/ajan-*.md</code>, ham veri <code>ham-veri-ahrefs-gsc-ga4.md</code></p>
+<p><strong>Yöntem:</strong>
+- 5 uzman ajan (AI görünürlük, platform, teknik, içerik, şema) aynı veriyi okudu; her biri kendi alanını 23 Eki ölçütüyle yeniden puanladı.
+- Ahrefs Site Audit (16 Kas taraması), Search Console ve GA4 canlı okundu. Google hesabı iki yerde de görsel olarak doğrulandı: <code>enesdgn1995@gmail.com</code>.
+- Sitede, sunucuda ve hiçbir hesapta bir şey değiştirilmedi.
+- Her bulgu DOĞRULANDI / GÜÇLÜ OLASILIK / HİPOTEZ / VERİ GEREKLİ ile etiketli.</p>
+<hr />
+<h2>Yönetici özeti</h2>
+<p><strong>Genel GEO skoru: 59/100 (Zayıf).</strong> 23 Eki'de 57'ydi, fark <strong>+2</strong>. Bu iç bir puandır, müşteri getirip getirmediğini ölçmez.</p>
+<p><strong>Gerçek dünyada olanlar (puandan bağımsız):</strong>
+- ChatGPT testi (5 Kas, 21 soru, tek deneme): 20 hizmet sorusunun 4'ünde Enes görünüyor, <strong>%20, 22-23 Ekim ile aynı</strong>. Teklif kümesi 0/5'ten 3/5'e çıktı; FR çift, FR aile, FR hamilelik ve TR hamilelik çıkmadı.
+- GA4 "AI Assistant" haftalık oturum: 3, 6, <strong>13</strong>, 10, <strong>5</strong> (12 Eki'den 9 Kas'a). llms güncellemesinden sonraki hafta zirve, sonra düşüş. Sayılar çok küçük, eğilim demek için erken.
+- Search Console: gösterim 4-5 kat artmış (142 → 683 haftalık), tıklama yatay (10-28). Artan gösterimin çoğu ortalama 13-60. konumda, yani ikinci sayfada.</p>
+<p><strong>Güçlü olanlar:</strong> Teknik altyapı (87), şema (87), hreflang (336/336 temiz), sağlık puanı Ahrefs'te 100, özel numara hiçbir yerde yok.</p>
+<p><strong>Skoru aşağıda tutanlar:</strong>
+- <strong>Marka otoritesi 20 ve kıpırdamıyor.</strong> Site dışında Enes'i doğrulayan kaynak yok: Wikipedia yok, YouTube yok, Wikidata 71 gündür aynı.
+- <strong>Yer tutucu görseller.</strong> 11 sayfada içeriğin yarısından fazlası yer tutucu galeri; yayımlı 66 kaydın öne çıkan görseli yer tutucu.
+- <strong>Hizmet sayfalarında bayat tarih.</strong> 33 sayfa <code>dateModified</code> 27 Ağu'da duruyor.</p>
+<h3>Skor tablosu</h3>
+<table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Skor</th>
+<th>Ağırlık</th>
+<th>Ağırlıklı</th>
+<th>23 Eki</th>
+<th>Fark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI alıntılanabilirlik</td>
+<td>59/100</td>
+<td>%25</td>
+<td>14,75</td>
+<td>59</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Marka otoritesi</td>
+<td>20/100</td>
+<td>%20</td>
+<td>4,00</td>
+<td>20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>İçerik E-E-A-T</td>
+<td>60/100</td>
+<td>%20</td>
+<td>12,00</td>
+<td>51</td>
+<td><strong>+9</strong></td>
+</tr>
+<tr>
+<td>Teknik GEO</td>
+<td>87/100</td>
+<td>%15</td>
+<td>13,05</td>
+<td>88</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>Şema ve yapılandırılmış veri</td>
+<td>87/100</td>
+<td>%10</td>
+<td>8,70</td>
+<td>87</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Platform optimizasyonu</td>
+<td>67/100</td>
+<td>%10</td>
+<td>6,70</td>
+<td>64</td>
+<td>+3</td>
+</tr>
+<tr>
+<td><strong>Genel GEO skoru</strong></td>
+<td></td>
+<td></td>
+<td><strong>59,2/100</strong></td>
+<td>57,3</td>
+<td><strong>+1,9</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Skor kaynağı yalnızca E-E-A-T (yorum sayfası 4 dilde) ve platform; diğer kategoriler yerinde. Alıntılanabilirlikte ham fark +0,07, ±3 gürültü içinde. <strong>Yöntem notu:</strong> 23 Eki puanlama betiği saklanmamıştı; yeni betik 7 Eki, 23 Eki ve bugünün HTML'ine aynı biçimde uygulandı. Farklar güvenilir, mutlak değerler değil.</p>
+<hr />
+<h2>Kritik sorunlar</h2>
+<p><strong>Kritik bulgu yok.</strong> robots.txt AI tarayıcılarına açık (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended dahil), sitede domain noindex yok, 5xx yok, şema ve SSR tam. (DOĞRULANDI)</p>
+<h2>Yüksek öncelik</h2>
+<p><strong>Y1. Marka otoritesi: sitenin kim olduğunu doğrulayan dış kaynak yok.</strong> (DOĞRULANDI)
+- Wikidata Q141293948 6 Eyl'den beri değişmedi (P2671 ve P1454 eksik); Wikipedia kaydı yok; YouTube'da 3 handle de 404; LinkedIn ve Reddit doğrulanamadı (403).
+- eventsinparis rehberi hâlâ 5 isim, Enes yok. parse.gl'de görünen ~28 markada Enes yok (sayfa kırpık geldi).
+- Etki: ChatGPT arama cevaplarını dış kaynaklarla çapraz doğruluyor (HİPOTEZ); marka sorgusu kaybı (Eyl 2026) bu tabloyla uyumlu.</p>
+<p><strong>Y2. Yer tutucu görseller: galerilerde gerçek kanıt eksik.</strong> (DOĞRULANDI)
+- <code>_enesdogan_placeholder</code> 118 ek; öne çıkan görseli yer tutucu olan yayımlı kayıt 66; taranan 74 sayfada yer tutucu içeren 47 sayfa; %50'den fazlası yer tutucu 11 sayfa (düğün 3 dil, aile, elopement vb.).
+- İyi haber: aynı 50 sayfada yer tutucu 286 → 193 (-%33), gerçek çekimler işe yarıyor.
+- <strong>Yeni sorun:</strong> 8 Kas aile fiyatı yazıları (4 dil) 3/3 yer tutucu görselle çıkıyor, gövdede ise birinci şahıs deneyim iddiası var. Bu iddiaların gerçek çekimlere dayanıp dayanmadığını Enes teyit etmeli (VERİ GEREKLİ); dayanmıyorsa uydurma içerik kuralımız gereği düzeltilmeli.</p>
+<p><strong>Y3. Hizmet sayfalarında bayat <code>dateModified</code>.</strong> (DOĞRULANDI, PGY #69)
+- 69 Service sayfasının 33'ü <code>2026-08-27</code>; sitemap <code>lastmod</code> aynı eski tarihte. İçerik 21-22 Eki'de büyüdü, tarih güncellenmedi. Ana sayfa FR <code>dateModified</code> 25 Ağu.
+- Kural: tarih yalnızca içerik gerçekten değiştiyse güncellenir, sahte tazelik yok.</p>
+<p><strong>Y4. Teklif sayfalarında (4 dil) tanım cümlesi ve fiyat yok.</strong> (DOĞRULANDI)
+- "Cet article" göndermesi duruyor. Müşterilerin çoğu sürpriz teklif için geldiği için en çok alıntılanması gereken sayfa bu.</p>
+<h2>Orta öncelik</h2>
+<p><strong>O1. Çelişen süre ve ödeme ifadeleri hâlâ var.</strong> (DOĞRULANDI)
+- <code>/prestations/</code> ve <code>/en/sessions/</code> "24 à 48h", <code>/faq/</code> "toujours 48 heures"; "10 jours ouvrés" (3 dil); ES "depósito", EN "deposit retained"; stüdyo yazısında teklif "24 h". Sabit rakamlar: yanıt 24 saat, teklif 48 saat, teslim 10 gün / 4 hafta.
+- Kapananlar: "bakiye çekim günü" çelişkisi (4 dil), TR ana sayfa "bir hafta" → "yaklaşık 10 gün".</p>
+<p><strong>O2. Mağaza arşivi (4 sayfa) şemada ana sayfa gibi görünüyor ve iki BreadcrumbList var.</strong> (DOĞRULANDI) <code>/boutique/</code>, <code>/en/shop/</code>, <code>/es/shop/</code>, <code>/tr/shop/</code>: WebPage <code>@id</code> ve <code>url</code> ana sayfanınki.</p>
+<p><strong>O3. Önbellek ısıtıcısı sonrası miss oranı yüksek.</strong> (DOĞRULANDI/GÜÇLÜ OLASILIK)
+- Isıtıcı 03:00 UTC'de 1344/1344 sayfayı 200 ile bitiriyor; 12 saat sonra 25 URL'lik varyant testinde ~yarısı miss (23 Eki'de 25/25 hit'ti, bugün 13/25). Nedeni VERİ GEREKLİ.
+- Ahrefs "Slow page 144" ve TTFB "çok yavaş 172 URL" ile uyumlu: 335 sitemap URL'sinde ısıtıcıda olmayan varyantla ortanca TTFB 1,04 sn.</p>
+<p><strong>O4. Kimlik sinyalleri bulanık.</strong> (DOĞRULANDI)
+- Person ve işletme <code>sameAs</code> listelerinde 6 ortak hesap; <code>#organization</code> url'si dile göre 4 değer; Person görseli silüet; jobTitle "Photographe de mariage" (H1 "couple et famille"); Hakkımda <code>WebPage</code>; <code>foundingDate</code>, <code>identifier</code>, <code>hasMap</code> yok.</p>
+<p><strong>O5. llms dosyaları eksik ve bayat.</strong> (DOĞRULANDI) <code>llms-full.txt</code> 22 Eki'den kalma, 3 boks yazısını içermiyor; iletişim/kimlik bölümü yok. <strong>Not:</strong> Google llms.txt'yi yok sayıyor (resmi belge); ChatGPT/Perplexity/Copilot'a faydası kanıtsız (HİPOTEZ). Düşük maliyetli ama etkisi belirsiz.</p>
+<p><strong>O6. Temehau boks yazısında boksör rızası.</strong> (VERİ GEREKLİ) Yalnız organizatörün yayın rızası yazılı.</p>
+<h2>Düşük öncelik</h2>
+<ul>
+<li>95 sayfada JSON-LD içinde HTML entity (<code>&amp;#8217;</code> vb.; 84'ü TR). Zengin sonuç hatası değil, AI ayrıştırıcıda metin bozuk görünür.</li>
+<li>speakable seçicisi 271/336 sayfada DOM'da yok (zararsız, Google yalnızca haber yayıncılarına destekliyor).</li>
+<li>5 EN yazıda görünür SSS şemaya girmemiş (başlık "Frequently asked").</li>
+<li><code>/en/faq/</code> Fransızca <code>/faq/</code>'ye gidiyor; <code>/opt-out-preferences/</code> 302; KML sitemap hâlâ indekste.</li>
+<li>Teslim galeri adresleri tahmin edilebilir müşteri adı taşıyor (noindex'li, 14 sayfa).</li>
+<li>Ahrefs: meta açıklama kısa 33, uzun 18, eksik 3; OG eksik 8; CSS büyük 3. (Meta denetimi 11 Eki: kısa açıklamaları uzatmak ~0 etki.)</li>
+<li>Rank Math 1.0.282 çıkmış; güncellenince blog liste canonical'ını yeniden kontrol et (şu an doğru).</li>
+<li>Mentions légales eksik; Oberkampf yazısı "un an plus tard" (9 Nis tarihli).</li>
+</ul>
+<hr />
+<h2>Ahrefs bulgularının doğrulaması</h2>
+<table>
+<thead>
+<tr>
+<th>Ahrefs bulgusu</th>
+<th>Sonuç</th>
+<th>Kanıt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sağlık puanı 100</td>
+<td>Doğru ama dar ölçüt (yalnız URL hataları)</td>
+<td>4XX 0, 3XX 1</td>
+</tr>
+<tr>
+<td>AI Discoverability 84 (Machine readability 49)</td>
+<td>Skorun düşük kısmı büyük ölçüde yanlış alarm</td>
+<td>Aşağıdaki üç madde</td>
+</tr>
+<tr>
+<td>"Article schema eksik 15/168"</td>
+<td><strong>Çürütüldü.</strong> 171 yazının 171'inde Article var; 15 sayfa büyük olasılıkla yasal/SSS/fiyat sayfaları. Article eklenmemeli</td>
+<td>Şema ajanı</td>
+</tr>
+<tr>
+<td>"ItemList eksik 4/4 kategori"</td>
+<td>Doğru ama düşük etki; hangi 4 sayfa olduğu VERİ GEREKLİ</td>
+<td>Şema ajanı</td>
+</tr>
+<tr>
+<td>"Organization eksik/tam değil 2/2"</td>
+<td>Büyük olasılıkla yanlış alarm: tür <code>ProfessionalService</code>; <code>foundingDate</code>, <code>identifier</code>, <code>hasMap</code> eklenebilir</td>
+<td>Şema ajanı</td>
+</tr>
+<tr>
+<td>"Slow server response for AI crawlers 18/358"</td>
+<td>Ajan doğrulayamadı; 50 sayfanın 30'u miss, miss ortalaması 1,38 sn, hit 0,56 sn</td>
+<td>AI görünürlük ajanı</td>
+</tr>
+<tr>
+<td>"Noindex 4 sayfa"</td>
+<td>Sitemap'te 0 noindex; kasıtlı noindex'ler (yasal 14, portfolio-sport, portfolio-agences, teslim galerileri); 4 URL'nin hangisi olduğu VERİ GEREKLİ</td>
+<td>Teknik ajan</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Kategori derinlemesine</h2>
+<h3>AI alıntılanabilirlik (59/100, fark 0)</h3>
+<ul>
+<li>50 sayfanın 23'ünün metni değişmiş ama değişikliklerin neredeyse tamamı yorum bloğu eklemek; bu bloklar skoru kıpırdatmıyor.</li>
+<li>Düzelenler: <code>/en/couple-photoshoot-cost-paris/</code> "balance is paid after the session", TR ana sayfa "yaklaşık 10 gün", <code>/en/reviews/</code> ve <code>/avis-clients/</code> yayında (17 Google yorumu, 5,0).</li>
+<li>Yeni içerik: 8 Kas'tan beri yazı yok; 3 boks yazısı ham ~50-55, 4 dilli aile fiyat yazıları ~71-76.</li>
+<li>Robots erişimi 100, llms dosyaları 85.</li>
+</ul>
+<h3>Marka otoritesi (20/100, fark 0)</h3>
+<ul>
+<li>Bkz. Y1. 5 Kas ChatGPT marka sorusu doğru yanıtlandı (adres, telefon, "5 (17)" Google puanı, çift çekimi 250 €'dan): bu bilgi Google İşletme Profili kaydından geliyor, site dışı doğrulama değil.</li>
+<li>Ahrefs Brand Radar: 4 AI yanıtı (ChatGPT 2, Gemini 1, Google AI Overviews 1; Perplexity, Copilot, AI Mode 0). Ahrefs DR 0, 365 geri bağlantı (346'sı nofollow, hiçbiri UR 10 üstü).</li>
+</ul>
+<h3>İçerik E-E-A-T (60/100, +9)</h3>
+<ul>
+<li>Deneyim 15→17, Uzmanlık 14→15, Otorite 6→10, Güven 16→18.</li>
+<li>+4 otorite yorum sayfasından: 74 sayfanın hepsinden menüyle erişiliyor, "doğrulanmamış" notu dürüst, Review şeması bilerek yok. Hakkımda "Témoignages" altında hâlâ 4 sıfat var, yorum sayfasına bağlanmıyor.</li>
+<li>Temehau boks yazısı (FR/EN): ses 38,3 ve 36,8 / 1000 kelime (iyi yazı 18), 7 gerçek foto, ekipman ayrıntısı.</li>
+<li>Yapay zekâ izi: 0 klişe kelime, 0 uzun tire; "Réponse courte" kalıbı aile yazılarında sürüyor.</li>
+</ul>
+<h3>Teknik GEO (87/100, -1)</h3>
+<ul>
+<li>Core Web Vitals riski 75→70, yanıt/durum 75→65; güvenlik 90, mobil 95, SSR 95.</li>
+<li><code>/en/</code>, <code>/tr/</code>, <code>/es/</code> ve blog listeleri HIT 0,12-0,23 sn; kök sayfa 1,0-1,25 sn (bilinen kısıt, Polylang <code>browser</code> tekrar denenmemeli).</li>
+<li>Blog canonical (4 dil x 5 sayfa) doğru. Hreflang 332 sayfada 5 giriş, 3 boks yazısında 4 (ES çevirisi yok, kasıtlı). HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy tam; CSP yok.</li>
+</ul>
+<h3>Şema (87/100, 0)</h3>
+<ul>
+<li>336/336 geçerli JSON-LD, tek <code>@graph</code>, çözülmeyen <code>@id</code> referansı 0, breadcrumb 332 sayfada, WebSite+SearchAction 336/336.</li>
+<li><strong>Blog FAQ şeması geldi (PGY #74):</strong> 171 yazının 134'ünde; tüm sitede 191 sayfa, 889 soru, 889'u görünür metinle aynı. Google bu siteye FAQ zengin sonucu göstermez (2023 kısıtı); kazanç AI okunabilirliği (HİPOTEZ).</li>
+<li>Yorum sayfalarında Review/AggregateRating yok: Google'ın kendi kendini değerlendiren yorum kuralı açısından risk yok. <strong>Eklenmemeli.</strong></li>
+<li>Ürün şeması geçerli (28 ürün); <code>priceValidUntil</code> ve <code>hasMerchantReturnPolicy</code> yok, bilerek.</li>
+</ul>
+<h3>Platform optimizasyonu (67/100, +3)</h3>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>23 Eki</th>
+<th>16 Kas</th>
+<th>Fark</th>
+<th>Not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google AIO / AI Mode</td>
+<td>68</td>
+<td>70</td>
+<td>+2</td>
+<td>llms puan getirmedi</td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td>73</td>
+<td>78</td>
+<td>+5</td>
+<td>En güçlü; test görünürlüğü %20</td>
+</tr>
+<tr>
+<td>Perplexity</td>
+<td>60</td>
+<td>64</td>
+<td>+4</td>
+<td>Gerçek yanıt testi yapılmadı</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td>53</td>
+<td>55</td>
+<td>+2</td>
+<td>En zayıf: YouTube yok</td>
+</tr>
+<tr>
+<td>Bing Copilot</td>
+<td>67</td>
+<td>68</td>
+<td>+1</td>
+<td>Bing Webmaster doğrulaması VERİ GEREKLİ</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Bu hafta yapılabilecekler (hepsi onay gerektirir, hiçbiri yapılmadı)</h2>
+<ol>
+<li><strong>Teklif sayfalarına (4 dil) tek cümlelik tanım ve fiyat bloğu</strong> (Y4): müşterilerin çoğu bu sayfadan geliyor.</li>
+<li><strong>Çelişen süre ifadelerini hizala</strong> (O1): 24/48 saat, "10 jours ouvrés", ES "depósito", EN "deposit retained". Dört dilde birlikte.</li>
+<li><strong>Hizmet sayfası <code>dateModified</code>'ı</strong> yalnızca içeriği gerçekten değişen sayfalar için gerçek tarihe çek (Y3).</li>
+<li><strong>8 Kas aile fiyatı yazılarındaki birinci şahıs iddialarını Enes ile gözden geçir</strong>, yer tutucu görselleri gerçek fotoğrafla değiştir (Y2).</li>
+<li><strong>Mağaza sayfası şema kimliğini düzelt</strong> (O2), JSON-LD entity temizliği (95 sayfa).</li>
+</ol>
+<h2>30 günlük plan</h2>
+<h3>1. hafta: Doğruluk</h3>
+<ul>
+<li>[ ] 8 Kas aile yazıları: iddiaları teyit et, yer tutucu görselleri değiştir</li>
+<li>[ ] Çelişen süre/ödeme ifadelerini 4 dilde hizala</li>
+<li>[ ] <code>/en/faq/</code> yönlendirmesi, <code>/opt-out-preferences/</code> 302</li>
+</ul>
+<h3>2. hafta: Tazelik ve kimlik</h3>
+<ul>
+<li>[ ] Hizmet sayfası <code>dateModified</code> (gerçek değişiklik tarihi)</li>
+<li>[ ] Person görseli (gerçek portre), jobTitle, Hakkımda <code>ProfilePage</code></li>
+<li>[ ] <code>foundingDate</code>, <code>identifier</code> (SIREN), <code>hasMap</code>; Person sameAs ayrımı (Enes kararı)</li>
+</ul>
+<h3>3. hafta: Dış sinyal (Enes'in yapacağı işler)</h3>
+<ul>
+<li>[ ] Wikidata'ya eksik özellikler (P2671, P1454) ve kaynak</li>
+<li>[ ] YouTube kanalı (3 handle 404): kısa gerçek çekim videosu</li>
+<li>[ ] Google İşletme Profili gönderileri ve gerçek fotoğraflar</li>
+<li>[ ] eventsinparis gibi rehberlere dizin başvurusu</li>
+</ul>
+<h3>4. hafta: Ölçüm</h3>
+<ul>
+<li>[ ] ChatGPT testini 4 tekrarla yinele (teklif FR/EN/TR/ES, çift FR/TR, aile FR, hamilelik FR/TR)</li>
+<li>[ ] Bing Webmaster doğrulaması ve IndexNow anahtar dosyası kontrolü</li>
+<li>[ ] Ahrefs'ten noindex (4) ve ItemList (4) URL listesini dışa aktar</li>
+<li>[ ] Rank Math 1.0.282 güncellemesinden sonra blog canonical kontrolü</li>
+</ul>
+<h2>Yapılmaması gerekenler</h2>
+<ul>
+<li>Yorum sayfalarına <code>Review</code> / <code>AggregateRating</code> eklemek.</li>
+<li>Yasal, SSS ve fiyat sayfalarına <code>Article</code> eklemek (Ahrefs uyarısını susturmak için bile).</li>
+<li>Hizmet sayfalarının tarihini içerik değişmeden güncellemek.</li>
+<li>Polylang <code>browser</code> ayarını kapatarak ana sayfa önbelleğini "çözmeye" çalışmak (2026-08-28'de ispatlandı).</li>
+</ul>
+<hr />
+<h2>Veri sınırları</h2>
+<ul>
+<li>ChatGPT testi tek deneme; 23 Eki'de aynı sorular tekrarlandığında sonuç değişti. Yüzdeler ± yüksek.</li>
+<li>GA4 AI haftalık oturumları 3-13 arası; haftalık değişim gürültü olabilir.</li>
+<li>Ahrefs verisi: küçük sitede organik anahtar kelime ve trafik tahmini 0, GSC ile karşılaştırılamaz.</li>
+<li>WebSearch yalnız ABD dizinini gördü; <code>site:</code> ve marka sorguları siteyi döndürmedi, "dizinde yok" diye yorumlanmadı.</li>
+<li>Bing Webmaster, Reddit, LinkedIn, GBP yorum sayısı (sayfa 17 yazıyor, 23 Eki'de 16'ydı) doğrulanamadı.</li>
+<li>Rich Results Test çalıştırılmadı; şema doğrulaması yerel ayrıştırmayla yapıldı.</li>
+<li>Taranan: AI görünürlük ve içerik için 50 sayfa, şema/teknik için 336 sayfa; kalan ~290 sayfanın içeriği okunmadı.</li>
+</ul>
+<h2>Ek: Taranan örneklem</h2>
+<p>23 Eki <code>urls.txt</code> listesindeki aynı 50 sayfa; liste <code>.seo-system/geo-2026-11-16/urls.txt</code> içinde. Sayfa bazında puanlar <code>ajan-ai-gorunurluk.md</code> ve <code>ajan-icerik.md</code> içinde.</p>
+<div style="page-break-before:always"></div>
+
+<h1>Haftalık SEO, GEO ve Arama Motorları Raporu</h1>
+<p><strong>Hafta:</strong> 9-15 Kasım 2026 (rapor tarihi 16 Kasım, Pazartesi)
+<strong>Site:</strong> https://www.enesdoganphotography.com
+<strong>Kaynaklar:</strong> Search Console (enesdgn1995), GA4, Ahrefs Site Audit ve Site Explorer, 5 uzman GEO ajanı (16 Kas), 5 Kas ChatGPT testi
+<strong>Not:</strong> Rapor salt-okunur toplamaya dayanır. Sitede hiçbir şey değiştirilmedi. Her bulgu DOĞRULANDI / GÜÇLÜ OLASILIK / HİPOTEZ / VERİ GEREKLİ ile etiketli.</p>
+<hr />
+<h2>1. Bu haftanın özeti</h2>
+<ol>
+<li><strong>Gösterim artıyor, tıklama artmıyor.</strong> Haftalık gösterim 142'den (16-22 Ağu) 683'e (8-14 Kas) çıktı, tıklama 10-28 bandında yatay. Artan gösterimin çoğu aile fiyatı sorgularında ortalama 13-21. konumda, yani ikinci sayfada. (DOĞRULANDI)</li>
+<li><strong>AI Assistant oturumu bu hafta 5'e indi.</strong> Son beş hafta: 3 → 6 → 13 → 10 → 5. Zirve llms güncellemesinden (21-23 Eki) hemen sonraki hafta. Sayılar küçük, bunu eğilim diye adlandırmıyorum. (DOĞRULANDI sayı, yorum HİPOTEZ)</li>
+<li><strong>GEO skoru 59/100 (23 Eki: 57).</strong> Yükselişin tek kaynağı yorum sayfası (E-E-A-T +9) ve platform (+3). Marka otoritesi 20'de kıpırdamıyor.</li>
+<li><strong>Ahrefs sağlık puanı 100, AI Discoverability 84.</strong> Machine readability 49'un büyük kısmı yanlış alarm (Article eksik 15/168 çürütüldü).</li>
+<li><strong>Bu hafta blog yazısı çıkmadı.</strong> Son yazı 8 Kas'ta (3 boks yazısı). Gerçek fotoğraflar bekleniyor (baba çekimi değil: lifestyle portre, Temehau Doom, Cracks on Tracks).</li>
+</ol>
+<hr />
+<h2>2. Google (Search Console)</h2>
+<h3>2.1 Haftalık seri</h3>
+<table>
+<thead>
+<tr>
+<th>Hafta</th>
+<th>Tık</th>
+<th>Gösterim</th>
+<th>TO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8-14 Kas</td>
+<td>13</td>
+<td>683</td>
+<td>%1,9</td>
+</tr>
+<tr>
+<td>1-7 Kas</td>
+<td>19</td>
+<td>586</td>
+<td>%3,2</td>
+</tr>
+<tr>
+<td>25-31 Eki</td>
+<td>10</td>
+<td>594</td>
+<td>%1,7</td>
+</tr>
+<tr>
+<td>18-24 Eki</td>
+<td>16</td>
+<td>505</td>
+<td>%3,2</td>
+</tr>
+<tr>
+<td>11-17 Eki</td>
+<td>25</td>
+<td>335</td>
+<td>%7,5</td>
+</tr>
+<tr>
+<td>4-10 Eki</td>
+<td>26</td>
+<td>325</td>
+<td>%8,0</td>
+</tr>
+<tr>
+<td>27 Eyl-3 Eki</td>
+<td>11</td>
+<td>239</td>
+<td>%4,6</td>
+</tr>
+<tr>
+<td>20-26 Eyl</td>
+<td>12</td>
+<td>215</td>
+<td>%5,6</td>
+</tr>
+<tr>
+<td>13-19 Eyl</td>
+<td>16</td>
+<td>404</td>
+<td>%4,0</td>
+</tr>
+<tr>
+<td>6-12 Eyl</td>
+<td>20</td>
+<td>327</td>
+<td>%6,1</td>
+</tr>
+<tr>
+<td>30 Ağu-5 Eyl</td>
+<td>28</td>
+<td>205</td>
+<td>%13,7</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>28 gün: 58 tık, ~2.370 gösterim, TO %2,4, ortalama konum 19,3. 3 ay: 217 tık, ~4.760 gösterim, TO %4,6, konum 16,8. (DOĞRULANDI; "2,37 B" Türkçe arayüzde 2,37 bin.)</li>
+<li>TO %13,7'den %1,9'a düştü çünkü paydaya (gösterim) yeni, tıklanmayan sorgular girdi. Bu tek başına kötü haber değil: görünürlük genişliyor, ama henüz tıklamaya dönmüyor. (GÜÇLÜ OLASILIK)</li>
+<li>4-10 Eki ve 11-17 Eki haftalarında 25-26 tık vardı, gösterim 325-335'ti. O haftalardaki tıklamaların hangi sorgulardan geldiği (marka mı, markasız mı) okunmadı (VERİ GEREKLİ).</li>
+</ul>
+<h3>2.2 Ülkeler (28 gün)</h3>
+<table>
+<thead>
+<tr>
+<th>Ülke</th>
+<th>Tık</th>
+<th>Gösterim</th>
+<th>TO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fransa</td>
+<td>20</td>
+<td>1.251</td>
+<td>%1,6</td>
+</tr>
+<tr>
+<td>Türkiye</td>
+<td>18</td>
+<td>285</td>
+<td>%6,3</td>
+</tr>
+<tr>
+<td>ABD</td>
+<td>4</td>
+<td>205</td>
+<td>%2,0</td>
+</tr>
+<tr>
+<td>Slovenya</td>
+<td>3</td>
+<td>4</td>
+<td></td>
+</tr>
+<tr>
+<td>Danimarka</td>
+<td>2</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td>Avusturya</td>
+<td>2</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr>
+<td>Romanya</td>
+<td>2</td>
+<td>6</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Türkiye 285 gösterimden 18 tık getiriyor, Fransa 1.251'den 20. <code>/tr/</code> sayfası tek başına 18 tık (28 günlük toplamın %31'i). (DOĞRULANDI)</p>
+<h3>2.3 Sorgular (28 gün, toplam 177)</h3>
+<p><strong>Marka sorguları: kendi adımızda ilk sıra değiliz.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Sorgu</th>
+<th>Tık</th>
+<th>Gösterim</th>
+<th>Ortalama konum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>enes dogan</td>
+<td>8</td>
+<td>37</td>
+<td>4,9</td>
+</tr>
+<tr>
+<td>enes dogan photography</td>
+<td>7</td>
+<td>81</td>
+<td>3,3</td>
+</tr>
+</tbody>
+</table>
+<p>Kendi marka adında ortalama konum 3,3-4,9. Yani biri veya birkaçı önümüzde. Manisa'daki adaş stüdyo karışması (Eyl 2026'dan beri izlenen konu) hâlâ olası neden (HİPOTEZ). 58 tıklamanın 15'i bu iki marka sorgusundan geliyor; markasız tıklama yaklaşık 43.</p>
+<p><strong>Tıklanmayan ama gösterimi yüksek sorgular (fırsat listesi):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Sorgu</th>
+<th>Gösterim</th>
+<th>Konum</th>
+<th>Not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>elopement ne demek</td>
+<td>58</td>
+<td>9,1</td>
+<td>TR, bilgi sorgusu; TR elopement başlığı açık madde</td>
+</tr>
+<tr>
+<td>prix séance photo famille</td>
+<td>48</td>
+<td>18,2</td>
+<td>aile fiyatı kümesi</td>
+</tr>
+<tr>
+<td>tarif shooting photo famille</td>
+<td>41</td>
+<td>19,3</td>
+<td>aynı küme</td>
+</tr>
+<tr>
+<td>photographe famille paris</td>
+<td>38</td>
+<td>59,8</td>
+<td>konum 60, hedef değil</td>
+</tr>
+<tr>
+<td>séance photo famille tarif</td>
+<td>32</td>
+<td>13,5</td>
+<td>aynı küme</td>
+</tr>
+<tr>
+<td>prix shooting photo famille</td>
+<td>30</td>
+<td>20,9</td>
+<td>aynı küme</td>
+</tr>
+<tr>
+<td>sesion de fotos en paris</td>
+<td>30</td>
+<td>23,1</td>
+<td>ES</td>
+</tr>
+<tr>
+<td>photographe elopement</td>
+<td>30</td>
+<td>47,0</td>
+<td></td>
+</tr>
+<tr>
+<td>paris elopement photographer</td>
+<td>28</td>
+<td>71,0</td>
+<td></td>
+</tr>
+<tr>
+<td>tarif photographe portrait famille</td>
+<td>25</td>
+<td>17,2</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Aile fiyatı kümesi (6 sorgu, ~200 gösterim, konum 13-21) en somut fırsat: ikinci sayfanın üst yarısındaki sorgular başlık/yanıt bloğu iyileştirmesiyle ilk sayfaya yakın. (GÜÇLÜ OLASILIK: konum verisi gerçek, kazanç tahmini HİPOTEZ.)</p>
+<h3>2.4 Sayfalar (28 gün, toplam 203 sayfa)</h3>
+<table>
+<thead>
+<tr>
+<th>Sayfa</th>
+<th>Tık</th>
+<th>Gösterim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/tr/</td>
+<td>18</td>
+<td>147</td>
+</tr>
+<tr>
+<td>/ (FR ana sayfa)</td>
+<td>11</td>
+<td>166</td>
+</tr>
+<tr>
+<td>/en/about/</td>
+<td>6</td>
+<td>97</td>
+</tr>
+<tr>
+<td>/combien-coute-seance-photo-famille-paris/</td>
+<td>2</td>
+<td><strong>431</strong></td>
+</tr>
+<tr>
+<td>/en/businesses/corporate-events/</td>
+<td>2</td>
+<td>20</td>
+</tr>
+<tr>
+<td>/tr/cekimler/evlilik-teklifi/</td>
+<td>2</td>
+<td>7</td>
+</tr>
+<tr>
+<td>/tr/cekimler/cift-cekimi/</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>/en/canal-saint-martin-surprise-proposal/</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>/en/</td>
+<td>1</td>
+<td>30</td>
+</tr>
+<tr>
+<td>/en/studio-photo-shoot-paris-test-shoot/</td>
+<td>1</td>
+<td>28</td>
+</tr>
+</tbody>
+</table>
+<p>Aile fiyatı yazısı 431 gösterimle sitenin en çok görünen sayfası, 2 tık (TO %0,5). Bu sayfanın başlık ve ilk paragrafı doğrudan fırsat. (DOĞRULANDI sayılar)</p>
+<h3>2.5 Dizin durumu</h3>
+<ul>
+<li>Ahrefs Site Audit 388 iç URL taradı: 4XX 0, 3XX 1. Site Explorer'ın kendi tarama geçmişi (570 sayfa) 200 OK 413, 3XX 144, 404 13 gösteriyor; bu ikisi farklı kaynaklar, karıştırılmamalı.</li>
+<li>Search Console Dizin raporu bu hafta açılmadı: "crawled, currently not indexed" (önceki ölçüm 57) ve 404'ler için güncel sayı VERİ GEREKLİ.</li>
+<li>Teknik ajan: sitemap'te 0 noindex, 335/335 URL 200 ve kendine canonical. (DOĞRULANDI)</li>
+</ul>
+<hr />
+<h2>3. Bing, Yandex ve diğer arama motorları</h2>
+<ul>
+<li><strong>Bing:</strong> <code>msvalidate.01</code> meta etiketi ve <code>BingSiteAuth.xml</code> yok. Bu doğrulanmadığı anlamına gelmez (DNS ile doğrulanmış olabilir). Bing Webmaster'da dizin sayısı ve IndexNow durumu VERİ GEREKLİ (giriş gerekir).</li>
+<li>IndexNow anahtarı Rank Math sanal dosyası (<code>ea48be0d…</code>), kökte gerçek <code>.txt</code> yok. 2 Kas'ta 15 URL, 26 Eki'de 333 URL gönderildi (HTTP 200).</li>
+<li><strong>Yandex, DuckDuckGo, Ecosia:</strong> bu hafta ölçülmedi; trafik GA4'te "Organic Search" altında birleşik. Kaynak kırılımı VERİ GEREKLİ.</li>
+</ul>
+<hr />
+<h2>4. GEO ve yapay zekâ</h2>
+<h3>4.1 GA4 "AI Assistant" kanalı</h3>
+<table>
+<thead>
+<tr>
+<th>Hafta</th>
+<th>AI oturum</th>
+<th>Site toplamı</th>
+<th>AI payı</th>
+<th>Etkileşim oranı</th>
+<th>Not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-18 Eki</td>
+<td>3</td>
+<td>38</td>
+<td>%8</td>
+<td>%100</td>
+<td></td>
+</tr>
+<tr>
+<td>19-25 Eki</td>
+<td>6</td>
+<td>60</td>
+<td>%10</td>
+<td>%83</td>
+<td>llms güncellemesi 21-23 Eki</td>
+</tr>
+<tr>
+<td>26 Eki-1 Kas</td>
+<td><strong>13</strong></td>
+<td>54</td>
+<td>%24</td>
+<td>%85</td>
+<td>zirve</td>
+</tr>
+<tr>
+<td>2-8 Kas</td>
+<td>10</td>
+<td>57</td>
+<td>%18</td>
+<td>%80</td>
+<td></td>
+</tr>
+<tr>
+<td>9-15 Kas</td>
+<td>5</td>
+<td>46</td>
+<td>%11</td>
+<td>%80</td>
+<td>1 önemli etkinlik (%20)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>AI oturumları diğer kanallardan belirgin daha nitelikli: etkileşim %80-100, oturum başı 1-3 dk (Direct 14-27 sn). (DOĞRULANDI)</li>
+<li>4 Kas'ta ChatGPT'den (<code>utm_source=chatgpt.com</code>) 100 € kapora ödemesi geldi (sipariş #3375, ABD, seans 17 Kas, toplam paket 200 €). Bu, AI trafiğinin gerçek gelir getirdiğinin ilk net örneği. (DOĞRULANDI, hafıza kaydı)</li>
+<li><strong>Yorum:</strong> 8-14 Eki'deki sıfır haftasının llms ile ilgisi yoktu (güncellemeden önce). 21 Eki'den sonraki artış ve son iki haftadaki düşüş küçük sayılarla oynuyor; llms'in etkisi kanıtlanamaz (Google llms.txt'yi yok sayıyor, diğer platformlar için kanıt yok).</li>
+</ul>
+<h3>4.2 ChatGPT görünürlüğü (5 Kas testi, tek deneme)</h3>
+<ul>
+<li>20 hizmet sorusunun 4'ünde Enes görünüyor: %20 (22 Eki ve 23 Eki ile aynı).</li>
+<li>Teklif kümesi 0/5 → 3/5 (FR, EN, ES; TR çıkmadı). Kaybedilenler: FR çift, FR aile, FR hamilelik, TR hamilelik.</li>
+<li>Marka sorusu doğru: adres, iş hattı, "5 (17)" Google puanı, çift çekimi 250 €'dan. (DOĞRULANDI)</li>
+<li>4'er tekrarlı tur henüz yapılmadı (öneri: 4. hafta). Tek denemeyle "kayıp" demek doğru olmaz.</li>
+</ul>
+<h3>4.3 GEO skoru: 59/100</h3>
+<table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Skor</th>
+<th>23 Eki</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI alıntılanabilirlik</td>
+<td>59</td>
+<td>59</td>
+</tr>
+<tr>
+<td>Marka otoritesi</td>
+<td>20</td>
+<td>20</td>
+</tr>
+<tr>
+<td>İçerik E-E-A-T</td>
+<td>60</td>
+<td>51</td>
+</tr>
+<tr>
+<td>Teknik GEO</td>
+<td>87</td>
+<td>88</td>
+</tr>
+<tr>
+<td>Şema</td>
+<td>87</td>
+<td>87</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>67</td>
+<td>64</td>
+</tr>
+</tbody>
+</table>
+<p>Platform kırılımı: ChatGPT 78, Google AIO/AI Mode 70, Bing Copilot 68, Perplexity 64, Gemini 55.</p>
+<h3>4.4 Ahrefs Brand Radar</h3>
+<p>4 AI yanıtında site geçiyor (ChatGPT 2, Gemini 1, Google AI Overviews 1; Perplexity, Copilot, AI Mode 0). Başka markalarla karşılaştırma yapılmadı (VERİ GEREKLİ).</p>
+<hr />
+<h2>5. Teknik sağlık</h2>
+<ul>
+<li><strong>Ahrefs sağlık puanı:</strong> 100 (28 Eylül'den beri). AI Discoverability 84 (Bot access 99, Machine readability 49).</li>
+<li><strong>Ahrefs sorunları:</strong> Slow page 144, meta açıklama kısa 33 / uzun 18 / eksik 3, OG eksik 8, noindex 4, CSS büyük 3, 3XX 1, görsel büyük 1.</li>
+<li><strong>Hız:</strong> <code>/en/</code>, <code>/tr/</code>, <code>/es/</code> önbellekten 0,12-0,23 sn; ana sayfa önbelleksiz ~1,0 sn (bilinen kısıt). Isıtıcı sonrası 12 saatte varyantların ~yarısı miss; 335 URL'de ortanca TTFB 1,04 sn. Neden VERİ GEREKLİ.</li>
+<li><strong>Şema:</strong> 336/336 geçerli, hreflang 336/336 temiz, blog FAQ şeması 134/171 yazıda.</li>
+<li><strong>Yapılması gereken ama bekleyen:</strong> Rank Math 1.0.282 çıktı; güncellendiğinde blog liste canonical'ını (EN/TR/ES) yeniden kontrol et.</li>
+<li><strong>Güvenlik:</strong> HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy tam; CSP yok.</li>
+</ul>
+<hr />
+<h2>6. İçerik ve yayın</h2>
+<table>
+<thead>
+<tr>
+<th>Konu</th>
+<th>Durum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Son yazı</td>
+<td>8 Kas, Temehau boks gecesi FR/EN/TR (3383-3385)</td>
+</tr>
+<tr>
+<td>Bu hafta</td>
+<td>Yazı çıkmadı</td>
+</tr>
+<tr>
+<td>Haftalık kural</td>
+<td>1 gerçek yazı/hafta, uydurma yok</td>
+</tr>
+<tr>
+<td>Bekleyen fotoğraflar</td>
+<td>Lifestyle portre çekimi, Temehau Doom, Cracks on Tracks (Enes gönderecek)</td>
+</tr>
+<tr>
+<td>Açık konu</td>
+<td>Canal Saint-Martin teklif yazısı fotoğraf bekliyor (PGY #73); aile fiyatı güncellemesi (Konu 1)</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Bu hafta 2 yazı, üçüncüsü gelecek hafta</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dikkat:</strong> 8 Kas aile fiyatı yazıları (4 dil) 3/3 yer tutucu görselle yayında ve gövdede birinci şahıs deneyim iddiası var. Bu iddiaların gerçek çekime dayandığını Enes teyit etmeli; dayanmıyorsa düzeltilmeli.</p>
+<hr />
+<h2>7. Riskler ve anomaliler</h2>
+<ol>
+<li><strong>Marka sorgusu konumu 3,3-4,9.</strong> Kendi adımızda ilk sıra değiliz; adaş stüdyo karışması sürüyor olabilir. Wikidata 71 gündür aynı.</li>
+<li><strong>Hizmet sayfaları 27 Ağu tarihli.</strong> Arama motorları ve AI taze içerik sinyalini yanlış okuyabilir.</li>
+<li><strong>Yer tutucu görseller.</strong> 11 sayfa %50'den fazla yer tutucu; 66 yayımlı kaydın öne çıkan görseli yer tutucu.</li>
+<li><strong>Çelişen süre ifadeleri.</strong> 24/48 saat, "10 jours ouvrés", ES "depósito", EN "deposit retained" hâlâ var.</li>
+<li><strong>Temehau yazısı:</strong> yalnız organizatörün yayın rızası yazılı, boksörün rızası VERİ GEREKLİ.</li>
+<li><strong>Bugün:</strong> QUIC.cloud CDN gözden geçirme tarihi (16 Kas). CDN bilerek ertelenmişti; karar Enes'in.</li>
+</ol>
+<hr />
+<h2>8. Öncelik listesi (hepsi onay ister, önce yedek, 4 dilde birlikte)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Eylem</th>
+<th>Gerekçe</th>
+<th>Kanıt etiketi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Aile fiyatı sayfası ve kümesi:</strong> başlık, ilk paragraf yanıt bloğu, fiyat tablosu</td>
+<td>431 gösterim/2 tık; 6 sorgu konum 13-21</td>
+<td>GÜÇLÜ OLASILIK</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Teklif sayfaları (4 dil):</strong> tanım cümlesi + fiyat bloğu</td>
+<td>Müşterilerin çoğu sürpriz teklif; sayfada tanım ve fiyat yok</td>
+<td>DOĞRULANDI eksik</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Çelişen süre ve ödeme ifadelerini hizala</strong></td>
+<td>AI cevaplarına çelişkili bilgi sızıyor</td>
+<td>DOĞRULANDI</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Hizmet sayfası <code>dateModified</code></strong> (yalnız gerçekten değişenler)</td>
+<td>33 sayfa 27 Ağu</td>
+<td>DOĞRULANDI</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>8 Kas aile yazılarındaki iddiaları teyit, görselleri gerçekle değiştir</strong></td>
+<td>Uydurma içerik riski</td>
+<td>VERİ GEREKLİ (Enes)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>TR elopement sayfası başlığı</strong></td>
+<td>"elopement ne demek" 58 gösterim, konum 9,1</td>
+<td>GÜÇLÜ OLASILIK</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Wikidata, YouTube, GBP gönderileri, rehber başvuruları</strong> (Enes'in işi)</td>
+<td>Marka otoritesi 20</td>
+<td>DOĞRULANDI eksik</td>
+</tr>
+</tbody>
+</table>
+<p>Bu hafta önerilen paket: <strong>1, 3, 4</strong> (hepsi mevcut sayfa düzenlemesi, yeni içerik gerektirmez) + yeni iki blog yazısı. Onayınız olmadan hiçbirine başlamıyorum.</p>
+<hr />
+<h2>9. Haftalık izleme tablosu (her Pazartesi doldurulacak)</h2>
+<table>
+<thead>
+<tr>
+<th>Metrik</th>
+<th>16 Kas</th>
+<th>Hedef/Yön</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GSC tık (7 gün)</td>
+<td>13</td>
+<td>↑</td>
+</tr>
+<tr>
+<td>GSC gösterim (7 gün)</td>
+<td>683</td>
+<td>↑</td>
+</tr>
+<tr>
+<td>GSC ortalama konum (28 gün)</td>
+<td>19,3</td>
+<td>↓</td>
+</tr>
+<tr>
+<td>Marka sorgusu konumu (enes dogan photography)</td>
+<td>3,3</td>
+<td>→ 1</td>
+</tr>
+<tr>
+<td>GA4 AI Assistant oturum</td>
+<td>5</td>
+<td>↑</td>
+</tr>
+<tr>
+<td>GA4 toplam oturum</td>
+<td>46</td>
+<td>↑</td>
+</tr>
+<tr>
+<td>ChatGPT görünürlüğü (21 soru)</td>
+<td>%20 (5 Kas)</td>
+<td>↑</td>
+</tr>
+<tr>
+<td>Ahrefs sağlık / AI Discoverability</td>
+<td>100 / 84</td>
+<td>korunur</td>
+</tr>
+<tr>
+<td>GEO skoru</td>
+<td>59</td>
+<td>↑</td>
+</tr>
+<tr>
+<td>Yayınlanan yazı</td>
+<td>0 (bu hafta)</td>
+<td>1+</td>
+</tr>
+<tr>
+<td>Gerçek talep (form + WhatsApp + Stripe)</td>
+<td>VERİ GEREKLİ</td>
+<td>↑</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>10. Veri sınırları</h2>
+<ul>
+<li>GSC küçük sayılarla çalışıyor (haftada 10-30 tık); yüzde değişimleri yanıltıcı. Haftalık yorumlarda mutlak sayılara bakın.</li>
+<li>GA4 AI oturumları 3-13 arası; gürültü büyük.</li>
+<li>Talep sayısı ve gelir bu raporda yok: form kayıtlarına bu turda bakılmadı (VERİ GEREKLİ).</li>
+<li>GSC Dizin raporu, Bing Webmaster, GBP yorum sayısı doğrulanmadı.</li>
+<li>GSC "Üretken yapay zekâ" performans raporu bu mülk için yok (Google'ın AI-arama belgesi, 15 Ağu notu).</li>
+<li>Ahrefs organik anahtar kelime ve trafik tahmini bu sitede 0: Ahrefs küçük sitelerde GSC'den çok daha az görür, karşılaştırma yapılmadı.</li>
+<li>ChatGPT testi tek deneme.</li>
+</ul>
+<p><em>Ham veriler: <code>ham-veri-ahrefs-gsc-ga4.md</code>. Ajan raporları: <code>ajan-ai-gorunurluk.md</code>, <code>ajan-platform.md</code>, <code>ajan-teknik.md</code>, <code>ajan-icerik.md</code>, <code>ajan-sema.md</code>. Tam GEO raporu: <code>/GEO-AUDIT-REPORT.md</code>.</em></p>
+</div>
+
+<script>
+// Color-code table cells containing score values (e.g. "40/100", "58/100")
+// and apply severity classes to finding sections
+(function() {
+  function scoreColor(n) {
+    if (n >= 80) return 'excellent';
+    if (n >= 65) return 'good';
+    if (n >= 50) return 'fair';
+    if (n >= 35) return 'poor';
+    return 'critical';
+  }
+
+  // Color-code table cells with "XX/100" patterns
+  document.querySelectorAll('td').forEach(function(td) {
+    var m = td.textContent.match(/^(\d{1,3})\/100$$/);
+    if (m) {
+      var score = parseInt(m[1]);
+      td.classList.add('score-' + scoreColor(score));
+      // Also style the row
+      var tr = td.parentElement;
+      tr.classList.add('score-' + scoreColor(score));
+    }
+  });
+
+  // Style finding sections by detecting severity keywords in h3 headings
+  document.querySelectorAll('h3').forEach(function(h3) {
+    var text = h3.textContent.toLowerCase();
+    var severity = null;
+    if (text.indexOf('critical') !== -1) severity = 'critical';
+    else if (text.indexOf('high priority') !== -1 || (text.indexOf('high') !== -1 && text.indexOf('priority') === -1 && text.indexOf('priority') === -1)) severity = 'high';
+    else if (text.indexOf('medium') !== -1) severity = 'medium';
+    else if (text.indexOf('low') !== -1) severity = 'low';
+
+    if (severity) {
+      // Wrap following paragraphs/lists until next heading
+      var sibling = h3.nextElementSibling;
+      while (sibling && !['H1','H2','H3','H4'].includes(sibling.tagName)) {
+        sibling.classList.add('finding-' + severity);
+        sibling = sibling.nextElementSibling;
+      }
+    }
+  });
+
+  // Add section-break class to major h2s that should start on new page
+  var breakBefore = [
+    'high priority',
+    'medium priority',
+    'generated schema',
+    '90-day roadmap',
+    'component score'
+  ];
+  document.querySelectorAll('h2').forEach(function(h2) {
+    var text = h2.textContent.toLowerCase();
+    breakBefore.forEach(function(kw) {
+      if (text.indexOf(kw) !== -1) h2.classList.add('section-break');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

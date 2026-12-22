@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEO Müşteri Raporu — Enes Dogan Photography</title>
+  <style>/* =====================================================
+   GEO Audit Report — Professional PDF Stylesheet
+   Rendered via pandoc → Chrome headless
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ---- Page layout ---- */
+@page {
+  size: A4;
+  margin: 18mm 18mm 22mm 18mm;
+}
+
+@page :first {
+  margin-top: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --navy:    #0f1f3d;
+  --blue:    #1a3a6b;
+  --accent:  #e8472a;
+  --teal:    #0891b2;
+  --success: #059669;
+  --warning: #d97706;
+  --danger:  #dc2626;
+  --info:    #2563eb;
+  --text:    #1e293b;
+  --muted:   #64748b;
+  --light:   #f8fafc;
+  --border:  #e2e8f0;
+  --white:   #ffffff;
+  --critical-bg: #fef2f2;
+  --critical-border: #dc2626;
+  --high-bg: #fff7ed;
+  --high-border: #ea580c;
+  --medium-bg: #fefce8;
+  --medium-border: #ca8a04;
+  --low-bg: #f0fdf4;
+  --low-border: #16a34a;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--white);
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Cover section (first H1) ---- */
+#cover-section {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #1e4d8c 100%);
+  color: var(--white);
+  padding: 52px 48px 44px;
+  margin: 0;
+  page-break-after: always;
+  position: relative;
+  min-height: 240px;
+}
+
+#cover-section .cover-eyebrow {
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin: 0 0 10px;
+}
+
+#cover-section h1 {
+  font-size: 26pt;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--white);
+  border: none;
+  padding: 0;
+  background: none;
+  letter-spacing: -0.5px;
+}
+
+#cover-section .cover-domain {
+  font-size: 11pt;
+  color: rgba(255,255,255,0.7);
+  margin: 0 0 32px;
+  font-weight: 400;
+}
+
+.cover-meta-grid {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.18);
+}
+
+.cover-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cover-meta-item .label {
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+.cover-meta-item .value {
+  font-size: 10pt;
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+}
+
+/* Score badge on cover */
+.geo-score-badge {
+  position: absolute;
+  top: 44px;
+  right: 48px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.1);
+  border: 3px solid rgba(255,255,255,0.25);
+}
+
+.geo-score-badge .score-number {
+  font-size: 30pt;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--white);
+}
+
+.geo-score-badge .score-denom {
+  font-size: 9pt;
+  color: rgba(255,255,255,0.6);
+  line-height: 1;
+}
+
+.geo-score-badge .score-label {
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  color: rgba(255,255,255,0.75);
+}
+
+/* ---- Content area ---- */
+#content {
+  padding: 0;
+}
+
+/* ---- Headings ---- */
+h1 {
+  font-size: 18pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 28px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2.5px solid var(--navy);
+  page-break-after: avoid;
+  letter-spacing: -0.3px;
+}
+
+h2 {
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--navy);
+  margin: 28px 0 14px;
+  padding: 9px 14px 8px;
+  border-radius: 4px;
+  page-break-after: avoid;
+  letter-spacing: -0.1px;
+}
+
+h3 {
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 22px 0 10px;
+  padding-left: 10px;
+  border-left: 3px solid var(--teal);
+  page-break-after: avoid;
+}
+
+h4 {
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 16px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  page-break-after: avoid;
+}
+
+/* ---- Score overview block (after main h1) ---- */
+blockquote {
+  background: var(--light);
+  border-left: 4px solid var(--teal);
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-radius: 0 6px 6px 0;
+  font-style: normal;
+  color: var(--text);
+}
+
+blockquote p {
+  margin: 0;
+}
+
+/* ---- Tables ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 20px;
+  font-size: 9pt;
+  page-break-inside: avoid;
+}
+
+thead tr {
+  background: var(--navy);
+  color: var(--white);
+}
+
+thead th {
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 8pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(odd) {
+  background: var(--white);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--light);
+}
+
+tbody tr:hover {
+  background: #eef2ff;
+}
+
+td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+/* Score color coding applied by JS */
+td.score-excellent { color: var(--success); font-weight: 600; }
+td.score-good      { color: #0369a1;        font-weight: 600; }
+td.score-fair      { color: var(--warning); font-weight: 600; }
+td.score-poor      { color: #ea580c;        font-weight: 600; }
+td.score-critical  { color: var(--danger);  font-weight: 600; }
+
+tr.score-excellent td:first-child { border-left: 3px solid var(--success); }
+tr.score-good      td:first-child { border-left: 3px solid #0369a1; }
+tr.score-fair      td:first-child { border-left: 3px solid var(--warning); }
+tr.score-poor      td:first-child { border-left: 3px solid #ea580c; }
+tr.score-critical  td:first-child { border-left: 3px solid var(--danger); }
+
+/* Last row (total) styling */
+tbody tr:last-child td {
+  font-weight: 700;
+  background: #eff6ff;
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+}
+
+/* ---- Paragraphs ---- */
+p {
+  margin: 0 0 10px;
+  orphans: 3;
+  widows: 3;
+}
+
+/* ---- Lists ---- */
+ul, ol {
+  margin: 8px 0 12px;
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+
+/* ---- Severity-tagged headings (### 1. Critical Issue...) ---- */
+h3 .severity-critical {
+  display: inline-block;
+  background: var(--critical-border);
+  color: var(--white);
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Finding blocks — styled paragraphs after h3s that contain severity keywords */
+.finding-critical {
+  border-left: 4px solid var(--critical-border);
+  background: var(--critical-bg);
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+  border-radius: 0 4px 4px 0;
+}
+
+.finding-high {
+  border-left: 4px solid var(--high-border);
+  background: var(--high-bg);
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+  border-radius: 0 4px 4px 0;
+}
+
+.finding-medium {
+  border-left: 4px solid var(--medium-border);
+  background: var(--medium-bg);
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+  border-radius: 0 4px 4px 0;
+}
+
+.finding-low {
+  border-left: 4px solid var(--low-border);
+  background: var(--low-bg);
+  padding: 10px 14px;
+  margin: 8px 0 16px;
+  border-radius: 0 4px 4px 0;
+}
+
+/* ---- Code blocks ---- */
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 8pt;
+  line-height: 1.6;
+  overflow-x: auto;
+  page-break-inside: avoid;
+  margin: 12px 0;
+}
+
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 8.5pt;
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: #be185d;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* ---- Horizontal rule ---- */
+hr {
+  border: none;
+  border-top: 1.5px solid var(--border);
+  margin: 24px 0;
+}
+
+/* ---- Strong / Em ---- */
+strong { font-weight: 600; color: var(--text); }
+em     { color: var(--muted); }
+
+/* ---- Page breaks ---- */
+h2 { page-break-before: auto; }
+h2.section-break { page-break-before: always; }
+
+/* ---- Quick wins section special styling ---- */
+.quick-wins-table td:first-child {
+  font-weight: 500;
+  max-width: 340px;
+}
+
+/* ---- Footer ---- */
+@page {
+  @bottom-center {
+    content: "Enes Dogan Photography · GEO Raporu · 7 Ekim 2026";
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    color: #94a3b8;
+  }
+  @bottom-right {
+    content: "Sayfa " counter(page) " / " counter(pages);
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    color: #94a3b8;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- COVER SECTION -->
+<div id="cover-section">
+  <p class="cover-eyebrow">Yapay Zekâ Arama Görünürlüğü Raporu</p>
+  <h1>Enes Dogan Photography</h1>
+  <p class="cover-domain">enesdoganphotography.com</p>
+
+  <div class="geo-score-badge">
+    <span class="score-number">60</span>
+    <span class="score-denom">/100</span>
+    <span class="score-label">Orta</span>
+  </div>
+
+  <div class="cover-meta-grid">
+    <div class="cover-meta-item">
+      <span class="label">Analiz tarihi</span>
+      <span class="value">7 Ekim 2026</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="label">İşletme türü</span>
+      <span class="value">Fotoğrafçı (hizmet + yerel işletme)</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="label">Konum ve diller</span>
+      <span class="value">Paris · FR / EN / TR / ES</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="label">Altyapı</span>
+      <span class="value">WordPress + Rank Math + LiteSpeed</span>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT BODY -->
+<div id="content">
+<h1>Yönetici özeti</h1>
+<p>7 Ekim 2026'da https://www.enesdoganphotography.com sitesinin dört dildeki (FR, EN, TR, ES) 50 temsilî sayfası; ChatGPT, Perplexity, Google AI Overviews, Gemini ve Bing Copilot gibi yapay zekâ arama platformlarında görünürlük açısından incelendi. Site <strong>60/100</strong> GEO Hazırlık Skoru ile <strong>Orta</strong> kademede. Altyapı güçlü: sayfalar hızlı okunuyor, yapay zekâ tarayıcılarının hepsine açık ve yapılandırılmış veri (şema) neredeyse eksiksiz. Ama ticari aramalarda site hiçbir yapay zekâ platformunda kaynak gösterilmiyor; bu yanıtları pazar yeri siteleri (Airbnb, Funbooker) ve "en iyi 5 fotoğrafçı" listeleri dolduruyor. En önemli üç öneri: yapay zekâ sistemlerinin okuduğu özet dosyalarını (llms.txt, llms-full.txt, pricing.md) sitenin bugünkü fiyat ve koşullarıyla eşitlemek, sayfalar arasındaki fiyat ve süre çelişkilerini gidermek, site dışında marka otoritesi kurmak (müşteri sitelerinden bağlantı, Google yorumları, fotoğrafçı listelerine giriş). Yapay zekâ asistanlarından gelen ziyaretçiler bugün sitenin en yüksek dönüşüm oranına sahip kanalı. Bu kanalın iki katına çıkması, mevcut dönüşüm ve talep başına ortalama gelirle ayda yaklaşık <strong>500–600 €</strong> ek ciro potansiyeli demek.</p>
+<hr />
+<h2>GEO Hazırlık Skoru: 60/100 — Orta</h2>
+<table>
+<thead>
+<tr>
+<th>Bileşen</th>
+<th>Skor</th>
+<th>Ağırlık</th>
+<th>Ağırlıklı skor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI platform hazırlığı</td>
+<td>60/100</td>
+<td>%25</td>
+<td>15,0</td>
+</tr>
+<tr>
+<td>İçerik kalitesi ve E-E-A-T</td>
+<td>48/100</td>
+<td>%25</td>
+<td>12,0</td>
+</tr>
+<tr>
+<td>Teknik temel</td>
+<td>87/100</td>
+<td>%20</td>
+<td>17,4</td>
+</tr>
+<tr>
+<td>Şema ve yapılandırılmış veri</td>
+<td>86/100</td>
+<td>%15</td>
+<td>12,9</td>
+</tr>
+<tr>
+<td>Marka otoritesi</td>
+<td>19/100</td>
+<td>%15</td>
+<td>2,9</td>
+</tr>
+<tr>
+<td><strong>Genel</strong></td>
+<td></td>
+<td></td>
+<td><strong>60/100</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Skor nasıl okunmalı:</strong> 55–69 aralığı "Orta" kademedir: sitenin yapay zekâ aramasına hazırlığında rakiplerin kullandığı boşluklar var ve planlı bir çalışma bu boşlukları kapatır.</p>
+<p><strong>Önceki ölçümle karşılaştırma:</strong> Aynı veri, ayrıntılı teknik denetimde farklı bir ağırlıklandırmayla (alıntılanabilirlik %25, marka %20) 55/100 veriyor; 17 Eylül 2026'da bu değer 54'tü. İki hesapta da yön aynı: altyapı güçlü, marka zayıf, genel tablo son üç haftada yerinde saydı.</p>
+<hr />
+<h2>AI görünürlük paneli</h2>
+<table>
+<thead>
+<tr>
+<th>AI platformu</th>
+<th>Hazırlık skoru</th>
+<th>Ana eksik</th>
+<th>Öncelikli aksiyon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google AI Overviews / AI Mode</td>
+<td>65/100</td>
+<td>Ticari sorgularda kaynak gösterilen sayfalar pazar yerleri ve listeler</td>
+<td>Fotoğrafçı listelerine ve pazar yerlerine girmek; fiyat sayfalarına net fiyat tablosu</td>
+</tr>
+<tr>
+<td>ChatGPT arama</td>
+<td>66/100</td>
+<td>llms.txt ve pricing.md sitenin eski fiyat/koşullarını anlatıyor</td>
+<td>Üç özet dosyasını bugünkü fiyat ve koşullarla eşitlemek</td>
+</tr>
+<tr>
+<td>Perplexity</td>
+<td>57/100</td>
+<td>Reddit, forum ve üçüncü taraf kaynaklarda marka bahsi yok</td>
+<td>Gerçek müşteri ve iş ortağı sitelerinden bağlantı; dizin kayıtları</td>
+</tr>
+<tr>
+<td>Google Gemini</td>
+<td>50/100</td>
+<td>Video/YouTube varlığı yok, Google ekosisteminde zayıf sinyal</td>
+<td>Kısa, gerçek çekim arkası videoları; Google İşletme Profili'ni aktif tutmak</td>
+</tr>
+<tr>
+<td>Bing Copilot</td>
+<td>62/100</td>
+<td>Marka sorgusunda ana sayfa yerine yan sayfalar çıkıyor</td>
+<td>Ana sayfaya "kim, nerede, ne, kaça" özeti; IndexNow bildirimlerini sürdürmek</td>
+</tr>
+</tbody>
+</table>
+<p>Bu skorlar, içeriğinizin her yapay zekâ platformunda kaynak olarak gösterilme olasılığını yansıtır. 50'nin altındaki bir skor o platformda ciddi engeller olduğunu gösterir. Sitenizin hiçbir platformda 50'nin altında olmaması iyi bir başlangıç; ama hiçbirinde 70'in üstüne çıkılmamış olması, yapay zekâ yanıtlarında rakiplerin önde kaldığı anlamına geliyor.</p>
+<p><strong>Gerçek sorgu testi:</strong> Sekiz gerçek ticari sorgunun sekizinde de site kaynak olarak çıkmadı. Örnekler: "photographe demande en mariage Paris prix", "how much does a proposal photographer cost in Paris", "Paris'te Türk fotoğrafçı", "fotógrafo pedida de mano París precio". İçerik hazır; örneğin <code>https://www.enesdoganphotography.com/en/proposal-photography-cost-paris/</code> bu soruyu doğrudan cevaplıyor. Eksik olan, yapay zekâ sistemlerinin bu siteye güvenmesini sağlayacak dış sinyaller.</p>
+<hr />
+<h2>AI tarayıcı erişimi</h2>
+<table>
+<thead>
+<tr>
+<th>AI tarayıcısı</th>
+<th>Altyapı</th>
+<th>Durum</th>
+<th>Etki</th>
+<th>Öneri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Googlebot</td>
+<td>Google Arama + AI Overviews</td>
+<td>İzinli</td>
+<td>Kritik</td>
+<td>Mevcut ayarı koruyun</td>
+</tr>
+<tr>
+<td>GPTBot / OAI-SearchBot / ChatGPT-User</td>
+<td>ChatGPT / OpenAI</td>
+<td>İzinli</td>
+<td>Yüksek</td>
+<td>Mevcut ayarı koruyun</td>
+</tr>
+<tr>
+<td>Bingbot</td>
+<td>Bing + Copilot + ChatGPT</td>
+<td>İzinli</td>
+<td>Yüksek</td>
+<td>Mevcut ayarı koruyun</td>
+</tr>
+<tr>
+<td>PerplexityBot / Perplexity-User</td>
+<td>Perplexity AI</td>
+<td>İzinli</td>
+<td>Orta</td>
+<td>Mevcut ayarı koruyun</td>
+</tr>
+<tr>
+<td>Google-Extended</td>
+<td>Gemini eğitimi</td>
+<td>İzinli</td>
+<td>Orta</td>
+<td>Mevcut ayarı koruyun</td>
+</tr>
+<tr>
+<td>ClaudeBot / Claude-User / Claude-SearchBot</td>
+<td>Anthropic Claude</td>
+<td>İzinli</td>
+<td>Orta</td>
+<td>Mevcut ayarı koruyun</td>
+</tr>
+<tr>
+<td>Applebot-Extended</td>
+<td>Apple Intelligence</td>
+<td>İzinli</td>
+<td>Orta</td>
+<td>Mevcut ayarı koruyun</td>
+</tr>
+</tbody>
+</table>
+<p>Yapay zekâ tarayıcılarını engellemek, mesai saatinde mağazayı kapatmaya benzer. Sitenizde bu açıdan sorun yok: robots.txt dosyası 16 yapay zekâ tarayıcısına açıkça izin veriyor ve site haritasını gösteriyor. Bu alan 100/100.</p>
+<hr />
+<h2>Marka otoritesi</h2>
+<table>
+<thead>
+<tr>
+<th>Altyapı</th>
+<th>Varlık</th>
+<th>Durum</th>
+<th>AI görünürlüğüne etkisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wikipedia</td>
+<td>Yok</td>
+<td>Bağımsız kaynak olmadan sayfa açılamaz</td>
+<td>Çok yüksek: ChatGPT kaynaklarının büyük kısmı Wikipedia</td>
+</tr>
+<tr>
+<td>Wikidata</td>
+<td>Var</td>
+<td>Kayıt Q141293948; 6 Eylül'den beri güncellenmemiş, hukuki biçim ve Google Bilgi Grafiği kimliği eksik</td>
+<td>Yüksek: makinenin okuduğu kimlik verisi</td>
+</tr>
+<tr>
+<td>LinkedIn</td>
+<td>Var</td>
+<td>Şirket sayfası var; kuruluş yılı 2022 görünüyor, resmî kayıtta 2021</td>
+<td>Yüksek: Bing Copilot ve ChatGPT sinyali</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td>Yok</td>
+<td>Kanal veya video yok</td>
+<td>Yüksek: Gemini ve Perplexity sinyali</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td>Yok</td>
+<td>Marka bahsi bulunamadı</td>
+<td>Çok yüksek: Perplexity kaynaklarının önemli kısmı Reddit</td>
+</tr>
+<tr>
+<td>Google Bilgi Paneli</td>
+<td>Var</td>
+<td>Google İşletme Profili üzerinden; 15 gerçek yorum</td>
+<td>Yüksek: Gemini'nin varlığı tanıması</td>
+</tr>
+<tr>
+<td>PagesJaunes / Mappy</td>
+<td>Var</td>
+<td>Doğru adres; site bağlantısı görünmüyor</td>
+<td>Orta: Fransız yerel dizin sinyali</td>
+</tr>
+<tr>
+<td>Instagram, Behance, Flickr, Unsplash</td>
+<td>Var</td>
+<td>Profiller açık, şemada bağlı</td>
+<td>Orta: sosyal kanıt</td>
+</tr>
+</tbody>
+</table>
+<p>Yapay zekâ platformları bir markaya, onu birden fazla güvenilir kaynakta tutarlı biçimde görerek güvenir. Sitenizin en büyük açığı burada: profiller açılmış, ama markadan bahseden bağımsız bir üçüncü taraf kaynağı (basın, müşteri sitesi, forum, liste) neredeyse yok.</p>
+<p><strong>Ad karışıklığı:</strong> "Enes Dogan Photography" tırnak içinde arandığında ilk sonuçlardan biri Chicago'daki başka bir fotoğrafçı; başka adaş kişi ve hesaplar da çıkıyor. Bu, yapay zekâ sistemlerinin markanızı doğru kişiye bağlamasını zorlaştırıyor. Her gerçek dış bahis bu karışıklığı azaltır.</p>
+<hr />
+<h2>Alıntılanabilirlik analizi</h2>
+<p>50 sayfanın içeriği 318 bloğa bölündü. Her blok bir yapay zekâ yanıtında olduğu gibi alıntılanabilir mi diye puanlandı: doğrudan cevap, tek başına anlam, yapı, sayısal bilgi ve özgünlük. Genel skor <strong>57/100</strong>. Dile göre: Fransızca ve İngilizce daha güçlü, Türkçe ve İspanyolcada soru-cevap blokları daha kısa ve daha az sayısal.</p>
+<h3>En çok alıntılanabilecek 5 sayfa</h3>
+<ol>
+<li><strong>https://www.enesdoganphotography.com/combien-coute-seance-couple-paris/</strong> (yaklaşık 88/100)
+   Neden güçlü: Üç paket, üç fiyat (250 / 700 / 900 €), süre ve fotoğraf sayısı aynı blokta. Yapay zekânın aradığı biçim tam bu.
+   İyileştirme: Giriş paragrafındaki "en sık sorulan soru fiyat" cümlesinin yerine doğrudan cevabı koymak (aşağıda).</li>
+<li><strong>https://www.enesdoganphotography.com/en/sessions/proposal/trocadero/</strong> (yaklaşık 85/100)
+   Neden güçlü: Gün doğumu saati, kalabalığın başladığı saat, izin gerekip gerekmediği, metro hattı. Yerel ve somut.
+   İyileştirme: Aynı "ne bilmeli" bloğunu FR, TR ve ES lokasyon sayfalarına da eklemek.</li>
+<li><strong>https://www.enesdoganphotography.com/faq/</strong> (yaklaşık 82/100)
+   Neden güçlü: Teslim sürelerini tek cümlede üç rakamla veriyor (kısa çekim 10 gün, Pack Parisien 5 gün, düğün 4 hafta).
+   İyileştirme: Bu rakamları özet dosyaları (llms.txt) ve Türkçe ana sayfayla eşitlemek; şu an çelişiyorlar.</li>
+<li><strong>https://www.enesdoganphotography.com/prestations/demande-en-mariage/</strong> (yaklaşık 80/100)
+   Neden güçlü: "Görünmez kalma" yöntemini somut anlatıyor (20–30 dakika önce gelmek, uzaktan teleobjektifle çekmek).
+   İyileştirme: Sayfa sonundaki "bu yazıda anlatılıyor" tipi göndermeleri kendi başına anlamlı cümlelere çevirmek.</li>
+<li><strong>https://www.enesdoganphotography.com/es/precio-fotografo-boda-paris/</strong> (yaklaşık 78/100)
+   Neden güçlü: Paris'te düğün fotoğrafçısı fiyat aralıklarını kademeli veriyor.
+   İyileştirme: Pazar rakamlarına kaynak eklemek ya da kendi deneyimine dayandığını açıkça yazmak.</li>
+</ol>
+<h3>En az alıntılanabilecek 5 blok ve yeniden yazım önerisi</h3>
+<ol>
+<li><strong>https://www.enesdoganphotography.com/tarifs/</strong> girişi (yaklaşık 22/100; EN ve ES sürümleri de benzer)
+   Sorun: "Tüm başlangıç fiyatlarım burada" diyor ama hiçbir fiyat söylemiyor.
+   Öneri: İlk cümlede fiyat aralığını vermek: "Paris'te bir çekim 200 € (Pack Parisien: 1 saat, 15 fotoğraf) ile 350 € (hamilelik: 1,5 saat, 10 fotoğraf) arasında; düğün ve elopement teklifle, 48 saatte. 100 € kapora tarihi ayırır, bakiye çekimden sonra ödenir."</li>
+<li><strong>https://www.enesdoganphotography.com/combien-coute-seance-couple-paris/</strong> girişi (yaklaşık 28/100)
+   Sorun: İlk iki cümle "en sık sorulan soru fiyat" diyerek cevabı erteliyor.
+   Öneri: İlk cümleyi doğrudan cevap yapmak: "Paris'te bir çift çekimi 1 saat ve 15 fotoğraf için 250 €, yarım gün için 700 €, iki gün için 900 €."</li>
+<li><strong>"Bunu evlilik teklifiyle karıştırmayın" bloğu</strong> (aynı yazı, yaklaşık 25/100)
+   Sorun: "Bu yazı sadece çift çekimini anlatıyor, teklif fiyatları şu yazıda" diyor; tek başına bir bilgi taşımıyor.
+   Öneri: Teklif paketinin özünü bir cümlede vermek, sonra bağlantı.</li>
+<li><strong>https://www.enesdoganphotography.com/prestations/demande-en-mariage/</strong> giriş paragrafının son cümlesi (ve 12 sayfada daha aynı kalıp)
+   Sorun: "Nasıl görünmez kaldığım bu yazıda anlatılıyor" gibi cümleler alıntılandığında anlamsız kalıyor.
+   Öneri: Yöntemin özünü cümlenin içine yazmak, bağlantıyı açıklayıcı metinle vermek.</li>
+<li><strong>https://www.enesdoganphotography.com/professionnels/</strong> (yaklaşık 26/100; sayfanın tamamı 98 kelime)
+   Sorun: Kurumsal hizmetler sayfası ne yapıldığını, kime ve nasıl fiyatlandığını söylemiyor.
+   Öneri: Hangi işlerin yapıldığını (marka, restoran, otel, ekip portreleri, etkinlik), teklif usulünü ve gerçek iki örnek işi (CityBzz, Cracks on Track) birkaç cümleyle eklemek.</li>
+</ol>
+<p>En çok alıntılanabilecek sayfalar, yapay zekâ yanıtlarında görünmenin en iyi adaylarıdır. En zayıf beş bloğu düzeltmek, yapay zekâ görünürlüğü için en yüksek getirili içerik yatırımıdır. Bu düzeltmeler sayfa başlığına veya meta açıklamaya değil, gövde metnine dokunur.</p>
+<hr />
+<h2>Teknik sağlık</h2>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Durum</th>
+<th>İşe etkisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core Web Vitals</td>
+<td>Bu turda ölçülemedi</td>
+<td>Google'ın ölçüm servisinin günlük kotası doluydu. Ağustos sonundaki ölçümde masaüstü performans 100'dü. Search Console'daki saha verisi ayrıca izlenmeli</td>
+</tr>
+<tr>
+<td>Sunucu tarafı içerik</td>
+<td>Evet</td>
+<td>Sayfa içeriği JavaScript olmadan tam görünüyor (ana sayfada 1.117 kelime). Yapay zekâ tarayıcıları her şeyi okuyabiliyor</td>
+</tr>
+<tr>
+<td>Mobil uyum</td>
+<td>İyi</td>
+<td>50 sayfanın tamamında doğru dil, tek ana başlık, boyutlu ve optimize görseller (495/495)</td>
+</tr>
+<tr>
+<td>Güvenlik (HTTPS + başlıklar)</td>
+<td>İyi</td>
+<td>HTTPS zorunlu, temel güvenlik başlıkları tam. İçerik Güvenlik Politikası (CSP) yok. <strong>SSL sertifikası 4 Kasım 2026'da bitiyor</strong>, yenilenmesi takip edilmeli</td>
+</tr>
+<tr>
+<td>Sayfa hızı</td>
+<td>Orta</td>
+<td>Önbellekten gelen sayfalar 0,1–0,4 sn. Ana sayfa bilinçli olarak önbellek dışı, 1,2–2,9 sn. Gece önbellek ısıtıcısı gerçek ziyaretçilerin kullandığı kopyayı ısıtmıyor, ilk ziyaretler 1,1–2,6 sn sürüyor</td>
+</tr>
+<tr>
+<td>IndexNow</td>
+<td>Uygulanıyor</td>
+<td>Değişiklikler Bing'e (ve dolaylı olarak ChatGPT'ye) anında bildiriliyor</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Öne çıkan teknik bulgu:</strong> Önbellek ısıtıcısı her gece çalışıyor ama tarayıcıların ve Googlebot'un istediği sıkıştırma biçimini ısıtmıyor. Bu yüzden gerçek ziyaretçi ve Google, sayfaların ilk açılışında önbellek yerine tam üretim süresini bekliyor. Isıtıcıyı tarayıcı başlıklarıyla da çalıştırmak, sitenin genel hızını başka hiçbir şeye dokunmadan iyileştirir.</p>
+<p><strong>Diğer teknik notlar:</strong>
+- Değişen sayfaların tarihi güncellenmiyor. 6 Ekim'de güncellenen iade politikası sayfası, yapay zekâ tarayıcılarına hâlâ 9 Ağustos tarihli görünüyor.
+- Görsellerin çoğu JavaScript ile yükleniyor. JavaScript çalıştırmayan bazı yapay zekâ tarayıcıları gerçek görsel yerine yer tutucu görüyor.</p>
+<hr />
+<h2>Şema ve yapılandırılmış veri</h2>
+<table>
+<thead>
+<tr>
+<th>Şema türü</th>
+<th>Var mı</th>
+<th>Durum</th>
+<th>AI etkisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organization / ProfessionalService</td>
+<td>Evet</td>
+<td>Geçerli; adres, telefon, koordinat 50 sayfada birebir ve Google İşletme Profili ile uyumlu</td>
+<td>Kritik: varlık tanıma</td>
+</tr>
+<tr>
+<td>Article + yazar</td>
+<td>Evet</td>
+<td>10/10 yazıda yazar, tarih, görsel; yazar adı sayfada da görünüyor</td>
+<td>Yüksek: E-E-A-T sinyali</td>
+</tr>
+<tr>
+<td>sameAs (profil bağlantıları)</td>
+<td>Evet</td>
+<td>İşletmede 9 bağlantı; 6'sı kişi profiliyle ortak</td>
+<td>Kritik: platformlar arası kimlik grafiği</td>
+</tr>
+<tr>
+<td>FAQPage</td>
+<td>Evet</td>
+<td>19 sayfa, 100 soru-cevap; hepsi görünen metinle birebir</td>
+<td>Yüksek: soru-cevap biçiminde alıntı</td>
+</tr>
+<tr>
+<td>Service + Offer</td>
+<td>Evet</td>
+<td>Hizmet sayfalarında fiyatlar görünen fiyatla tutarlı</td>
+<td>Yüksek: fiyat sorgularına doğrudan veri</td>
+</tr>
+<tr>
+<td>Product + Offer</td>
+<td>Evet</td>
+<td><strong>Hatalı:</strong> rezervasyon ürünlerinde fiyat 100 € (kapora), sayfada 250 € ve üstü</td>
+<td>Yüksek: yanlış fiyat bilgisi</td>
+</tr>
+<tr>
+<td>WebSite + SearchAction</td>
+<td>Evet</td>
+<td>Geçerli</td>
+<td>Orta</td>
+</tr>
+<tr>
+<td>BreadcrumbList</td>
+<td>Evet</td>
+<td>50 sayfanın 46'sında</td>
+<td>Düşük-orta: gezinme bağlamı</td>
+</tr>
+<tr>
+<td>ProfilePage (Hakkımda)</td>
+<td>Hayır</td>
+<td>Hakkımda sayfaları genel sayfa olarak işaretli</td>
+<td>Orta: kişi kimliği</td>
+</tr>
+</tbody>
+</table>
+<p>Şema, sitenin en güçlü alanlarından biri (86/100). Düzeltilmesi gerekenler:
+- <strong>Ürün fiyatı:</strong> Rezervasyon ürünlerinde fiyat, kapora yerine paketin başlangıç fiyatı olmalı.
+- <strong>Ortak profil bağlantıları:</strong> Kişi ve işletme için ayrı sosyal profil listeleri tutulmalı; böylece yapay zekâ sistemleri iki varlığı karıştırmaz.
+- <strong>Bozuk karakterler:</strong> 11 sayfada şema metinlerinde bozuk karakter (<code>&amp;#8217;</code> gibi) var.
+- <strong>Sesli okuma işaretlemesi:</strong> 31 sayfada işe yaramıyor, gösterdiği bölümler o sayfalarda yok.</p>
+<hr />
+<h2>llms.txt: yapay zekâ içerik rehberi</h2>
+<table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>Durum</th>
+<th>Öneri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/llms.txt</td>
+<td>Var, eski</td>
+<td>Teslim süresi, ödeme zamanı ve yanıt süresini güncellemek; iletişim bilgisi eklemek</td>
+</tr>
+<tr>
+<td>/llms-full.txt</td>
+<td>Var, eski</td>
+<td>Hamilelik fiyatını 350 € yapmak; kaldırılan analog çekimi silmek; 300 €'luk düğün öncesi/sonrası çekimini eklemek; vaka çalışmalarının eski adreslerini düzeltmek; eskimiş iç notu kaldırmak</td>
+</tr>
+<tr>
+<td>/pricing.md</td>
+<td>Var, eski</td>
+<td>Düğün öncesi/sonrası çekimini eklemek; ödeme koşullarını 6 Ekim politikasına göre yazmak</td>
+</tr>
+</tbody>
+</table>
+<p>llms.txt, robots.txt'e benzer, gelişmekte olan bir standart: yapay zekâ sistemlerine sitenin ne hakkında olduğunu ve en önemli sayfalarını söyler. Google bu dosyayı kullanmıyor; ChatGPT, Perplexity ve Claude okuyabiliyor. Sitenizde bu dosyalar var, bu bir avantaj. Ama 25 Ağustos'tan beri güncellenmedikleri için yapay zekâya şu yanlış bilgileri veriyorlar:
+- teslim süresi "2–3 hafta" (gerçekte 10 gün),
+- bakiye "çekim günü" ödeniyor (gerçekte çekimden sonra),
+- hamilelik çekimi 250 € (gerçekte 350 €),
+- artık sunulmayan bir hizmet hâlâ listede.</p>
+<p>Eski bilgi veren bir rehber, hiç rehber olmamasından daha zararlıdır.</p>
+<hr />
+<h2>Öncelikli aksiyon planı</h2>
+<h3>Hızlı kazanımlar (bu hafta)</h3>
+<p><em>Yüksek etki, düşük efor. Hemen uygulanabilir.</em></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Aksiyon</th>
+<th>Etki</th>
+<th>Efor</th>
+<th>Etkilenen platformlar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>llms.txt, llms-full.txt ve pricing.md'yi sitenin bugünkü fiyat ve koşullarıyla eşitlemek</td>
+<td>Yüksek</td>
+<td>2–3 saat</td>
+<td>ChatGPT, Perplexity, Claude</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Rezervasyon ürünlerinin şemasında fiyatı paketin başlangıç fiyatına çekmek (29 ürün, tek şablon)</td>
+<td>Yüksek</td>
+<td>1–2 saat</td>
+<td>Google AIO, ChatGPT, Bing</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sayfalardaki dört çelişkiyi düzeltmek: ödeme zamanı (İngilizce çift fiyat yazısı), Türkçe ana sayfa teslim süresi, ürün sayfalarında 24/48 saat, hamilelik sayfasında "iki mekân"</td>
+<td>Yüksek</td>
+<td>2 saat</td>
+<td>Tümü</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Gece önbellek ısıtıcısını tarayıcı ve Googlebot başlıklarıyla da çalıştırmak</td>
+<td>Orta</td>
+<td>1 saat</td>
+<td>Google, tümünde hız</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Değişen sayfaların tarih bilgisini (dateModified ve site haritası) güncellemek</td>
+<td>Orta</td>
+<td>1–2 saat</td>
+<td>Perplexity, ChatGPT, Google</td>
+</tr>
+</tbody>
+</table>
+<h3>Orta vadeli iyileştirmeler (bu ay)</h3>
+<p><em>Önemli etki, orta efor. İçerik veya teknik değişiklik gerektirir.</em></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Aksiyon</th>
+<th>Etki</th>
+<th>Efor</th>
+<th>Etkilenen platformlar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>En zayıf beş içerik bloğunu dört dilde yeniden yazmak (fiyat sayfası girişi, fiyat yazısı girişi, bağlamsız "bu yazı" göndermeleri, kurumsal hizmetler sayfası)</td>
+<td>Yüksek</td>
+<td>1–2 gün</td>
+<td>Tümü</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sayfa başlıklarında anahtar kelime düzeltmeleri (örn. Fransızca hizmet başlıklarına "photographe"), hazır 80 öneriden ilk 8'i</td>
+<td>Yüksek</td>
+<td>1 gün + 2–4 hafta ölçüm</td>
+<td>Google AIO, Bing</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hizmet sayfalarına paket karşılaştırma tablosu (fiyat, süre, fotoğraf sayısı, teslim aynı satırda)</td>
+<td>Yüksek</td>
+<td>1–2 gün</td>
+<td>Google AIO, Perplexity</td>
+</tr>
+<tr>
+<td>4</td>
+<td>İspanyolca ve Türkçe evlilik teklifi fiyat yazıları</td>
+<td>Orta</td>
+<td>1 gün</td>
+<td>Perplexity, ChatGPT</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Kişi ve işletme şemasını ayırmak; Hakkımda sayfalarını kişi profili olarak işaretlemek; şema metinlerindeki bozuk karakterleri temizlemek</td>
+<td>Orta</td>
+<td>0,5–1 gün</td>
+<td>Gemini, Google AIO</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Doğrulanamayan dört deneyim ifadesini teyit edip düzeltmek</td>
+<td>Orta</td>
+<td>2 saat (Enes)</td>
+<td>Tümü (güven sinyali)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Yasal bildirim sayfasını tamamlamak (işletme türü, adres, iletişim, tüketici arabulucusu)</td>
+<td>Orta</td>
+<td>2 saat</td>
+<td>Tümü (güven sinyali)</td>
+</tr>
+</tbody>
+</table>
+<h3>Stratejik girişimler (bu çeyrek)</h3>
+<p><em>Uzun vadeli rekabet avantajı, düzenli emek gerektirir.</em></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Aksiyon</th>
+<th>Etki</th>
+<th>Efor</th>
+<th>Etkilenen platformlar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Müşteri ve iş ortağı sitelerinden fotoğraf kredisi bağlantısı (CityBzz, Cracks on Track ve çekim yapılan mekânlar)</td>
+<td>Çok yüksek</td>
+<td>1–2 hafta (e-postalar)</td>
+<td>Tümü</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"En iyi Paris fotoğrafçıları" listelerine ve fotoğrafçı pazar yerlerine (Flytographer, LocalLens vb.) başvuru</td>
+<td>Çok yüksek</td>
+<td>2–4 hafta</td>
+<td>Google AIO, ChatGPT, Perplexity, Copilot</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Her çekim sonrası Google yorumu istemek (şu an 15 yorum)</td>
+<td>Yüksek</td>
+<td>Sürekli</td>
+<td>Gemini, Google AIO</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ana hizmetler (evlilik teklifi, çift, aile, düğün, elopement) için gerçek seans fotoğrafları ve tarihli, mekânlı çekim hikâyeleri</td>
+<td>Çok yüksek</td>
+<td>Çekimlere bağlı</td>
+<td>Tümü (E-E-A-T)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Kısa, gerçek çekim arkası videoları (YouTube ve Instagram)</td>
+<td>Orta</td>
+<td>Ayda 2–3 video</td>
+<td>Gemini, Perplexity</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Wikidata kaydını tamamlamak ve LinkedIn kuruluş yılını resmî kayıtla eşitlemek</td>
+<td>Orta</td>
+<td>1–2 saat</td>
+<td>Gemini, ChatGPT</td>
+</tr>
+</tbody>
+</table>
+<h3>Tahmini etki</h3>
+<p>Bu denetimde bulunan somut eksiklere ve sektör deneyimine göre (garanti değil, muhafazakâr tahmin):</p>
+<ul>
+<li><strong>Yalnızca hızlı kazanımlar</strong> GEO skorunu yaklaşık <strong>3–5 puan</strong> artırabilir. En büyük etki, yapay zekâ sistemlerine verilen yanlış fiyat ve koşul bilgisinin düzelmesinden gelir.</li>
+<li><strong>Aksiyon planının tamamı</strong> skoru yaklaşık <strong>68–72/100</strong> bandına taşıyabilir. Tavanı marka otoritesi belirler: dış kaynaklar kazanılmadan 70'in belirgin üstüne çıkmak zor.</li>
+<li><strong>İş değeri:</strong> GA4'e göre son 28 günde yapay zekâ asistanlarından 47 ziyaret geldi ve bu kanal %4,3 ile sitenin en yüksek dönüşüm oranına sahip. Son dönemde bir talebin ortalama değeri yaklaşık 283 € (6 gerçek talebin 5'i anlaşmaya döndü, toplam 1.700 €). Bu kanalın iki katına çıkması (ayda ~50 ek ziyaret) ayda yaklaşık 2 ek talep, yani <strong>ayda ~500–600 €</strong> ek ciro potansiyeli demek. Varsayımlar: bugünkü dönüşüm oranının ve talep değerinin korunması. Ziyaret sayıları küçük olduğu için bu tahmin geniş bir aralıkta oynayabilir.</li>
+</ul>
+<hr />
+<h2>Ek</h2>
+<h3>Yöntem</h3>
+<ul>
+<li><strong>İncelenen sayfalar (50):</strong></li>
+<li>Dört dilin ana sayfaları ve Hakkımda sayfaları</li>
+<li>İletişim, fiyat ve SSS sayfaları</li>
+<li>16 hizmet sayfası (evlilik teklifi, çift, hamilelik, aile, düğün, elopement, Pack Parisien, düğün öncesi/sonrası; FR, EN, TR, ES)</li>
+<li>2 kurumsal hizmet sayfası</li>
+<li>2 lokasyon sayfası (Trocadéro, Montmartre)</li>
+<li>10 blog yazısı (fiyat yazıları, stüdyo test çekimi, gender reveal, elopement rehberi, müşteri hikâyesi)</li>
+<li>2 rezervasyon ürünü</li>
+<li><strong>Değerlendirilen platformlar:</strong> Google AI Overviews, ChatGPT, Perplexity, Google Gemini, Bing Copilot.</li>
+<li><strong>Teknik kontroller:</strong> HTTP başlıkları, yönlendirmeler, robots.txt, site haritaları, HTML kaynak analizi, dil bağları (hreflang), önbellek davranışı, görsel optimizasyonu, iç bağlantılar.</li>
+<li><strong>İçerik değerlendirmesi:</strong> Google'ın E-E-A-T çerçevesi (Deneyim, Uzmanlık, Otorite, Güvenilirlik); dört dil arasında fiyat, süre ve paket tutarlılığı; birinci şahıs anlatım yoğunluğu.</li>
+<li><strong>Şema doğrulaması:</strong> JSON-LD ayrıştırma ve schema.org uyumu; şemadaki bilgilerin görünen metinle karşılaştırılması.</li>
+<li><strong>Gerçek sorgu testleri:</strong> Dört dilde 8 ticari ve bilgi sorgusu.</li>
+<li><strong>Analiz tarihi:</strong> 7 Ekim 2026. Siteye saniyede en fazla bir istek gönderildi; sitede hiçbir değişiklik yapılmadı.</li>
+<li><strong>Ölçülemeyenler:</strong> Core Web Vitals (ölçüm servisinin günlük kotası dolu), hesapsız Google marka testi (çerez ve CAPTCHA duvarı), Bing dizin kapsamı.</li>
+</ul>
+<h3>Veri kaynakları</h3>
+<ul>
+<li>Google Arama Kalite Değerlendirici Yönergeleri</li>
+<li>schema.org tür hiyerarşisi</li>
+<li>Yapay zekâ tarayıcılarının resmî kullanıcı aracısı belgeleri</li>
+<li>Sitenin Google Analytics 4 ve Google Search Console verileri</li>
+<li>Wikidata, LinkedIn, PagesJaunes ve diğer platformlardaki herkese açık kayıtlar</li>
+</ul>
+<h3>Sözlük</h3>
+<table>
+<thead>
+<tr>
+<th>Terim</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GEO</td>
+<td>Generative Engine Optimization: içeriği yapay zekâ arama platformlarında kaynak gösterilecek şekilde hazırlamak</td>
+</tr>
+<tr>
+<td>AIO</td>
+<td>AI Overviews: Google'ın arama sonuçlarının üstündeki yapay zekâ yanıt kutuları</td>
+</tr>
+<tr>
+<td>E-E-A-T</td>
+<td>Deneyim, Uzmanlık, Otorite, Güvenilirlik: Google'ın içerik kalitesi çerçevesi</td>
+</tr>
+<tr>
+<td>Şema (JSON-LD)</td>
+<td>Sayfada, arama motorlarının ve yapay zekânın okuduğu yapılandırılmış veri</td>
+</tr>
+<tr>
+<td>sameAs</td>
+<td>Şemada bir varlığı diğer platformlardaki profillerine bağlayan özellik</td>
+</tr>
+<tr>
+<td>llms.txt</td>
+<td>Yapay zekâ sistemlerine sitenin içeriğini özetleyen önerilen standart dosya</td>
+</tr>
+<tr>
+<td>IndexNow</td>
+<td>Arama motorlarına içerik değişikliğini anında bildiren protokol</td>
+</tr>
+<tr>
+<td>hreflang</td>
+<td>Aynı sayfanın farklı dil sürümlerini birbirine bağlayan etiket</td>
+</tr>
+<tr>
+<td>Önbellek</td>
+<td>Sayfaların hazır kopyalarının saklanıp hızlı sunulması</td>
+</tr>
+<tr>
+<td>Core Web Vitals</td>
+<td>Google'ın sayfa deneyimi ölçütleri (yüklenme, tepki, görsel kararlılık)</td>
+</tr>
+<tr>
+<td>Alıntılanabilirlik</td>
+<td>Bir metin bloğunun yapay zekâ yanıtında olduğu gibi kullanılabilme olasılığı</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<script>
+// Color-code table cells containing score values (e.g. "40/100", "58/100")
+// and apply severity classes to finding sections
+(function() {
+  function scoreColor(n) {
+    if (n >= 80) return 'excellent';
+    if (n >= 65) return 'good';
+    if (n >= 50) return 'fair';
+    if (n >= 35) return 'poor';
+    return 'critical';
+  }
+
+  // Color-code table cells with "XX/100" patterns
+  document.querySelectorAll('td').forEach(function(td) {
+    var m = td.textContent.match(/^(\d{1,3})\/100$/);
+    if (m) {
+      var score = parseInt(m[1]);
+      td.classList.add('score-' + scoreColor(score));
+      // Also style the row
+      var tr = td.parentElement;
+      tr.classList.add('score-' + scoreColor(score));
+    }
+  });
+
+  // Style finding sections by detecting severity keywords in h3 headings
+  document.querySelectorAll('h3').forEach(function(h3) {
+    var text = h3.textContent.toLowerCase();
+    var severity = null;
+    if (text.indexOf('critical') !== -1) severity = 'critical';
+    else if (text.indexOf('high priority') !== -1 || (text.indexOf('high') !== -1 && text.indexOf('priority') === -1 && text.indexOf('priority') === -1)) severity = 'high';
+    else if (text.indexOf('medium') !== -1) severity = 'medium';
+    else if (text.indexOf('low') !== -1) severity = 'low';
+
+    if (severity) {
+      // Wrap following paragraphs/lists until next heading
+      var sibling = h3.nextElementSibling;
+      while (sibling && !['H1','H2','H3','H4'].includes(sibling.tagName)) {
+        sibling.classList.add('finding-' + severity);
+        sibling = sibling.nextElementSibling;
+      }
+    }
+  });
+
+  // Add section-break class to major h2s that should start on new page
+  var breakBefore = [
+    'ai görünürlük paneli',
+    'alıntılanabilirlik analizi',
+    'öncelikli aksiyon planı',
+    'ek'
+  ];
+  document.querySelectorAll('h2').forEach(function(h2) {
+    var text = h2.textContent.toLowerCase();
+    breakBefore.forEach(function(kw) {
+      if (text === kw || (kw !== 'ek' && text.indexOf(kw) !== -1)) h2.classList.add('section-break');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
