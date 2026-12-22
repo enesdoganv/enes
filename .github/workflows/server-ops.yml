@@ -9,6 +9,7 @@ on:
         type: choice
         options:
           - inspect
+          - inspect-protection
           - fix-admin-post
         default: inspect
 
@@ -47,6 +48,11 @@ jobs:
           echo "--- status now ---"
           curl -s -o /dev/null -w "admin-post POST -> %{http_code}\n" -X POST https://enesdoganphotography.com/wp-admin/admin-post.php
           curl -s -o /dev/null -w "wp-admin/ GET -> %{http_code}\n" https://enesdoganphotography.com/wp-admin/
+
+      - name: Inspect protection (read only)
+        if: ${{ inputs.action == 'inspect-protection' }}
+        run: |
+          ssh prod 'cd ~/public_html; echo "--- auth lines in root .htaccess ---"; grep -n -i -E "auth|require|satisfy|wp-admin|htpasswd" .htaccess; echo "--- wp-admin dir ---"; ls -la wp-admin | head -30; echo "--- htpasswd and htaccess files (depth 4) ---"; find ~ -maxdepth 4 \( -name ".htpasswd*" -o -name ".htaccess" \) -not -path "*/wp-content/*" 2>/dev/null | head -30; echo "--- access logs ---"; find ~ -maxdepth 4 -iname "*access*log*" 2>/dev/null | head -20; echo "--- .n0c ---"; ls -la ~/.n0c | head -20'
 
       - name: Fix admin-post.php (backup first)
         if: ${{ inputs.action == 'fix-admin-post' }}
